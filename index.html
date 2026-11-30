@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  try{
+    const t = localStorage.getItem('trove-theme');
+    const wantsLight = t === 'light' || (t !== 'dark' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+    if(wantsLight) document.documentElement.classList.add('light-mode');
+  }catch(e){}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🪎 Trove</title>
+<meta name="theme-color" content="#0D0B09">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trove">
+<link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23181512'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%AA%AE%3C/text%3E%3C/svg%3E">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
+<link id="dynamicManifest" rel="manifest" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root {
+    --bg: #0D0B09;
+    --bg-rgb: 13, 11, 9;
+    --surface-rgb: 24, 21, 18;
+    --surface-hover-rgb: 34, 30, 25;
+    --surface2-rgb: 37, 33, 28;
+    --overlay-rgb: 255, 255, 255;
+    --surface: rgba(var(--surface-rgb), 0.85);
+    --surface-hover: rgba(var(--surface-hover-rgb), 0.9);
+    --surface2: rgba(var(--surface2-rgb), 0.6);
+    --line: rgba(var(--overlay-rgb), 0.08);
+    --text: #F4EFE6;
+    --dim: #A89D8D;
+    --amber: #E8AA55;
+    --amber-rgb: 232, 170, 85;
+    --amber-dim: rgba(var(--amber-rgb),0.15);
+    --on-amber: #111;
+    --red: #D25E4A;
+    --red-dim: rgba(210, 94, 74, 0.15);
+    --ok: #79B596;
+    --ok-dim: rgba(121, 181, 150, 0.15);
+    --purple: #8E7CC3;
+    --purple-dim: rgba(142, 124, 195, 0.15);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --app-max-w: 1200px;
+    --c-mint: #6B9080;
+    --c-nm: #8FA968;
+    --c-vg: #C4A24C;
+    --c-g: #C17F45;
+    --c-poor: #B0503E;
+    --input-bg: rgba(0,0,0,0.3);
+    --well-1: rgba(0,0,0,0.2);
+    --well-2: rgba(0,0,0,0.3);
+    --well-3: rgba(0,0,0,0.5);
+  }
+  html.light-mode {
+    --bg: #FAF8F4;
+    --bg-rgb: 250, 248, 244;
+    --surface-rgb: 255, 255, 255;
+    --surface-hover-rgb: 250, 247, 242;
+    --surface2-rgb: 240, 236, 231;
+    --overlay-rgb: 0, 0, 0;
+    --surface: rgba(var(--surface-rgb), 0.85);
+    --surface-hover: rgba(var(--surface-hover-rgb), 0.9);
+    --surface2: rgba(var(--surface2-rgb), 0.65);
+    --line: rgba(var(--overlay-rgb), 0.1);
+    --text: #241C1E;
+    --dim: #6E6266;
+    --amber: #7D2A3B;
+    --amber-rgb: 125, 42, 59;
+    --amber-dim: rgba(125, 42, 59, 0.12);
+    --on-amber: #FBF3F0;
+    --red: #C1443A;
+    --red-dim: rgba(193, 68, 58, 0.12);
+    --ok: #2F6B4A;
+    --ok-dim: rgba(47, 107, 74, 0.14);
+    --purple: #6B5798;
+    --purple-dim: rgba(107, 87, 152, 0.14);
+    --c-mint: #4F6F5F;
+    --c-nm: #6B8046;
+    --c-vg: #9C7A2E;
+    --c-g: #9C5F2E;
+    --c-poor: #8A3D2E;
+    --input-bg: rgba(0,0,0,0.035);
+    --well-1: rgba(0,0,0,0.035);
+    --well-2: rgba(0,0,0,0.05);
+    --well-3: rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; padding-bottom: 100px; -webkit-font-smoothing: antialiased; position: relative; }
+  #appBg { position: fixed; inset: -60px; background-size: cover; background-position: center; filter: blur(12px) brightness(0.35); z-index: -1; opacity: 0; transition: opacity 0.8s ease, background-image 0.5s ease; pointer-events: none; }
+  #appBg.show { opacity: 1; }
+  h1, h2, h3, .label, .oswald { font-family: 'Oswald', sans-serif; letter-spacing: 0.02em; }
+  header { position: sticky; top: 0; z-index: 500; background: rgba(var(--bg-rgb),0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 14px 16px; max-width: var(--app-max-w); margin: 0 auto; border-bottom: 1px solid var(--line); }
+  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+  header h1 { font-size: 26px; margin: 0; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  header h1 span.highlight { color: var(--amber); }
+  .brand-nest { font-size: 24px; line-height: 1; display: inline-flex; align-items: center; }
+  .media-switcher { display: inline-flex; background: var(--surface2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .media-tab { background: none; border: none; color: var(--dim); font-family: 'Oswald', sans-serif; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+  .media-tab.active { background: var(--amber); color: var(--on-amber); }
+  .icon-btn { background: var(--surface2); border: 1px solid var(--line); color: var(--text); border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: all 0.2s ease; position: relative; }
+  .icon-btn:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-1px); }
+  .icon-badge { position: absolute; top: -2px; right: -2px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: var(--amber); color: var(--on-amber); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
+  .panel { background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin: 0 auto 24px; max-width: var(--app-max-w); box-shadow: 0 12px 40px rgba(0,0,0,0.4); position: relative; z-index: 1; }
+  .panel-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 20px; user-select: none; }
+  .panel-header h3 { margin: 0; font-size: 16px; color: var(--text); font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .panel-header .toggle-icon { display: inline-block; color: var(--dim); transition: transform 0.3s ease; font-size: 12px; }
+  .panel.collapsed .panel-body { display: none; }
+  .panel.collapsed .panel-header { margin-bottom: 0; }
+  .panel.collapsed .panel-header .toggle-icon { transform: rotate(-90deg); }
+  .chiprow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  .chip { background: var(--surface2); border: 1px solid transparent; color: var(--dim); border-radius: 20px; padding: 6px 14px; font-size: 13px; cursor: pointer; transition: 0.2s; }
+  .chip:hover { background: rgba(var(--overlay-rgb),0.1); color: var(--text); border-color: var(--line); }
+  .chip.active { background: rgba(var(--amber-rgb),0.12); color: var(--amber); border-color: rgba(var(--amber-rgb),0.4); font-weight: 600; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 11.5px; letter-spacing: 0.01em; color: var(--dim); margin-bottom: 8px; font-weight: 700; }
+  .row2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(min-width: 768px) {
+    .row2 { grid-template-columns: 3fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  }
+  input[type=text], input[type=password], textarea, select.std-select { width: 100%; background: var(--input-bg); border: 1px solid rgba(var(--overlay-rgb),0.08); color: var(--text); border-radius: var(--radius-sm); padding: 13px 15px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s ease; }
+  input[type=text]:focus, input[type=password]:focus, textarea:focus, select.std-select:focus { border-color: var(--amber); outline: none; background: var(--well-3); box-shadow: 0 0 0 3px var(--amber-dim); }
+  textarea { resize: vertical; min-height: 80px; }
+  .input-with-prefix { position: relative; display: flex; align-items: center; }
+  .input-with-prefix span { position: absolute; left: 16px; color: var(--text); font-size: 15px; font-weight: 500; }
+  .input-with-prefix input { padding-left: 32px; font-weight: 600; color: var(--ok); }
+  .field.missing label { color: var(--red); }
+  .field.missing input[type=text] { border-color: var(--red); background: var(--red-dim); border-left: 3px solid var(--red); }
+  .field.missing .pillrow { border-radius: var(--radius-sm); outline: 1px solid var(--red); outline-offset: 4px; }
+  .scanhint { text-align: left; color: var(--dim); font-size: 13px; margin-top: 6px; line-height: 1.45; }
+  .discwarn { text-align: left; color: var(--red); font-size: 13px; margin-top: 8px; font-weight: 600; }
+  .steplabel { font-family: 'Oswald', sans-serif; font-size: 11px; color: var(--dim); text-align: center; text-transform: uppercase; letter-spacing: 0.05em; }
+  .field-warn { color: var(--red); font-size: 13px; margin: -8px 0 12px; display: none; font-weight: 600; }
+  .field-warn.show { display: block; }
+  .stepper { display: flex; align-items: center; background: var(--well-2); border: 1px solid rgba(var(--overlay-rgb),0.08); border-radius: var(--radius-sm); padding: 4px; width: fit-content; margin: 0 auto; }
+  .stepper button { width: 36px; height: 36px; border-radius: 6px; border: none; background: transparent; color: var(--text); font-size: 18px; cursor: pointer; }
+  .stepper .stepval { font-family: 'Oswald', sans-serif; font-size: 16px; text-align: center; padding: 0 20px; font-weight: 600; }
+  button.primary { background: var(--amber); color: var(--on-amber); border: none; border-radius: var(--radius-sm); padding: 14px 20px; font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 0.03em; box-shadow: 0 10px 24px -10px rgba(var(--amber-rgb),0.45); }
+  button.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  button.primary:disabled { opacity: 0.55; cursor: default; transform: none; }
+  button.secondary { background: rgba(var(--overlay-rgb),0.03); border: 1px solid var(--line); color: var(--text); border-radius: var(--radius-sm); padding: 12px 16px; font-family: 'Oswald', sans-serif; font-size: 14px; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.02em; }
+  button.secondary:hover { background: rgba(var(--overlay-rgb),0.08); border-color: var(--dim); }
+  button.secondary:disabled { opacity: 0.5; cursor: default; }
+  .fav-btn { width: 100%; background: transparent; border: 1px dashed var(--dim); color: var(--dim); border-radius: var(--radius-sm); padding: 14px; font-family: 'Oswald', sans-serif; font-size: 15px; cursor: pointer; transition: 0.2s; margin-top: 8px; }
+  .fav-btn.active { background: var(--amber-dim); border: 1px solid var(--amber); color: var(--amber); }
+  .pillrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: var(--well-2); border: 1px solid rgba(var(--overlay-rgb),0.05); color: var(--dim); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 12px; cursor: pointer; font-family: 'Oswald', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; flex: 1; min-width: 44px; min-height: 44px; transition: all 0.2s; }
+  .pill b { font-size: 14px; }
+  .pill small { font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; margin-top: 3px; }
+  .pill[data-tier="mint"].selected { color: #fff; border-color: var(--c-mint); background: var(--c-mint); }
+  .pill[data-tier="nm"].selected { color: #111; border-color: var(--c-nm); background: var(--c-nm); }
+  .pill[data-tier="vg"].selected { color: #111; border-color: var(--c-vg); background: var(--c-vg); }
+  .pill[data-tier="g"].selected { color: #111; border-color: var(--c-g); background: var(--c-g); }
+  .pill[data-tier="poor"].selected { color: #fff; border-color: var(--c-poor); background: var(--c-poor); }
+  .pill[data-tier="original"].selected { color: #fff; border-color: var(--purple); background: var(--purple); }
+  .pill[data-tier="poly"].selected { color: #111; border-color: #fff; background: #fff; }
+  .pill.selected:not([data-tier]) { background: var(--text); color: #111; border-color: transparent; }
+  .pillrow.collpicker .pill { min-width: 0; padding: 12px; flex: auto; }
+  .editor-layout { display: flex; flex-direction: column; gap: 32px; margin-top: 20px; }
+  @media(min-width: 860px) {
+    .editor-layout { flex-direction: row; align-items: flex-start; }
+    .editor-sidebar { flex: 0 0 340px; position: sticky; top: 20px; background: var(--well-1); padding: 24px; border-radius: 12px; border: 1px solid var(--line); }
+    .editor-main { flex: 1; min-width: 0; }
+  }
+  .coverwrap { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .card .cover { width: 100%; max-width: 280px; border-radius: 8px; display: block; background: #000; cursor: pointer; box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
+  .cover-hint { margin-top: 10px; font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; }
+  .action-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .ext-btn { background: rgba(var(--overlay-rgb),0.04); border: 1px solid var(--line); color: var(--text); border-radius: 16px; padding: 6px 12px; font-size: 12px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .ext-btn:hover { border-color: var(--amber); }
+  .alert { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; font-weight: 500; align-items: flex-start; gap: 10px; line-height: 1.4; display: none; }
+  .alert.show { display: flex; }
+  .alert-dup { background: var(--amber-dim); border: 1px solid rgba(var(--amber-rgb),0.3); color: var(--amber); }
+  .alert-rare { background: var(--ok-dim); border: 1px solid rgba(121, 181, 150, 0.3); color: var(--ok); }
+  .alert-artist { background: var(--purple-dim); border: 1px solid rgba(142, 124, 195, 0.3); color: var(--purple); }
+  .infolink { color: var(--dim); font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+  .infobox { background: var(--well-2); border-left: 3px solid var(--amber); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; font-size: 13px; color: var(--dim); line-height: 1.5; margin-bottom: 20px; display: none; }
+  .infobox.show { display: block; }
+  .infobox b { color: var(--text); }
+  .moreby { margin-bottom: 16px; }
+  .moreby-toggle { background: rgba(var(--overlay-rgb),0.03); border: 1px solid var(--line); color: var(--text); border-radius: var(--radius-sm); padding: 12px 16px; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase; width: 100%; text-align: center; }
+  .mb-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+  .mb-item img { width: 34px; height: 34px; border-radius: 4px; object-fit: cover; background: #000; flex: 0 0 auto; }
+  .info-fact { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--dim); line-height: 1.5; }
+  .info-fact b { color: var(--text); }
+  .fab-container { position: fixed; bottom: 0; left: 0; right: 0; padding: 16px; background: rgba(var(--bg-rgb), 0.95); backdrop-filter: blur(20px); border-top: 1px solid rgba(var(--overlay-rgb),0.08); z-index: 100; transform: translateY(100%); transition: transform 0.35s ease; }
+  .fab-container.visible { transform: translateY(0); }
+  .fab-inner { max-width: var(--app-max-w); margin: 0 auto; display: flex; gap: 12px; }
+  .fab-inner .primary { flex: 2; }
+  .fab-inner .secondary { flex: 1; }
+  .toast { position: fixed; bottom: 92px; left: 50%; transform: translate(-50%, 20px); background: var(--ok); color: #111; padding: 12px 24px; border-radius: 30px; font-size: 14px; font-weight: 600; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.5); max-width: calc(100vw - 32px); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.err { background: var(--red); color: #fff; }
+  .table-wrapper { overflow-x: auto; width: 100%; border-radius: var(--radius-sm); border: 1px solid rgba(var(--overlay-rgb),0.05); background: var(--well-1); }
+  .browse-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: auto; }
+  .browse-table thead th { position: sticky; top: 0; z-index: 10; background: rgba(var(--surface-rgb), 0.98); text-align: left; padding: 10px 12px; font-family: 'Oswald', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .browse-table th.sortable { cursor: pointer; user-select: none; }
+  .browse-table th.sort-active { color: var(--amber); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: rgba(var(--overlay-rgb),0.03); border: 1px solid var(--line); border-radius: 10px; padding: 14px; text-align: center; }
+  .stat-num { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 600; color: var(--amber); line-height: 1.1; }
+  .stat-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; }
+  .stats-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+  .stats-cols h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); margin: 0 0 8px; font-weight: 600; }
+  .stat-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(var(--overlay-rgb),0.04); color: var(--text); }
+  .crate-color-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .filter-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pill-select { flex: 1; min-width: 130px; appearance: none; -webkit-appearance: none; background: rgba(var(--overlay-rgb),0.04); border: 1px solid var(--line); color: var(--text); padding: 9px 30px 9px 14px; border-radius: 20px; font-size: 13px; font-family: inherit; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23A89D8D'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; }
+  .pill-select option { background: #1a1712; color: var(--text); }
+  .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
+  .wall-item { position: relative; aspect-ratio: 1/1; border-radius: 6px; overflow: hidden; cursor: pointer; background: rgba(var(--overlay-rgb),0.04); box-shadow: 0 4px 14px rgba(0,0,0,0.4); transition: transform 0.22s ease; }
+  .wall-item.movie-aspect { aspect-ratio: 2/3; }
+  .wall-item:hover { transform: translateY(-5px) scale(1.03); z-index: 2; }
+  .wall-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wall-item .wall-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.88) 100%); opacity: 0; transition: opacity 0.2s; }
+  .wall-item:hover .wall-overlay { opacity: 1; }
+  .wall-overlay .w-artist { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .wall-overlay .w-title { font-size: 11px; color: var(--dim); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wall-item .wall-fav { position: absolute; top: 6px; right: 6px; color: var(--amber); font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+  .wall-item .wall-pulled { position: absolute; top: 6px; left: 6px; font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+  .crate3d-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+  .crate3d-stage { position: relative; perspective: 1400px; height: 340px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; touch-action: none; }
+  .crate3d-well { position: absolute; bottom: 0; width: 220px; height: 30px; left: 50%; transform: translateX(-50%) rotateX(75deg); background: radial-gradient(ellipse, rgba(0,0,0,0.6), transparent 70%); }
+  .crate3d-card { position: absolute; width: 210px; height: 210px; border-radius: 4px; transform-style: preserve-3d; box-shadow: 0 10px 24px rgba(0,0,0,0.55); transition: transform 0.45s ease, opacity 0.4s; background-size: cover; background-position: center; cursor: pointer; }
+  .crate3d-card.movie-card { width: 170px; height: 255px; }
+  .crate3d-divider { background: linear-gradient(160deg, #8a6a3a, #6b4f28) !important; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 34px; font-weight: 700; color: rgba(var(--overlay-rgb),0.85); }
+  .crate3d-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .crate3d-controls button { width: auto; padding: 8px 16px; margin: 0; }
+  .crate3d-info { text-align: center; color: var(--dim); font-size: 12px; margin-bottom: 16px; }
+  .popout-panel { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); margin-top: 8px; margin-bottom: 12px; }
+  .popout-panel h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); font-weight: 600; }
+  .popout-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .popout-x { background: rgba(var(--overlay-rgb),0.05); border: 1px solid var(--line); color: var(--dim); width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; }
+  .bulk-toolbar-overlay { position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(var(--bg-rgb), 0.95); backdrop-filter: blur(20px); border-top: 1px solid var(--amber-dim); padding: 14px 16px; transform: translateY(100%); transition: transform 0.3s; }
+  .bulk-toolbar-overlay.visible { transform: translateY(0); }
+  .empty-state { text-align: center; padding: 48px 20px; }
+  .empty-state .es-icon { font-size: 46px; margin-bottom: 10px; display: block; }
+  .empty-state h4 { margin: 0 0 6px; font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--text); }
+  .empty-state p { margin: 0 0 18px; color: var(--dim); font-size: 13.5px; }
+  .empty-state button { width: auto; padding: 10px 22px; margin: 0; }
+  .browse-table th.col-art { width: 64px; text-align: center; }
+  .browse-table th.col-check { width: 32px; text-align: center; }
+  .browse-table td.col-check { width: 32px; text-align: center; padding: 6px 4px; }
+  .browse-table th.col-fav { width: 24px; }
+  .browse-table th.col-price { width: 80px; text-align: right; }
+  .browse-table th.col-action { width: 44px; text-align: right; padding-right: 14px; }
+  .browse-table td { padding: 8px 12px; border-bottom: 1px solid rgba(var(--overlay-rgb),0.04); vertical-align: middle; color: var(--text); }
+  .browse-table td.col-title { min-width: 170px; font-weight: 500; }
+  .browse-table td.col-artist { min-width: 130px; color: var(--dim); }
+  .browse-table td.col-art { width: 64px; padding: 6px; text-align: center; }
+  .browse-table td.col-price { text-align: right; font-weight: 600; color: var(--amber); white-space: nowrap; }
+  .browse-table td.col-action { text-align: right; color: rgba(var(--overlay-rgb),0.3); font-size: 16px; font-weight: bold; padding-right: 14px; }
+  .browse-table img.table-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: var(--surface2); display: inline-block; cursor: zoom-in; }
+  .browse-table img.table-thumb.movie-thumb { width: 40px; height: 58px; }
+  .browse-table tbody tr { cursor: pointer; transition: background 0.12s; }
+  .browse-table tbody tr:hover { background: rgba(var(--overlay-rgb),0.05); }
+  .add-btn { background: rgba(var(--amber-rgb),0.1); border: 1px solid var(--amber); color: var(--amber); border-radius: 12px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+  .grade-badge { display: inline-block; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; font-family: 'Oswald', sans-serif; }
+  .grade-badge.tier-mint { background: var(--c-mint); color: #fff; }
+  .grade-badge.tier-nm { background: var(--c-nm); color: #111; }
+  .grade-badge.tier-vg { background: var(--c-vg); color: #111; }
+  .grade-badge.tier-g { background: var(--c-g); color: #111; }
+  .grade-badge.tier-poor { background: var(--c-poor); color: #fff; }
+  .browse-fav { color: var(--amber); font-size: 13px; }
+  .browse-summary { color: var(--dim); font-size: 12px; margin: -6px 0 12px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; z-index: 600; padding: 20px; }
+  .modal.show { display: flex; }
+  .modalbox { background: rgba(var(--surface-rgb), 0.97); border: 1px solid rgba(var(--overlay-rgb),0.1); border-radius: var(--radius); padding: 24px; max-width: 460px; width: 100%; box-shadow: 0 24px 48px rgba(0,0,0,0.7); max-height: 90vh; overflow-y: auto; }
+  .closebtn { float: right; background: none; border: none; color: var(--dim); font-size: 22px; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-top: -10px; margin-right: -10px; }
+  .collrow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .collrow input[type=color] { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: none; padding: 0; cursor: pointer; }
+  .collrow input[type=text] { flex: 1; padding: 10px 12px; }
+  .collrow .delbtn { background: none; border: none; color: var(--dim); font-size: 16px; cursor: pointer; padding: 10px 12px; }
+  .addcollrow { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .addcollrow input[type=text] { flex: 1; padding: 10px 12px; }
+  .addcollrow input[type=color] { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: none; padding: 0; cursor: pointer; }
+  .search-shell { display: flex; align-items: center; gap: 6px; background: var(--input-bg); border: 1px solid rgba(var(--overlay-rgb),0.08); border-radius: 999px; padding: 4px 4px 4px 16px; }
+  .search-shell:focus-within { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-dim); }
+  .search-shell input[type=text] { border: none; background: none; padding: 10px 8px; border-radius: 0; box-shadow: none !important; }
+  .search-mode-btn { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid transparent; color: var(--dim); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+  .search-mode-btn.has-value { color: var(--amber); background: var(--amber-dim); }
+  .search-clear-btn { flex: 0 0 auto; background: none; border: none; color: var(--dim); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .settings-section { border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; background: rgba(var(--overlay-rgb),0.015); }
+  .settings-section-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; user-select: none; }
+  .settings-section-header .ss-icon { font-size: 16px; width: 20px; text-align: center; }
+  .settings-section-header .ss-title { font-family: 'Oswald', sans-serif; font-size: 13.5px; font-weight: 600; text-transform: uppercase; flex: 1; }
+  .settings-section-header .ss-sub { font-size: 11.5px; color: var(--dim); font-weight: 400; text-transform: none; display: block; margin-top: 2px; }
+  .settings-section-body { padding: 0 16px 16px; display: none; }
+  .settings-section.open .settings-section-body { display: block; }
+  .editor-tabs { display: flex; gap: 6px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .editor-tab { flex: 1; background: none; border: none; border-bottom: 2px solid transparent; color: var(--dim); font-family: 'Oswald', sans-serif; font-size: 12.5px; font-weight: 600; text-transform: uppercase; padding: 12px 6px; cursor: pointer; }
+  .editor-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .editor-topbar { max-width: var(--app-max-w); margin: 0 auto 16px; display: flex; justify-content: flex-start; }
+  .editor-back-btn { display: flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 10px 18px; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .editor-close-fab { position: fixed; top: 16px; right: 16px; z-index: 210; }
+  #tablePopout .ot-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #tablePopout .ot-info { flex: 1; min-width: 0; }
+  #tablePopout .ot-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tablePopout .ot-sub { font-size: 11.5px; color: var(--dim); }
+  #tablePopout .ot-played-check { width: 18px; height: 18px; cursor: pointer; accent-color: var(--amber); }
+  #tablePopout .ot-putback { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 6px; padding: 5px 10px; font-size: 11px; cursor: pointer; }
+  #tablePopout .ot-item.played .ot-title, #tablePopout .ot-item.played .ot-sub { opacity: 0.45; text-decoration: line-through; }
+
+  /* Onboarding & Login Gate */
+  #authGateView { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; }
+  .media-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .media-choice-card { background: var(--well-2); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px 12px; text-align: center; cursor: pointer; transition: 0.2s; }
+  .media-choice-card.selected { border-color: var(--amber); background: var(--amber-dim); }
+  .media-choice-card .mc-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .media-choice-card .mc-title { font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); text-transform: uppercase; }
+  .media-choice-card .mc-sub { font-size: 11.5px; color: var(--dim); margin-top: 4px; display: block; }
+  .api-guide-box { background: var(--well-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 12.5px; color: var(--dim); line-height: 1.5; margin-bottom: 14px; }
+  .api-guide-box b { color: var(--text); }
+  .api-guide-box a { color: var(--amber); }
+</style>
+</head>
+<body>
+<div id="appBg"></div>
+
+<!-- ==================== SIGN IN / ONBOARDING VIEW ==================== -->
+<div id="authGateView">
+  <div class="panel" style="max-width:460px; width:100%; margin:0;">
+    <div style="text-align:center; margin-bottom:22px;">
+      <div style="font-size:48px; line-height:1; margin-bottom:10px;">🪎</div>
+      <h1 style="margin:0 0 6px; font-size:30px; justify-content:center;">Trove</h1>
+      <p style="color:var(--dim); font-size:14px; margin:0; line-height:1.5;">Your personal catalogue for records, DVDs &amp; movies—saved directly to a private Google Sheet in your own Drive.</p>
+    </div>
+
+    <div id="stepGoogleSignIn">
+      <button class="primary" id="googleSignInBtn" style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:15px;">
+        <span>Sign in with Google</span>
+      </button>
+      <p style="color:var(--dim); font-size:12px; text-align:center; margin-top:12px; line-height:1.45;">
+        Trove automatically creates (or reconnects to) a single spreadsheet named <strong>Trove</strong> in your Google Drive. It cannot see any of your other files.
+      </p>
+    </div>
+
+    <div id="stepMediaSetup" style="display:none;">
+      <h3 style="margin:0 0 6px; font-size:16px; text-transform:uppercase;">What do you want to store in your Trove?</h3>
+      <p style="color:var(--dim); font-size:12.5px; margin:0 0 14px;">Select one or both—each gets its own tailored interface and spreadsheet tab.</p>
+
+      <div class="media-choice-grid">
+        <div class="media-choice-card selected" data-media="music" onclick="toggleMediaChoice(this)">
+          <span class="mc-icon">💿</span>
+          <span class="mc-title">Records &amp; Music</span>
+          <span class="mc-sub">Vinyl, CDs, Cassettes (Discogs)</span>
+        </div>
+        <div class="media-choice-card" data-media="movies" onclick="toggleMediaChoice(this)">
+          <span class="mc-icon">🎬</span>
+          <span class="mc-title">DVDs &amp; Movies</span>
+          <span class="mc-sub">4K, Blu-ray, DVD, TV (TMDB)</span>
+        </div>
+      </div>
+
+      <div id="onboardDiscogsBox" class="api-guide-box">
+        <b>Discogs Token (for Records &amp; Music):</b><br>
+        1. Log into <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com/settings/developers</a>.<br>
+        2. Click <b>Generate new token</b>, name it <code>Trove</code>, and paste it below:
+        <input type="text" id="onboardDiscogsInput" placeholder="Paste Discogs personal token (optional for now)" style="margin-top:8px;">
+      </div>
+
+      <div id="onboardTmdbBox" class="api-guide-box" style="display:none;">
+        <b>TMDB API Key (for DVDs &amp; Movies):</b><br>
+        1. Create a free account at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a>.<br>
+        2. Request a free <b>Developer</b> key and paste your <b>API Key (v3 auth)</b> below:
+        <input type="text" id="onboardTmdbInput" placeholder="Paste TMDB v3 API key (optional for now)" style="margin-top:8px;">
+      </div>
+
+      <button class="primary" id="finishOnboardBtn">Open My Trove 🪎</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP HEADER ==================== -->
+<header id="appHeader" style="display:none;">
+  <div class="header-top">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <h1><span class="brand-nest">🪎</span>Trove</h1>
+      <div class="media-switcher" id="mediaSwitcher" style="display:none;">
+        <button class="media-tab active" data-type="music" onclick="switchMediaType('music')">💿 Records</button>
+        <button class="media-tab" data-type="movies" onclick="switchMediaType('movies')">🎬 Movies</button>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="tableBtn" title="Session Queue" style="display:none;" onclick="toggleTablePopout()">🎧<span id="tableBadge" class="icon-badge" style="display:none;"></span></button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </div>
+
+  <div id="tablePopout" class="popout-panel" style="display:none;">
+    <h4 style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <span id="queueHeaderLabel">🎧 On the Table</span>
+      <button class="secondary" id="putBackAllBtn" style="width:auto; padding:5px 12px; font-size:11px; margin:0;">Clear Queue</button>
+    </h4>
+    <div id="onTableList"></div>
+  </div>
+
+  <div class="search-shell" id="searchPanel">
+    <span style="opacity:0.5;">🔎</span>
+    <input type="text" id="unifiedSearchInput" placeholder="Search your collection or lookup…">
+    <button class="search-clear-btn" id="clearSearchBtn" style="display:none;" title="Clear search" onclick="clearUnifiedSearch();">✕</button>
+    <button class="search-clear-btn" id="scanBarcodeBtn" title="Scan barcode" onclick="event.stopPropagation(); openBarcodeScanner();">📷</button>
+    <button class="search-mode-btn" id="searchModeToggleBtn" title="Search options" onclick="event.stopPropagation(); toggleSearchModeRow();">Collection</button>
+  </div>
+
+  <div id="searchModeToggle" class="popout-panel" style="margin-top:10px; display:none;">
+    <div class="popout-header">
+      <h4 style="margin:0;">Search Source</h4>
+      <button type="button" class="popout-x" title="Close" onclick="toggleSearchModeRow()">✕</button>
+    </div>
+    <div class="chiprow" style="margin:0;">
+      <button class="chip active" data-mode="collection">My Trove</button>
+      <button class="chip" data-mode="external" id="externalSearchChip">Discogs</button>
+      <button class="chip" data-mode="both">Both</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== DASHBOARD VIEW ==================== -->
+<div id="dashboardView" style="display:none;">
+  <div class="panel" id="loadingPanel" style="display:none;">
+    <div class="scanhint" style="text-align:center; padding:12px;">Searching…</div>
+  </div>
+
+  <div class="panel" id="externalResultsWrap" style="display:none;">
+    <h3 id="externalResultsHeading" style="font-size:14px; color:var(--text); text-transform:uppercase; letter-spacing:0.05em; margin:0 0 12px;">Results</h3>
+    <div id="externalResultsList"></div>
+  </div>
+
+  <div class="panel" id="collectionPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; gap:12px; flex-wrap:wrap;">
+      <h3 style="margin: 0; font-size: 20px; color: var(--text); font-weight: 600;" id="collectionHeading">💿 Records</h3>
+      <button class="secondary" style="width:auto; padding:8px 14px; font-size:12px;" onclick="openManualEntry()">+ Manual Entry</button>
+    </div>
+
+    <div class="chiprow" id="collectionFilterChips" style="margin-bottom: 12px;"></div>
+
+    <div class="filter-row" id="filterRow">
+      <select id="genreFilterSelect" class="pill-select"><option value="">All Genres</option></select>
+      <select id="formatFilterSelect" class="pill-select"><option value="">All Formats</option></select>
+    </div>
+
+    <div class="popout-panel" id="manageCratesPopout" style="display:none;">
+      <div class="popout-header">
+        <h4 style="margin:0;" id="manageGroupsHeading">✎ Manage Crates</h4>
+        <button type="button" class="popout-x" title="Close" onclick="toggleManageCratesPopout()">✕</button>
+      </div>
+      <div id="collEditList"></div>
+      <div class="addcollrow">
+        <input type="text" id="newCollName" placeholder="New group name">
+        <input type="color" id="newCollColor" value="#B08C5C">
+        <button class="secondary" id="addCollBtn">Add</button>
+      </div>
+    </div>
+
+    <div class="popout-panel" id="csvPopout" style="display:none;">
+      <div class="popout-header">
+        <h4 style="margin:0;">📥 CSV Backup &amp; Import</h4>
+        <button type="button" class="popout-x" title="Close" onclick="toggleCsvPopout()">✕</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="secondary" id="exportCsvBtn" style="width:auto; padding:8px 14px; font-size:12px; margin:0;">Export CSV</button>
+        <button class="secondary" id="importCsvBtn" style="width:auto; padding:8px 14px; font-size:12px; margin:0;">Import CSV</button>
+        <input type="file" id="importCsvFile" accept=".csv" style="display:none;">
+      </div>
+    </div>
+
+    <div class="chiprow" id="viewModeToggle" style="margin-bottom:10px; align-items:center;">
+      <button class="chip active" data-view="table" onclick="setBrowseViewMode('table')">▤ Table</button>
+      <button class="chip" data-view="crate" onclick="setBrowseViewMode('crate')" id="crateViewChip">🗃 Crate</button>
+      <button class="chip" data-view="wall" onclick="setBrowseViewMode('wall')">🖼 Wall</button>
+    </div>
+
+    <div class="browse-summary" id="browseSummary"></div>
+    <div id="collectionResultsList"></div>
+    <div id="crateGroupedView" style="display:none;"></div>
+    <div id="recordWallView" style="display:none;"></div>
+  </div>
+
+  <div class="panel collapsed" id="statsPanel">
+    <div class="panel-header" onclick="this.closest('.panel').classList.toggle('collapsed'); refreshStatsIfOpen();">
+      <h3>📊 Trove Stats</h3>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="panel-body">
+      <select id="statsCrateSelect" class="pill-select" style="margin-bottom:16px; width:100%;"><option value="">All Groups</option></select>
+      <div id="statsBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EDITOR VIEW (ADAPTS PER MEDIA TYPE) ==================== -->
+<div id="editorView" style="display:none;">
+  <div class="editor-topbar">
+    <button id="backToDashboardBtn" class="editor-back-btn">← Back</button>
+  </div>
+  <div class="editor-close-fab">
+    <button class="icon-btn" id="editorCloseBtn" title="Close">✕</button>
+  </div>
+  <div class="panel card" id="cardPanel">
+    <div class="alert alert-dup" id="dupWarning"><span>🪎</span><span></span></div>
+    <div class="editor-layout">
+      <div class="editor-sidebar">
+        <div class="coverwrap">
+          <img class="cover" id="cardCover" src="" title="Tap to zoom" onerror="this.style.visibility='hidden'">
+          <div class="cover-hint">Tap to zoom</div>
+        </div>
+        <div class="action-links" id="externalLinks" style="display:none;"></div>
+
+        <div class="field"><label id="coverPresentLabel">🗂️ Cover / Case</label>
+          <div class="pillrow" id="coverPills">
+            <button class="pill" data-v="Yes" data-tier="original"><b>Original</b></button>
+            <button class="pill" data-v="Repro"><b>Replacement</b></button>
+            <button class="pill" data-v="No" data-tier="poor"><b>Missing</b></button>
+          </div>
+        </div>
+
+        <div class="field"><label id="sleeveCondLabel">🗂️ Case / Sleeve Condition</label>
+          <div class="pillrow" id="sleeveCondPills"></div>
+        </div>
+
+        <div class="field"><label id="outerSleeveLabel">Outer Protective Sleeve</label>
+          <div class="pillrow" id="outerSleevePills">
+            <button class="pill" data-v="Yes"><b>Yes</b></button>
+            <button class="pill" data-v="No"><b>No</b></button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="fav-btn" type="button" id="favBtn" style="flex:1; margin-top:0;">☆ Favourite</button>
+          <button class="fav-btn" type="button" id="pullBtn" style="flex:1; margin-top:0;">🎧 Pull to Table</button>
+        </div>
+      </div>
+
+      <div class="editor-main">
+        <div class="editor-tabs">
+          <button type="button" class="editor-tab active" data-tab="details" onclick="switchEditorTab('details')">1. Details</button>
+          <button type="button" class="editor-tab" data-tab="condition" onclick="switchEditorTab('condition')">2. Discs &amp; Notes</button>
+        </div>
+
+        <div class="tab-pane active" data-tab-content="details">
+          <div class="grid-2">
+            <div class="field"><label for="fArtist" id="lblArtist">Artist</label><input type="text" id="fArtist"></div>
+            <div class="field"><label for="fTitle" id="lblTitle">Title</label><input type="text" id="fTitle"></div>
+          </div>
+          <div class="grid-4">
+            <div class="field"><label for="fYear">Year</label><input type="text" id="fYear"></div>
+            <div class="field"><label for="fFormat">Format</label><input type="text" id="fFormat" list="formatDatalist"></div>
+            <div class="field"><label for="fLabel" id="lblLabel">Label</label><input type="text" id="fLabel"></div>
+            <div class="field"><label for="fCatno" id="lblCatno">Catalog #</label><input type="text" id="fCatno"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="fBarcode">Barcode / UPC</label><input type="text" id="fBarcode" inputmode="numeric"></div>
+            <div class="field"><label for="fValue" id="lblValue">Estimated Value</label>
+              <div class="input-with-prefix">
+                <span id="valPrefix">$</span>
+                <input type="text" id="fValue" placeholder="0.00" inputmode="decimal">
+              </div>
+            </div>
+          </div>
+          <div class="field"><label for="fGenre">Genre / Style</label><input type="text" id="fGenre" list="genreDatalist"></div>
+        </div>
+
+        <div class="tab-pane" data-tab-content="condition">
+          <div class="field" id="discStepperWrap" style="margin-bottom: 20px;">
+            <label>Discs in Set</label>
+            <div class="grid-2" style="background: var(--well-1); padding: 16px; border-radius: 8px;">
+              <div>
+                <div class="stepper" style="margin: 0;">
+                  <button type="button" id="discsTotalMinus">−</button>
+                  <span class="stepval" id="discsTotalVal">1</span>
+                  <button type="button" id="discsTotalPlus">+</button>
+                </div>
+                <div class="steplabel" style="margin-top:6px; text-align: left; padding-left: 8px;">Expected</div>
+              </div>
+              <div>
+                <div class="stepper" style="margin: 0;">
+                  <button type="button" id="discsPresentMinus">−</button>
+                  <span class="stepval" id="discsPresentVal">1</span>
+                  <button type="button" id="discsPresentPlus">+</button>
+                </div>
+                <div class="steplabel" style="margin-top:6px; text-align: left; padding-left: 8px;">Present</div>
+              </div>
+            </div>
+            <div class="discwarn" id="discsWarn" style="display:none;"></div>
+          </div>
+
+          <div id="discConditionRows"></div>
+
+          <div class="field" style="margin-top: 20px;"><label for="fTracklist" id="lblTracklist">Tracklist</label>
+            <textarea id="fTracklist" style="min-height: 110px; font-family: monospace; font-size: 13px;"></textarea>
+          </div>
+          <div class="field"><label for="fNotes">Personal Notes</label><textarea id="fNotes" placeholder="Edition quirks, audio commentary, condition notes…"></textarea></div>
+        </div>
+
+        <hr style="border:0; border-bottom:1px solid rgba(var(--overlay-rgb), 0.05); margin: 24px 0;">
+        <div class="field"><label id="lblSaveGroup">Save To Crate</label>
+          <div class="pillrow collpicker" id="saveCollPills"></div>
+        </div>
+        <button id="backToDashboardBtnBottom" class="secondary" style="width:100%; margin-top:16px;">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="bulkToolbar" class="bulk-toolbar-overlay">
+  <span id="bulkCount" style="font-size:13px; color:var(--text); font-weight:600;"></span>
+  <select id="bulkMoveSelect" style="width:auto; min-width:140px;"></select>
+  <button class="secondary" id="bulkMoveBtn" style="width:auto; padding:6px 12px; font-size:12px; margin:0;">Move</button>
+  <button class="secondary" id="bulkFavBtn" style="width:auto; padding:6px 12px; font-size:12px; margin:0;">★ Favourite</button>
+  <button class="secondary" id="bulkPullBtn" style="width:auto; padding:6px 12px; font-size:12px; margin:0;">Queue</button>
+  <button class="secondary" id="bulkDeleteBtn" style="width:auto; padding:6px 12px; font-size:12px; margin:0; border-color:var(--red); color:var(--red);">Delete</button>
+  <button class="secondary" id="bulkClearBtn" style="width:auto; padding:6px 12px; font-size:12px; margin:0 0 0 auto;">Clear</button>
+</div>
+
+<div class="fab-container" id="fabContainer">
+  <div class="fab-inner">
+    <button class="secondary" id="discardBtn">Discard</button>
+    <button class="secondary" id="removeBtn" style="display:none; border-color:var(--red); color:var(--red);">Remove</button>
+    <button class="primary" id="saveBtn">Save to Trove</button>
+  </div>
+</div>
+
+<!-- ==================== SETTINGS MODAL ==================== -->
+<div class="modal" id="settingsModal">
+  <div class="modalbox">
+    <button class="closebtn" id="closeSettings" title="Close">✕</button>
+    <h3 style="margin-bottom:18px;">🪎 Trove Settings</h3>
+
+    <div class="settings-section open">
+      <div class="settings-section-header" onclick="this.closest('.settings-section').classList.toggle('open')">
+        <span class="ss-icon">🗂️</span>
+        <span class="ss-title">Enabled Media Collections<span class="ss-sub">Choose which media types appear in your Trove</span></span>
+      </div>
+      <div class="settings-section-body">
+        <div class="chiprow" style="margin:0;">
+          <button class="chip active" id="toggleMusicMediaBtn" onclick="toggleEnabledMedia('music')">💿 Records &amp; Music</button>
+          <button class="chip" id="toggleMoviesMediaBtn" onclick="toggleEnabledMedia('movies')">🎬 DVDs &amp; Movies</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section open">
+      <div class="settings-section-header" onclick="this.closest('.settings-section').classList.toggle('open')">
+        <span class="ss-icon">🔑</span>
+        <span class="ss-title">Your Personal API Keys<span class="ss-sub">Bring your own free keys for metadata &amp; cover art</span></span>
+      </div>
+      <div class="settings-section-body">
+        <div class="field">
+          <label for="discogsTokenInput">Discogs Personal Token (Records &amp; Music)</label>
+          <input type="text" id="discogsTokenInput" placeholder="Paste Discogs token">
+          <small class="scanhint">Get yours free at <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener" style="color:var(--amber);">discogs.com/settings/developers</a> &rarr; Generate new token.</small>
+        </div>
+
+        <div class="field">
+          <label for="tmdbKeyInput">TMDB API Key v3 (DVDs &amp; Movies)</label>
+          <input type="text" id="tmdbKeyInput" placeholder="Paste TMDB v3 API key">
+          <small class="scanhint">Get yours free at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener" style="color:var(--amber);">themoviedb.org/settings/api</a> &rarr; Request Developer key.</small>
+        </div>
+
+        <button class="primary" id="saveApiKeysBtn">Save API Keys</button>
+      </div>
+    </div>
+
+    <div class="settings-section open">
+      <div class="settings-section-header" onclick="this.closest('.settings-section').classList.toggle('open')">
+        <span class="ss-icon">📊</span>
+        <span class="ss-title">Google Sheet &amp; Account<span class="ss-sub" id="connectedAccountInfo">Connected to Google Drive</span></span>
+      </div>
+      <div class="settings-section-body">
+        <a id="openSheetLink" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" class="secondary" style="display:block; text-align:center; text-decoration:none; margin-bottom:10px;">Open My Trove Google Sheet ↗</a>
+        <div class="chiprow" id="themeToggle" style="margin-bottom:12px;">
+          <button class="chip" data-theme="dark" onclick="setTheme('dark')">🌙 Dark</button>
+          <button class="chip" data-theme="light" onclick="setTheme('light')">☀️ Light</button>
+          <button class="chip active" data-theme="system" onclick="setTheme('system')">🖥 Match Device</button>
+        </div>
+        <button class="secondary" style="width:100%; border-color:var(--red); color:var(--red);" id="signOutBtn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="zoomModal">
+  <div class="modalbox" style="max-width:min(96vw,860px); padding:10px;">
+    <button class="closebtn" id="closeZoom" title="Close">✕</button>
+    <img id="zoomImg" src="" style="width:100%; border-radius:10px; display:block; background:#000;">
+  </div>
+</div>
+
+<div class="modal" id="barcodeModal">
+  <div class="modalbox" style="max-width:420px;">
+    <button class="closebtn" id="closeBarcodeScanner" title="Close">✕</button>
+    <h3 style="margin:0 0 4px;">📷 Scan Barcode</h3>
+    <div class="scanhint" style="margin-bottom:14px;">Point the camera at the barcode on the cover or case.</div>
+    <div id="barcodeReader" style="width:100%; border-radius:10px; overflow:hidden; background:#000; min-height:200px;"></div>
+    <div id="barcodeStatus" class="scanhint" style="margin-top:10px; text-align:center;">Starting camera…</div>
+    <hr style="border:0; border-bottom:1px solid rgba(var(--overlay-rgb), 0.08); margin:16px 0;">
+    <div class="field" style="margin:0;">
+      <label for="barcodeManualInput">Or type barcode manually</label>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="barcodeManualInput" inputmode="numeric" placeholder="e.g. 0602537351098" style="flex:1;">
+        <button class="secondary" id="barcodeManualBtn" style="width:auto; padding:10px 16px; margin:0;">Search</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="genreDatalist"></datalist>
+<datalist id="formatDatalist"></datalist>
+
+<script>
+// =========================================================================
+// HOST CONFIGURATION: Paste your Google Cloud Web Client ID below
+// =========================================================================
+const GOOGLE_CLIENT_ID = "522819971755-gocb0kta875ms5omm1kjhpv3gm52bh9g.apps.googleusercontent.com";
+const GOOGLE_SCOPES = "https://www.googleapis.com/auth/drive.file";
+
+const COLUMNS = [
+  'id', 'collection', 'artist', 'title', 'year', 'format', 'label', 'catno', 'genre',
+  'notes', 'tracklist', 'barcode', 'estimatedValue', 'coverImage', 'sleevePresent',
+  'innerSleeve', 'outerSleeve', 'discsTotal', 'discsPresent', 'discsMissing',
+  'mediaCondition', 'sleeveCondition', 'favourite', 'externalId', 'pulledAt', 'played', 'dateAdded'
+];
+
+// Media Profile Definitions (Tailors UI labels, formats, and search APIs per media type)
+const MEDIA_PROFILES = {
+  music: {
+    tabName: 'Music',
+    heading: '💿 Records & Music',
+    externalName: 'Discogs',
+    groupSingular: 'Crate',
+    groupPlural: 'Crates',
+    queueLabel: '🎧 On the Table',
+    pullLabel: '🎧 Pull to Table',
+    pulledLabel: '🎧 On the Table',
+    artistLabel: 'Artist',
+    titleLabel: 'Album / Release Title',
+    labelLabel: 'Record Label',
+    catnoLabel: 'Catalog #',
+    valueLabel: 'Estimated Value',
+    valuePrefix: '$',
+    tracklistLabel: 'Tracklist',
+    coverLabel: '🗂️ Sleeve / Jacket',
+    condLabel: '🗂️ Sleeve Condition',
+    outerLabel: 'Outer Plastic Sleeve',
+    discCondLabel: 'Vinyl Condition',
+    innerLabel: 'Inner Sleeve',
+    formats: ['Vinyl', 'LP', '12"', '7"', '10"', 'CD', 'Cassette', 'Box Set'],
+    genres: ['Rock', 'Pop', 'Jazz', 'Blues', 'Soul', 'Funk', 'Hip Hop', 'Electronic', 'House', 'Techno', 'Folk', 'Country', 'Classical', 'Reggae', 'Punk', 'Metal', 'Indie', 'R&B'],
+    defaultGroups: [{ id: 'wishlist', name: 'Wishlist', color: '#A87C63' }]
+  },
+  movies: {
+    tabName: 'Movies',
+    heading: '🎬 DVDs & Movies',
+    externalName: 'TMDB',
+    groupSingular: 'Shelf',
+    groupPlural: 'Shelves',
+    queueLabel: '🎬 Up Next',
+    pullLabel: '🎬 Add to Up Next',
+    pulledLabel: '🎬 Up Next',
+    artistLabel: 'Director / Creator',
+    titleLabel: 'Movie / Series Title',
+    labelLabel: 'Studio / Distributor',
+    catnoLabel: 'Region Code (e.g. Region B / All)',
+    valueLabel: 'Rating / Est. Value',
+    valuePrefix: '$',
+    tracklistLabel: 'Synopsis & Cast',
+    coverLabel: '📀 Case / Packaging',
+    condLabel: '📀 Case Condition',
+    outerLabel: 'Slipcover / Steelbook Protector',
+    discCondLabel: 'Disc Surface Condition',
+    innerLabel: 'Insert / Booklet',
+    formats: ['4K UHD', 'Blu-ray', 'DVD', 'VHS', 'Steelbook', 'Box Set', 'LaserDisc'],
+    genres: ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy', 'Horror', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'Western'],
+    defaultGroups: [{ id: 'watchlist', name: 'Watchlist', color: '#7C8FA6' }]
+  }
+};
+
+// State
+let tokenClient = null;
+let googleAccessToken = null;
+let spreadsheetId = null;
+let enabledMedia = ['music'];
+let activeMedia = 'music';
+let discogsToken = '';
+let tmdbApiKey = '';
+
+let collectionsByMedia = {
+  music: MEDIA_PROFILES.music.defaultGroups.slice(),
+  movies: MEDIA_PROFILES.movies.defaultGroups.slice()
+};
+let activeCollectionId = 'wishlist';
+let cacheByMedia = { music: null, movies: null };
+
+let currentRowIndex = null;
+let currentSelection = null;
+let currentExternalId = '';
+let currentExternalUrl = '';
+let currentFavourite = false;
+let currentPulledAt = null;
+let discsTotal = 1;
+let discsPresent = 1;
+let lastRenderedDiscsTotal = 0;
+let browseFilters = [];
+let browseFavOnly = false;
+let browseGenreFilter = '';
+let browseFormatFilter = '';
+let browseSortMode = 'artist';
+let browseSortDir = 1;
+let browseViewMode = 'table';
+let selectedRowIds = new Set();
+let searchMode = 'collection';
+let searchDebounce = null;
+let toastTimer = null;
+
+const $ = id => document.getElementById(id);
+const escHtml = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const profile = () => MEDIA_PROFILES[activeMedia];
+const getCollections = () => collectionsByMedia[activeMedia] || profile().defaultGroups;
+const getActiveCollection = () => getCollections().find(c => c.id === activeCollectionId) || getCollections()[0];
+
+// Generate inline PWA manifest & PNG Apple Touch Icon with 🪎
+(function setupBrandAssets(){
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 180; canvas.height = 180;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#181512';
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.font = '110px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🪎', 94, 98);
+    const pngUrl = canvas.toDataURL('image/png');
+    $('dynamicAppleIcon').href = pngUrl;
+    const manifest = {
+      name: 'Trove',
+      short_name: 'Trove',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#0D0B09',
+      theme_color: '#0D0B09',
+      icons: [{ src: pngUrl, sizes: '180x180', type: 'image/png' }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    $('dynamicManifest').href = URL.createObjectURL(blob);
+  } catch(e){}
+})();
+
+// Load local settings
+function loadLocalPrefs(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('trove-prefs') || '{}');
+    if (Array.isArray(saved.enabledMedia) && saved.enabledMedia.length) enabledMedia = saved.enabledMedia;
+    if (saved.activeMedia && enabledMedia.includes(saved.activeMedia)) activeMedia = saved.activeMedia;
+    discogsToken = saved.discogsToken || '';
+    tmdbApiKey = saved.tmdbApiKey || '';
+    spreadsheetId = saved.spreadsheetId || null;
+    if (saved.collectionsByMedia) collectionsByMedia = saved.collectionsByMedia;
+    googleAccessToken = sessionStorage.getItem('trove-google-token') || null;
+  } catch(e){}
+  $('discogsTokenInput').value = discogsToken;
+  $('tmdbKeyInput').value = tmdbApiKey;
+  syncMediaSettingsUI();
+}
+function saveLocalPrefs(){
+  try {
+    localStorage.setItem('trove-prefs', JSON.stringify({
+      enabledMedia, activeMedia, discogsToken, tmdbApiKey, spreadsheetId, collectionsByMedia
+    }));
+  } catch(e){}
+}
+
+// =========================================================================
+// GOOGLE SIGN-IN & DRIVE / SHEETS API
+// =========================================================================
+window.onload = () => {
+  loadLocalPrefs();
+  if (window.google && google.accounts && google.accounts.oauth2) {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: GOOGLE_SCOPES,
+      callback: async (resp) => {
+        if (resp.error) { toast('Google sign-in cancelled or failed', true); return; }
+        googleAccessToken = resp.access_token;
+        sessionStorage.setItem('trove-google-token', googleAccessToken);
+        await onGoogleAuthenticated();
+      }
+    });
+  }
+  if (googleAccessToken && spreadsheetId) {
+    startApp();
+  } else {
+    $('authGateView').style.display = 'flex';
+  }
+};
+
+$('googleSignInBtn').onclick = () => {
+  if (GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID')) {
+    toast('Host setup needed: Add your Google Client ID in index.html', true);
+    return;
+  }
+  if (!tokenClient) { toast('Google Sign-In library still loading—try again in a second', true); return; }
+  tokenClient.requestAccessToken({ prompt: '' });
+};
+
+function toggleMediaChoice(card){
+  card.classList.toggle('selected');
+  const selected = [...document.querySelectorAll('.media-choice-card.selected')].map(el => el.dataset.media);
+  if (!selected.length) { card.classList.add('selected'); return; }
+  $('onboardDiscogsBox').style.display = selected.includes('music') ? 'block' : 'none';
+  $('onboardTmdbBox').style.display = selected.includes('movies') ? 'block' : 'none';
+}
+
+async function onGoogleAuthenticated(){
+  $('googleSignInBtn').disabled = true;
+  $('googleSignInBtn').textContent = 'Connecting to Google Drive…';
+  try {
+    // 1. Find existing "Trove" spreadsheet created by this app, or create one
+    const existingId = await findOrCreateTroveSheet();
+    const isBrandNew = !spreadsheetId && existingId.created;
+    spreadsheetId = existingId.id;
+    $('openSheetLink').href = 'https://docs.google.com/spreadsheets/d/' + spreadsheetId;
+    saveLocalPrefs();
+
+    if (isBrandNew) {
+      $('stepGoogleSignIn').style.display = 'none';
+      $('stepMediaSetup').style.display = 'block';
+    } else {
+      startApp();
+    }
+  } catch(e) {
+    toast('Could not access Google Sheets: ' + e.message, true);
+    $('googleSignInBtn').disabled = false;
+    $('googleSignInBtn').textContent = 'Sign in with Google';
+  }
+}
+
+$('finishOnboardBtn').onclick = () => {
+  const chosen = [...document.querySelectorAll('.media-choice-card.selected')].map(el => el.dataset.media);
+  enabledMedia = chosen.length ? chosen : ['music'];
+  activeMedia = enabledMedia[0];
+  const dTok = $('onboardDiscogsInput').value.trim();
+  const tKey = $('onboardTmdbInput').value.trim();
+  if (dTok) { discogsToken = dTok; $('discogsTokenInput').value = dTok; }
+  if (tKey) { tmdbApiKey = tKey; $('tmdbKeyInput').value = tKey; }
+  saveLocalPrefs();
+  syncMediaSettingsUI();
+  startApp();
+};
+
+async function googleApiFetch(url, options = {}){
+  const headers = { 'Authorization': 'Bearer ' + googleAccessToken, 'Content-Type': 'application/json', ...(options.headers || {}) };
+  const res = await fetch(url, { ...options, headers });
+  if (res.status === 401) {
+    sessionStorage.removeItem('trove-google-token');
+    googleAccessToken = null;
+    toast('Session expired — please sign in again', true);
+    $('appHeader').style.display = 'none';
+    $('dashboardView').style.display = 'none';
+    $('editorView').style.display = 'none';
+    $('authGateView').style.display = 'flex';
+    throw new Error('Unauthorized');
+  }
+  const data = await res.json();
+  if (!res.ok) throw new Error((data.error && data.error.message) || 'Google API error');
+  return data;
+}
+
+async function findOrCreateTroveSheet(){
+  const q = encodeURIComponent("name='Trove' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false");
+  const search = await googleApiFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`);
+  if (search.files && search.files.length > 0) {
+    return { id: search.files[0].id, created: false };
+  }
+  // Create new spreadsheet with Music, Movies, and Config tabs
+  const created = await googleApiFetch('https://sheets.googleapis.com/v4/spreadsheets', {
+    method: 'POST',
+    body: JSON.stringify({
+      properties: { title: 'Trove' },
+      sheets: [
+        { properties: { title: 'Music', gridProperties: { frozenRowCount: 1 } } },
+        { properties: { title: 'Movies', gridProperties: { frozenRowCount: 1 } } }
+      ]
+    })
+  });
+  const id = created.spreadsheetId;
+  // Write header rows to both tabs
+  await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${id}/values:batchUpdate`, {
+    method: 'POST',
+    body: JSON.stringify({
+      valueInputOption: 'RAW',
+      data: [
+        { range: 'Music!A1:AA1', values: [COLUMNS] },
+        { range: 'Movies!A1:AA1', values: [COLUMNS] }
+      ]
+    })
+  });
+  return { id, created: true };
+}
+
+async function ensureTabExists(tabName){
+  const meta = await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}?fields=sheets.properties.title`);
+  const exists = (meta.sheets || []).some(s => s.properties.title === tabName);
+  if (!exists) {
+    await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}:batchUpdate`, {
+      method: 'POST',
+      body: JSON.stringify({ requests: [{ addSheet: { properties: { title: tabName, gridProperties: { frozenRowCount: 1 } } } }] })
+    });
+    await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:AA1?valueInputOption=RAW`, {
+      method: 'PUT',
+      body: JSON.stringify({ values: [COLUMNS] })
+    });
+  }
+}
+
+async function fetchSheetRows(tabName){
+  await ensureTabExists(tabName);
+  const res = await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:AA`);
+  const values = res.values || [];
+  if (values.length <= 1) return [];
+  const headers = values[0];
+  return values.slice(1).map((row, idx) => {
+    const obj = { _sheetRow: idx + 2 };
+    headers.forEach((h, i) => obj[h] = row[i] || '');
+    obj.rowIndex = Number(obj.id) || (idx + 2);
+    return obj;
+  }).filter(r => r.artist || r.title).reverse();
+}
+
+async function appendSheetRow(tabName, recordObj){
+  await ensureTabExists(tabName);
+  const row = COLUMNS.map(c => recordObj[c] !== undefined ? String(recordObj[c]) : '');
+  await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:append?valueInputOption=RAW`, {
+    method: 'POST',
+    body: JSON.stringify({ values: [row] })
+  });
+}
+
+async function rewriteEntireTab(tabName, recordsOldestFirst){
+  await ensureTabExists(tabName);
+  const rows = [COLUMNS, ...recordsOldestFirst.map(rec => COLUMNS.map(c => rec[c] !== undefined ? String(rec[c]) : ''))];
+  await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:AA:clear`, { method: 'POST' });
+  await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1?valueInputOption=RAW`, {
+    method: 'PUT',
+    body: JSON.stringify({ values: rows })
+  });
+}
+
+// =========================================================================
+// STARTUP & MEDIA PROFILE SWITCHING
+// =========================================================================
+function startApp(){
+  $('authGateView').style.display = 'none';
+  $('appHeader').style.display = '';
+  $('dashboardView').style.display = 'block';
+  $('openSheetLink').href = 'https://docs.google.com/spreadsheets/d/' + spreadsheetId;
+  applyMediaProfileUI();
+  loadLibrary();
+}
+
+function toggleEnabledMedia(type){
+  if (enabledMedia.includes(type)) {
+    if (enabledMedia.length === 1) { toast('Keep at least one media type enabled', true); return; }
+    enabledMedia = enabledMedia.filter(m => m !== type);
+    if (activeMedia === type) activeMedia = enabledMedia[0];
+  } else {
+    enabledMedia.push(type);
+  }
+  saveLocalPrefs();
+  syncMediaSettingsUI();
+  applyMediaProfileUI();
+  loadLibrary();
+}
+
+function syncMediaSettingsUI(){
+  $('toggleMusicMediaBtn').classList.toggle('active', enabledMedia.includes('music'));
+  $('toggleMoviesMediaBtn').classList.toggle('active', enabledMedia.includes('movies'));
+  $('mediaSwitcher').style.display = enabledMedia.length > 1 ? 'inline-flex' : 'none';
+}
+
+function switchMediaType(type){
+  if (!enabledMedia.includes(type) || activeMedia === type) return;
+  activeMedia = type;
+  browseFilters = [];
+  browseFavOnly = false;
+  browseGenreFilter = '';
+  browseFormatFilter = '';
+  selectedRowIds.clear();
+  refreshBulkToolbar();
+  saveLocalPrefs();
+  applyMediaProfileUI();
+  loadLibrary();
+}
+
+function applyMediaProfileUI(){
+  const p = profile();
+  document.querySelectorAll('.media-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.type === activeMedia));
+  $('collectionHeading').textContent = p.heading;
+  $('externalSearchChip').textContent = p.externalName;
+  $('manageGroupsHeading').textContent = '✎ Manage ' + p.groupPlural;
+  $('crateViewChip').textContent = activeMedia === 'movies' ? '🗃 Shelf' : '🗃 Crate';
+  $('queueHeaderLabel').textContent = p.queueLabel;
+  $('lblArtist').textContent = p.artistLabel;
+  $('lblTitle').textContent = p.titleLabel;
+  $('lblLabel').textContent = p.labelLabel;
+  $('lblCatno').textContent = p.catnoLabel;
+  $('lblValue').textContent = p.valueLabel;
+  $('lblTracklist').textContent = p.tracklistLabel;
+  $('coverPresentLabel').textContent = p.coverLabel;
+  $('sleeveCondLabel').textContent = p.condLabel;
+  $('outerSleeveLabel').textContent = p.outerLabel;
+  $('lblSaveGroup').textContent = 'Save To ' + p.groupSingular;
+
+  activeCollectionId = getCollections()[0].id;
+  renderBrowseFilters();
+  renderSaveCollPills();
+  renderCollEditList();
+  populateDatalists();
+  syncSearchModeUI(searchMode);
+}
+
+// =========================================================================
+// EXTERNAL METADATA APIs (DISCOGS FOR MUSIC, TMDB FOR MOVIES/TV)
+// =========================================================================
+async function searchExternalMedia(query, isBarcode = false){
+  if (activeMedia === 'music') {
+    if (!discogsToken) {
+      toast('Add your free Discogs token in ⚙ Settings first', true);
+      $('settingsModal').classList.add('show');
+      return [];
+    }
+    const qs = new URLSearchParams({ type: 'release' });
+    if (isBarcode) qs.set('barcode', query); else qs.set('q', query);
+    const res = await fetch('https://api.discogs.com/database/search?' + qs.toString(), {
+      headers: { 'Authorization': 'Discogs token=' + discogsToken }
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Discogs error');
+    return (data.results || []).slice(0, 12).map(r => {
+      const parts = (r.title || '').split(' - ');
+      return {
+        source: 'discogs',
+        id: r.id,
+        artist: parts.length > 1 ? parts[0] : (r.artist || ''),
+        title: parts.length > 1 ? parts.slice(1).join(' - ') : (r.title || ''),
+        year: r.year || '',
+        format: (r.format || []).join(', '),
+        label: r.label ? (Array.isArray(r.label) ? r.label[0] : r.label) : '',
+        catno: r.catno || '',
+        genre: [...(r.genre || []), ...(r.style || [])].join(', '),
+        barcode: r.barcode || (isBarcode ? query : ''),
+        cover: r.cover_image || r.thumb || '',
+        url: r.uri ? ('https://www.discogs.com' + r.uri) : ''
+      };
+    });
+  } else {
+    if (!tmdbApiKey) {
+      toast('Add your free TMDB API key in ⚙ Settings first', true);
+      $('settingsModal').classList.add('show');
+      return [];
+    }
+    const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(tmdbApiKey)}&query=${encodeURIComponent(query)}&include_adult=false`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.status_message || 'TMDB error');
+    const genreMap = { 28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',9648:'Mystery',10749:'Romance',878:'Sci-Fi',53:'Thriller',10752:'War',37:'Western' };
+    return (data.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, 12).map(r => ({
+      source: 'tmdb',
+      mediaType: r.media_type,
+      id: r.id,
+      artist: '',
+      title: r.title || r.name || '',
+      year: (r.release_date || r.first_air_date || '').slice(0, 4),
+      format: r.media_type === 'tv' ? 'TV Series (Blu-ray/DVD)' : 'Blu-ray / DVD',
+      label: '',
+      catno: 'Region All',
+      genre: (r.genre_ids || []).map(id => genreMap[id]).filter(Boolean).join(', '),
+      barcode: isBarcode ? query : '',
+      cover: r.poster_path ? ('https://image.tmdb.org/t/p/w500' + r.poster_path) : '',
+      overview: r.overview || '',
+      url: `https://www.themoviedb.org/${r.media_type}/${r.id}`
+    }));
+  }
+}
+
+async function enrichSelectedCandidate(item){
+  try {
+    if (item.source === 'discogs' && discogsToken) {
+      const res = await fetch(`https://api.discogs.com/releases/${item.id}`, {
+        headers: { 'Authorization': 'Discogs token=' + discogsToken }
+      });
+      const data = await res.json();
+      if (res.ok) {
+        let discs = 0;
+        (data.formats || []).forEach(f => { const q = parseInt(f.qty, 10); if (!isNaN(q)) discs += q; });
+        if (discs > 0) { discsTotal = discs; discsPresent = discs; updateDiscsUI(); }
+        if (!$('fTracklist').value.trim() && data.tracklist) {
+          $('fTracklist').value = data.tracklist.map(t => [t.position, t.title, t.duration ? `(${t.duration})` : ''].filter(Boolean).join(' ')).join('\n');
+        }
+        if (!$('fValue').value.trim() && typeof data.lowest_price === 'number') {
+          $('fValue').value = data.lowest_price.toFixed(2);
+        }
+      }
+    } else if (item.source === 'tmdb' && tmdbApiKey) {
+      const res = await fetch(`https://api.themoviedb.org/3/${item.mediaType}/${item.id}?api_key=${encodeURIComponent(tmdbApiKey)}&append_to_response=credits`);
+      const data = await res.json();
+      if (res.ok) {
+        const directors = ((data.credits && data.credits.crew) || []).filter(c => c.job === 'Director').map(c => c.name);
+        const creators = (data.created_by || []).map(c => c.name);
+        $('fArtist').value = [...directors, ...creators].join(', ');
+        const studios = (data.production_companies || []).slice(0, 2).map(s => s.name);
+        $('fLabel').value = studios.join(', ');
+        const cast = ((data.credits && data.credits.cast) || []).slice(0, 6).map(c => c.name).join(', ');
+        const runtime = data.runtime ? `${data.runtime} min` : (data.number_of_seasons ? `${data.number_of_seasons} Season(s)` : '');
+        $('fTracklist').value = [runtime && `Runtime: ${runtime}`, cast && `Cast: ${cast}`, '', data.overview || ''].filter(Boolean).join('\n');
+      }
+    }
+  } catch(e){}
+}
+
+// =========================================================================
+// SEARCH & BROWSE
+// =========================================================================
+function syncSearchModeUI(mode){
+  document.querySelectorAll('#searchModeToggle .chip').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  const label = mode === 'collection' ? 'My Trove' : mode === 'external' ? profile().externalName : 'Both';
+  $('searchModeToggleBtn').textContent = label;
+  $('searchModeToggleBtn').classList.toggle('has-value', mode !== 'collection');
+}
+function toggleSearchModeRow(){
+  const el = $('searchModeToggle');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+function setSearchMode(mode){
+  searchMode = mode;
+  syncSearchModeUI(mode);
+  const q = $('unifiedSearchInput').value.trim();
+  if (mode === 'collection') {
+    $('externalResultsWrap').style.display = 'none';
+    renderLibrary();
+  } else if (q.length >= 2) {
+    runExternalSearch(q);
+  }
+}
+document.querySelectorAll('#searchModeToggle .chip').forEach(b => b.onclick = () => setSearchMode(b.dataset.mode));
+
+$('unifiedSearchInput').addEventListener('input', () => {
+  clearTimeout(searchDebounce);
+  const q = $('unifiedSearchInput').value.trim();
+  $('clearSearchBtn').style.display = q ? 'inline-block' : 'none';
+  searchDebounce = setTimeout(() => {
+    if (searchMode !== 'external') renderLibrary();
+    if ((searchMode === 'external' || searchMode === 'both') && q.length >= 3) runExternalSearch(q);
+    else if (!q) $('externalResultsWrap').style.display = 'none';
+  }, 600);
+});
+
+$('unifiedSearchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    clearTimeout(searchDebounce);
+    const q = $('unifiedSearchInput').value.trim();
+    if (q) runExternalSearch(q);
+  }
+});
+
+function clearUnifiedSearch(){
+  $('unifiedSearchInput').value = '';
+  $('clearSearchBtn').style.display = 'none';
+  $('externalResultsWrap').style.display = 'none';
+  renderLibrary();
+}
+
+async function runExternalSearch(query, isBarcode = false){
+  $('loadingPanel').style.display = 'block';
+  $('externalResultsWrap').style.display = 'none';
+  try {
+    const results = await searchExternalMedia(query, isBarcode);
+    $('loadingPanel').style.display = 'none';
+    $('externalResultsHeading').textContent = 'On ' + profile().externalName;
+    const list = $('externalResultsList');
+    if (!results.length) {
+      list.innerHTML = '<div class="scanhint">No matches found.</div>';
+    } else {
+      const isMovie = activeMedia === 'movies';
+      list.innerHTML = `<div class="table-wrapper"><table class="browse-table"><thead><tr><th class="col-art"></th><th>${escHtml(profile().artistLabel)}</th><th>Title</th><th>Year</th><th>Format</th><th class="col-action"></th></tr></thead><tbody>` +
+        results.map((r, i) => `<tr data-idx="${i}">
+          <td class="col-art">${r.cover ? `<img class="table-thumb ${isMovie ? 'movie-thumb' : ''}" src="${escHtml(r.cover)}">` : ''}</td>
+          <td class="col-artist">${escHtml(r.artist || (isMovie ? 'Movie / TV' : ''))}</td>
+          <td class="col-title">${escHtml(r.title)}</td>
+          <td>${escHtml(r.year)}</td>
+          <td>${escHtml(r.format)}</td>
+          <td class="col-action"><button class="add-btn">Add +</button></td>
+        </tr>`).join('') + `</tbody></table></div>`;
+      list.querySelectorAll('tbody tr').forEach((tr, i) => tr.onclick = () => selectExternalCandidate(results[i]));
+    }
+    $('externalResultsWrap').style.display = 'block';
+  } catch(e) {
+    $('loadingPanel').style.display = 'none';
+    toast(e.message || 'Lookup failed', true);
+  }
+}
+
+async function loadLibrary(){
+  const tab = profile().tabName;
+  // Instant local cache
+  try {
+    const cached = localStorage.getItem('trove-cache-' + tab);
+    if (cached) { cacheByMedia[activeMedia] = JSON.parse(cached); renderLibrary(); }
+  } catch(e){}
+
+  if (!cacheByMedia[activeMedia]) {
+    $('collectionResultsList').innerHTML = '<div class="scanhint">Loading your Trove from Google Sheets…</div>';
+  }
+
+  try {
+    const rows = await fetchSheetRows(tab);
+    cacheByMedia[activeMedia] = rows;
+    try { localStorage.setItem('trove-cache-' + tab, JSON.stringify(rows)); } catch(e){}
+    populateGenreFormatFilters();
+    renderLibrary();
+    refreshOnTableBadge();
+  } catch(e) {
+    if (!cacheByMedia[activeMedia]) {
+      $('collectionResultsList').innerHTML = '<div class="scanhint">Could not load Google Sheet. Check Settings or sign in again.</div>';
+    }
+  }
+}
+
+function getFilteredLibrary(){
+  let list = (cacheByMedia[activeMedia] || []).slice();
+  const q = $('unifiedSearchInput').value.trim().toLowerCase();
+  if (q && searchMode !== 'external') {
+    list = list.filter(r => ((r.artist||'') + ' ' + (r.title||'') + ' ' + (r.label||'') + ' ' + (r.genre||'') + ' ' + (r.catno||'')).toLowerCase().includes(q));
+  }
+  if (browseFilters.length > 0) {
+    const names = browseFilters.map(id => (getCollections().find(c => c.id === id) || {}).name || '');
+    list = list.filter(r => names.includes(String(r.collection || '').trim()));
+  }
+  if (browseFavOnly) list = list.filter(r => r.favourite === 'Yes');
+  if (browseGenreFilter) list = list.filter(r => String(r.genre || '').split(',').map(g => g.trim()).includes(browseGenreFilter));
+  if (browseFormatFilter) list = list.filter(r => String(r.format || '').split(',').map(f => f.trim()).includes(browseFormatFilter));
+
+  const dir = browseSortDir;
+  if (browseSortMode === 'artist') list.sort((a,b) => dir * (a.artist||'').localeCompare(b.artist||''));
+  else if (browseSortMode === 'title') list.sort((a,b) => dir * (a.title||'').localeCompare(b.title||''));
+  else if (browseSortMode === 'year') list.sort((a,b) => dir * ((parseInt(a.year,10)||0) - (parseInt(b.year,10)||0)));
+  else if (browseSortMode === 'price') list.sort((a,b) => dir * ((parseFloat(a.estimatedValue)||0) - (parseFloat(b.estimatedValue)||0)));
+  return list;
+}
+
+function renderLibrary(){
+  const list = getFilteredLibrary();
+  const summary = $('browseSummary');
+  let total = 0, priced = 0;
+  list.forEach(r => { const v = parseFloat(r.estimatedValue); if (!isNaN(v) && v > 0) { total += v; priced++; } });
+  summary.textContent = list.length + (list.length === 1 ? ' item' : ' items') + (priced ? ` · est. $${total.toFixed(2)}` : '');
+
+  if (browseViewMode === 'crate') { renderCrate3DView(list); return; }
+  if (browseViewMode === 'wall') { renderWallView(list); return; }
+
+  const wrap = $('collectionResultsList');
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state">
+      <span class="es-icon">🪎</span>
+      <h4>Your ${escHtml(profile().tabName)} Trove is empty</h4>
+      <p>Search ${escHtml(profile().externalName)} above or tap Manual Entry to log your first item.</p>
+      <button class="primary" onclick="setSearchMode('external'); $('unifiedSearchInput').focus();">Search ${escHtml(profile().externalName)}</button>
+    </div>`;
+    return;
+  }
+
+  const isMovie = activeMedia === 'movies';
+  wrap.innerHTML = `<div class="table-wrapper"><table class="browse-table"><thead><tr>
+    <th class="col-check"><input type="checkbox" id="browseSelectAll"></th>
+    <th class="col-art"></th><th class="col-fav"></th>
+    <th class="sortable" onclick="setBrowseSort('artist')">${escHtml(profile().artistLabel)}</th>
+    <th class="sortable" onclick="setBrowseSort('title')">Title</th>
+    <th class="sortable" onclick="setBrowseSort('year')">Year</th>
+    <th>Format</th><th>${escHtml(profile().groupSingular)}</th><th>Grade</th>
+    <th class="sortable col-price" onclick="setBrowseSort('price')">Value</th>
+    <th class="col-action"></th>
+  </tr></thead><tbody id="browseTbody"></tbody></table></div>`;
+
+  const tbody = $('browseTbody');
+  list.forEach(r => {
+    const tr = document.createElement('tr');
+    const priceVal = parseFloat(r.estimatedValue);
+    const priceStr = (!isNaN(priceVal) && priceVal > 0) ? ('$' + priceVal.toFixed(2)) : '—';
+    tr.innerHTML = `
+      <td class="col-check"><input type="checkbox" class="row-check" ${selectedRowIds.has(r.rowIndex) ? 'checked' : ''}></td>
+      <td class="col-art">${r.coverImage ? `<img class="table-thumb ${isMovie ? 'movie-thumb' : ''}" loading="lazy" src="${escHtml(r.coverImage)}" onclick="event.stopPropagation(); openZoomModal('${escHtml(r.coverImage)}')">` : ''}</td>
+      <td class="col-fav">${r.favourite === 'Yes' ? '<span class="browse-fav">★</span>' : ''}${r.pulledAt ? ' 🎧' : ''}</td>
+      <td class="col-artist">${escHtml(r.artist)}</td>
+      <td class="col-title">${escHtml(r.title)}</td>
+      <td>${escHtml(r.year)}</td>
+      <td>${escHtml(r.format)}</td>
+      <td>${escHtml(r.collection)}</td>
+      <td>${gradeBadgeHtml(r.mediaCondition)}</td>
+      <td class="col-price">${priceStr}</td>
+      <td class="col-action">›</td>`;
+    tr.querySelector('.row-check').onclick = e => {
+      e.stopPropagation();
+      if (e.target.checked) selectedRowIds.add(r.rowIndex); else selectedRowIds.delete(r.rowIndex);
+      refreshBulkToolbar();
+    };
+    tr.onclick = () => openEditorForRecord(r);
+    tbody.appendChild(tr);
+  });
+
+  $('browseSelectAll').onclick = e => {
+    e.stopPropagation();
+    if (e.target.checked) list.forEach(r => selectedRowIds.add(r.rowIndex)); else selectedRowIds.clear();
+    refreshBulkToolbar();
+    document.querySelectorAll('#browseTbody input.row-check').forEach(cb => cb.checked = e.target.checked);
+  };
+}
+
+function setBrowseSort(mode){
+  if (browseSortMode === mode) browseSortDir = -browseSortDir;
+  else { browseSortMode = mode; browseSortDir = mode === 'price' ? -1 : 1; }
+  renderLibrary();
+}
+
+function setBrowseViewMode(mode){
+  browseViewMode = mode;
+  document.querySelectorAll('#viewModeToggle .chip').forEach(b => b.classList.toggle('active', b.dataset.view === mode));
+  $('collectionResultsList').style.display = mode === 'table' ? 'block' : 'none';
+  $('crateGroupedView').style.display = mode === 'crate' ? 'block' : 'none';
+  $('recordWallView').style.display = mode === 'wall' ? 'block' : 'none';
+  renderLibrary();
+}
+
+function renderWallView(list){
+  const wrap = $('recordWallView');
+  if (!list.length) { wrap.innerHTML = '<div class="scanhint">Nothing here yet.</div>'; return; }
+  const isMovie = activeMedia === 'movies';
+  wrap.innerHTML = '<div class="wall-grid">' + list.map(r => `
+    <div class="wall-item ${isMovie ? 'movie-aspect' : ''}" data-id="${r.rowIndex}">
+      ${r.coverImage ? `<img loading="lazy" src="${escHtml(r.coverImage)}">` : ''}
+      ${r.favourite === 'Yes' ? '<span class="wall-fav">★</span>' : ''}
+      <div class="wall-overlay"><div class="w-artist">${escHtml(r.artist)}</div><div class="w-title">${escHtml(r.title)}</div></div>
+    </div>`).join('') + '</div>';
+  wrap.querySelectorAll('.wall-item').forEach(el => {
+    el.onclick = () => {
+      const r = (cacheByMedia[activeMedia] || []).find(x => x.rowIndex === Number(el.dataset.id));
+      if (r) openEditorForRecord(r);
+    };
+  });
+}
+
+// 3D Crate / Shelf View
+let crate3dSelectedName = null, crate3dStack = [];
+function renderCrate3DView(list){
+  const wrap = $('crateGroupedView');
+  if (!list.length) { wrap.innerHTML = '<div class="scanhint">Nothing here yet.</div>'; return; }
+  const byGroup = {};
+  list.forEach(r => { const g = r.collection || 'Unassigned'; (byGroup[g] = byGroup[g] || []).push(r); });
+  const names = Object.keys(byGroup);
+  if (!crate3dSelectedName || !byGroup[crate3dSelectedName]) crate3dSelectedName = names[0];
+
+  const tabsHtml = '<div class="crate3d-tabs">' + names.map(name => {
+    const active = name === crate3dSelectedName;
+    return `<button class="chip ${active ? 'active' : ''}" data-g="${escHtml(name)}">${escHtml(name)} (${byGroup[name].length})</button>`;
+  }).join('') + '</div>';
+
+  const items = byGroup[crate3dSelectedName].slice().sort((a,b) => (a.title||'').localeCompare(b.title||''));
+  crate3dStack = items.map(r => ({ type: 'record', record: r }));
+
+  wrap.innerHTML = tabsHtml + `
+    <div class="crate3d-stage" id="crate3dStage"><div class="crate3d-well"></div></div>
+    <div class="crate3d-controls">
+      <button class="secondary" id="c3dPrev">‹ Prev</button>
+      <button class="secondary" id="c3dNext">Next ›</button>
+    </div>
+    <div class="crate3d-controls"><button class="primary" id="c3dOpen" style="width:auto;">Open Item</button></div>
+    <div class="crate3d-info" id="c3dInfo"></div>`;
+
+  wrap.querySelectorAll('.crate3d-tabs button').forEach(b => b.onclick = () => { crate3dSelectedName = b.dataset.g; renderCrate3DView(list); });
+  $('c3dPrev').onclick = () => { if (crate3dStack.length > 1) { crate3dStack.unshift(crate3dStack.pop()); paint3DStage(); } };
+  $('c3dNext').onclick = () => { if (crate3dStack.length > 1) { crate3dStack.push(crate3dStack.shift()); paint3DStage(); } };
+  $('c3dOpen').onclick = () => { if (crate3dStack[0]) openEditorForRecord(crate3dStack[0].record); };
+  paint3DStage();
+}
+
+function paint3DStage(){
+  const stage = $('crate3dStage'); if (!stage) return;
+  stage.querySelectorAll('.crate3d-card').forEach(el => el.remove());
+  const depth = [{scale:1,y:0,z:0,op:1},{scale:0.94,y:-14,z:-40,op:0.85},{scale:0.88,y:-26,z:-80,op:0.6}];
+  const front = crate3dStack[0];
+  $('c3dInfo').textContent = front ? `${front.record.title} ${front.record.artist ? '— ' + front.record.artist : ''}` : '';
+  const isMovie = activeMedia === 'movies';
+  crate3dStack.slice(0, 3).forEach((item, i) => {
+    const d = depth[i], el = document.createElement('div');
+    el.className = 'crate3d-card' + (isMovie ? ' movie-card' : '');
+    el.style.zIndex = 40 - i*10; el.style.opacity = d.op;
+    el.style.transform = `translate(-50%, calc(-50% - ${-d.y}px)) scale(${d.scale}) translateZ(${d.z}px)`;
+    el.style.top = '50%'; el.style.left = '50%';
+    if (item.record.coverImage) el.style.backgroundImage = `url('${item.record.coverImage.replace(/'/g,"%27")}')`;
+    el.onclick = () => { if (i === 0) openEditorForRecord(item.record); };
+    stage.appendChild(el);
+  });
+}
+
+// =========================================================================
+// EDITOR & CRUD OPERATIONS
+// =========================================================================
+function openManualEntry(){
+  selectExternalCandidate({
+    source: 'manual', id: '', artist: '', title: '', year: '', format: profile().formats[0],
+    label: '', catno: '', genre: '', barcode: '', cover: '', url: ''
+  });
+}
+
+function selectExternalCandidate(item){
+  currentSelection = item;
+  currentExternalId = item.id || '';
+  currentExternalUrl = item.url || '';
+  currentRowIndex = null;
+  $('cardCover').src = item.cover || '';
+  $('cardCover').style.visibility = item.cover ? 'visible' : 'hidden';
+  setAppBg(item.cover || null);
+  $('fArtist').value = item.artist || '';
+  $('fTitle').value = item.title || '';
+  $('fYear').value = item.year || '';
+  $('fFormat').value = item.format || '';
+  $('fLabel').value = item.label || '';
+  $('fCatno').value = item.catno || '';
+  $('fBarcode').value = item.barcode || '';
+  $('fGenre').value = item.genre || '';
+  $('fValue').value = '';
+  $('fTracklist').value = item.overview || '';
+  $('fNotes').value = '';
+  resetPills();
+  selectPillValue('coverPills', 'Yes');
+  selectPillValue('sleeveCondPills', 'NM');
+  discsTotal = 1; discsPresent = 1;
+  renderDiscConditionRows(1);
+  setFavourite(false);
+  currentPulledAt = null;
+  setPulled(false);
+  $('pullBtn').disabled = true;
+  $('removeBtn').style.display = 'none';
+  $('saveBtn').textContent = 'Save to Trove';
+  renderSaveCollPills();
+  showEditor();
+  if (item.id) enrichSelectedCandidate(item);
+}
+
+function openEditorForRecord(r){
+  currentSelection = null;
+  currentExternalId = r.externalId || '';
+  currentRowIndex = r.rowIndex;
+  $('cardCover').src = r.coverImage || '';
+  $('cardCover').style.visibility = r.coverImage ? 'visible' : 'hidden';
+  setAppBg(r.coverImage || null);
+  $('fArtist').value = r.artist || '';
+  $('fTitle').value = r.title || '';
+  $('fYear').value = r.year || '';
+  $('fFormat').value = r.format || '';
+  $('fLabel').value = r.label || '';
+  $('fCatno').value = r.catno || '';
+  $('fBarcode').value = r.barcode || '';
+  $('fGenre').value = r.genre || '';
+  $('fValue').value = r.estimatedValue || '';
+  $('fTracklist').value = r.tracklist || '';
+  $('fNotes').value = r.notes || '';
+  resetPills();
+  selectPillValue('coverPills', r.sleevePresent || 'Yes');
+  selectPillValue('outerSleevePills', r.outerSleeve || '');
+  selectPillValue('sleeveCondPills', r.sleeveCondition || 'NM');
+  discsTotal = Number(r.discsTotal) || 1;
+  discsPresent = r.discsPresent !== '' ? Number(r.discsPresent) : discsTotal;
+  updateDiscsUI();
+  for (let i = 1; i <= discsTotal; i++) {
+    selectPillValue('mediaPills_' + i, r.mediaCondition || 'NM');
+    selectPillValue('innerSleevePills_' + i, r.innerSleeve || 'Original');
+  }
+  setFavourite(r.favourite === 'Yes');
+  currentPulledAt = r.pulledAt || null;
+  setPulled(!!currentPulledAt);
+  $('pullBtn').disabled = false;
+  $('removeBtn').style.display = 'block';
+  $('saveBtn').textContent = 'Update Record';
+  const matchGroup = getCollections().find(c => c.name === r.collection);
+  if (matchGroup) activeCollectionId = matchGroup.id;
+  renderSaveCollPills();
+  showEditor();
+}
+
+function showEditor(){
+  $('dashboardView').style.display = 'none';
+  $('editorView').style.display = 'block';
+  $('fabContainer').classList.add('visible');
+  switchEditorTab('details');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function hideEditor(){
+  $('editorView').style.display = 'none';
+  $('dashboardView').style.display = 'block';
+  $('fabContainer').classList.remove('visible');
+  setAppBg(null);
+}
+$('backToDashboardBtn').onclick = hideEditor;
+$('backToDashboardBtnBottom').onclick = hideEditor;
+$('editorCloseBtn').onclick = hideEditor;
+$('discardBtn').onclick = hideEditor;
+
+function switchEditorTab(name){
+  document.querySelectorAll('.editor-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.dataset.tabContent === name));
+}
+
+$('saveBtn').onclick = async () => {
+  const title = $('fTitle').value.trim();
+  const artist = $('fArtist').value.trim();
+  if (!title && !artist) { toast('Enter a title or creator first', true); return; }
+
+  const activeGroup = getActiveCollection();
+  const mediaGrades = [], innerGrades = [];
+  for (let i = 1; i <= discsTotal; i++) {
+    mediaGrades.push(getSelectedPill('mediaPills_' + i));
+    innerGrades.push(getSelectedPill('innerSleevePills_' + i));
+  }
+
+  const record = {
+    id: currentRowIndex || Date.now(),
+    collection: activeGroup.name,
+    artist,
+    title,
+    year: $('fYear').value.trim(),
+    format: $('fFormat').value.trim(),
+    label: $('fLabel').value.trim(),
+    catno: $('fCatno').value.trim(),
+    genre: $('fGenre').value.trim(),
+    notes: $('fNotes').value.trim(),
+    tracklist: $('fTracklist').value.trim(),
+    barcode: $('fBarcode').value.trim(),
+    estimatedValue: $('fValue').value.trim(),
+    coverImage: currentSelection ? (currentSelection.cover || '') : ($('cardCover').src || ''),
+    sleevePresent: getSelectedPill('coverPills'),
+    innerSleeve: innerGrades[0] || '',
+    outerSleeve: getSelectedPill('outerSleevePills'),
+    discsTotal,
+    discsPresent,
+    discsMissing: Math.max(0, discsTotal - discsPresent),
+    mediaCondition: mediaGrades[0] || '',
+    sleeveCondition: getSelectedPill('sleeveCondPills'),
+    favourite: currentFavourite ? 'Yes' : '',
+    externalId: currentExternalId || '',
+    pulledAt: currentPulledAt || '',
+    played: '',
+    dateAdded: new Date().toISOString()
+  };
+
+  $('saveBtn').disabled = true;
+  try {
+    const tab = profile().tabName;
+    if (currentRowIndex) {
+      const all = (cacheByMedia[activeMedia] || []).slice().reverse();
+      const idx = all.findIndex(r => r.rowIndex === currentRowIndex);
+      if (idx >= 0) { record.dateAdded = all[idx].dateAdded || record.dateAdded; all[idx] = { ...record, rowIndex: record.id }; }
+      await rewriteEntireTab(tab, all);
+      cacheByMedia[activeMedia] = all.slice().reverse();
+      toast('Updated ✓');
+    } else {
+      await appendSheetRow(tab, record);
+      const list = cacheByMedia[activeMedia] || [];
+      list.unshift({ ...record, rowIndex: record.id });
+      cacheByMedia[activeMedia] = list;
+      toast('Saved to ' + activeGroup.name + ' ✓');
+    }
+    localStorage.setItem('trove-cache-' + tab, JSON.stringify(cacheByMedia[activeMedia]));
+    hideEditor();
+    renderLibrary();
+  } catch(e) {
+    toast('Save failed: ' + e.message, true);
+  }
+  $('saveBtn').disabled = false;
+};
+
+$('removeBtn').onclick = async () => {
+  if (!currentRowIndex || !confirm('Remove this item from your Trove?')) return;
+  $('removeBtn').disabled = true;
+  try {
+    const tab = profile().tabName;
+    const remaining = (cacheByMedia[activeMedia] || []).filter(r => r.rowIndex !== currentRowIndex);
+    await rewriteEntireTab(tab, remaining.slice().reverse());
+    cacheByMedia[activeMedia] = remaining;
+    localStorage.setItem('trove-cache-' + tab, JSON.stringify(remaining));
+    toast('Removed');
+    hideEditor();
+    renderLibrary();
+  } catch(e) { toast('Remove failed', true); }
+  $('removeBtn').disabled = false;
+};
+
+// =========================================================================
+// GROUPS (CRATES / SHELVES), BULK ACTIONS & SESSION QUEUE
+// =========================================================================
+function renderBrowseFilters(){
+  const wrap = $('collectionFilterChips');
+  let html = `<button class="chip ${browseFilters.length===0 ? 'active' : ''}" onclick="toggleBrowseFilter('all')">All ${escHtml(profile().groupPlural)}</button>`;
+  getCollections().forEach(c => {
+    const active = browseFilters.includes(c.id);
+    html += `<button class="chip ${active ? 'active' : ''}" onclick="toggleBrowseFilter('${c.id}')">${escHtml(c.name)}</button>`;
+  });
+  html += `<button class="chip ${browseFavOnly ? 'active' : ''}" onclick="browseFavOnly=!browseFavOnly; renderBrowseFilters(); renderLibrary();">★ Favourites</button>`;
+  html += `<button class="chip" onclick="toggleManageCratesPopout()">✎ ${escHtml(profile().groupPlural)}</button>`;
+  html += `<button class="chip" onclick="toggleCsvPopout()">📥 CSV</button>`;
+  wrap.innerHTML = html;
+}
+window.toggleBrowseFilter = id => {
+  if (id === 'all') browseFilters = [];
+  else browseFilters = browseFilters.includes(id) ? browseFilters.filter(x => x !== id) : [...browseFilters, id];
+  renderBrowseFilters();
+  renderLibrary();
+};
+
+function renderSaveCollPills(){
+  const wrap = $('saveCollPills');
+  wrap.innerHTML = '';
+  getCollections().forEach(c => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill' + (c.id === activeCollectionId ? ' selected' : '');
+    btn.innerHTML = `<b>${escHtml(c.name)}</b>`;
+    btn.onclick = () => { activeCollectionId = c.id; renderSaveCollPills(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderCollEditList(){
+  const wrap = $('collEditList');
+  wrap.innerHTML = '';
+  getCollections().forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'collrow';
+    row.innerHTML = `<input type="color" value="${c.color}" data-id="${c.id}" class="cCol">
+      <input type="text" value="${escHtml(c.name)}" data-id="${c.id}" class="cName">
+      <button class="delbtn" data-id="${c.id}">✕</button>`;
+    wrap.appendChild(row);
+  });
+  wrap.querySelectorAll('.cName').forEach(inp => inp.onchange = () => {
+    const c = getCollections().find(x => x.id === inp.dataset.id);
+    if (c) { c.name = inp.value.trim() || c.name; saveLocalPrefs(); renderBrowseFilters(); renderSaveCollPills(); }
+  });
+  wrap.querySelectorAll('.delbtn').forEach(btn => btn.onclick = () => {
+    if (getCollections().length <= 1) { toast('Keep at least one group', true); return; }
+    collectionsByMedia[activeMedia] = getCollections().filter(x => x.id !== btn.dataset.id);
+    activeCollectionId = getCollections()[0].id;
+    saveLocalPrefs(); renderCollEditList(); renderBrowseFilters(); renderSaveCollPills();
+  });
+}
+
+$('addCollBtn').onclick = () => {
+  const name = $('newCollName').value.trim();
+  if (!name) return;
+  collectionsByMedia[activeMedia].push({ id: 'g' + Date.now(), name, color: $('newCollColor').value || '#B08C5C' });
+  $('newCollName').value = '';
+  saveLocalPrefs(); renderCollEditList(); renderBrowseFilters(); renderSaveCollPills();
+};
+
+function toggleManageCratesPopout(){
+  const el = $('manageCratesPopout');
+  $('csvPopout').style.display = 'none';
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+function toggleCsvPopout(){
+  const el = $('csvPopout');
+  $('manageCratesPopout').style.display = 'none';
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function refreshBulkToolbar(){
+  const bar = $('bulkToolbar'), n = selectedRowIds.size;
+  if (!n) { bar.classList.remove('visible'); return; }
+  bar.classList.add('visible');
+  $('bulkCount').textContent = n + ' selected';
+  $('bulkMoveSelect').innerHTML = getCollections().map(c => `<option value="${escHtml(c.name)}">${escHtml(c.name)}</option>`).join('');
+}
+$('bulkClearBtn').onclick = () => { selectedRowIds.clear(); refreshBulkToolbar(); document.querySelectorAll('#browseTbody input.row-check').forEach(cb => cb.checked = false); };
+$('bulkMoveBtn').onclick = async () => {
+  const target = $('bulkMoveSelect').value;
+  const list = cacheByMedia[activeMedia] || [];
+  list.forEach(r => { if (selectedRowIds.has(r.rowIndex)) r.collection = target; });
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+  selectedRowIds.clear(); refreshBulkToolbar(); renderLibrary(); toast('Moved ✓');
+};
+$('bulkFavBtn').onclick = async () => {
+  const list = cacheByMedia[activeMedia] || [];
+  list.forEach(r => { if (selectedRowIds.has(r.rowIndex)) r.favourite = 'Yes'; });
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+  selectedRowIds.clear(); refreshBulkToolbar(); renderLibrary(); toast('Starred ✓');
+};
+$('bulkPullBtn').onclick = async () => {
+  const list = cacheByMedia[activeMedia] || [];
+  const now = new Date().toISOString();
+  list.forEach(r => { if (selectedRowIds.has(r.rowIndex)) r.pulledAt = now; });
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+  selectedRowIds.clear(); refreshBulkToolbar(); refreshOnTableBadge(); renderLibrary(); toast('Added to queue ✓');
+};
+$('bulkDeleteBtn').onclick = async () => {
+  if (!confirm('Delete selected items?')) return;
+  const remaining = (cacheByMedia[activeMedia] || []).filter(r => !selectedRowIds.has(r.rowIndex));
+  await rewriteEntireTab(profile().tabName, remaining.slice().reverse());
+  cacheByMedia[activeMedia] = remaining;
+  selectedRowIds.clear(); refreshBulkToolbar(); renderLibrary(); toast('Deleted');
+};
+
+// Session Queue (On the Table / Up Next)
+function toggleTablePopout(){
+  const el = $('tablePopout');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  if (el.style.display === 'block') renderOnTableList();
+}
+function getQueuedItems(){ return (cacheByMedia[activeMedia] || []).filter(r => r.pulledAt); }
+function refreshOnTableBadge(){
+  const list = getQueuedItems(), badge = $('tableBadge');
+  badge.style.display = list.length ? 'flex' : 'none';
+  badge.textContent = list.length;
+  $('tableBtn').style.display = list.length ? '' : 'none';
+  $('tableBtn').textContent = activeMedia === 'movies' ? '🎬' : '🎧';
+  $('tableBtn').appendChild(badge);
+}
+function renderOnTableList(){
+  const list = getQueuedItems();
+  $('onTableList').innerHTML = list.length ? list.map(r => `<div class="ot-item ${r.played==='Yes'?'played':''}">
+    <input type="checkbox" class="ot-played-check" ${r.played==='Yes'?'checked':''} onchange="toggleQueuedPlayed(${r.rowIndex}, this.checked)">
+    <div class="ot-info"><div class="ot-title">${escHtml(r.title)}</div><div class="ot-sub">${escHtml(r.artist)}</div></div>
+    <button class="ot-putback" onclick="removeFromQueue(${r.rowIndex})">Remove</button>
+  </div>`).join('') : '<div class="scanhint">Queue is empty.</div>';
+}
+async function toggleQueuedPlayed(id, played){
+  const list = cacheByMedia[activeMedia] || [];
+  const item = list.find(r => r.rowIndex === id);
+  if (item) item.played = played ? 'Yes' : '';
+  renderOnTableList();
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+}
+async function removeFromQueue(id){
+  const list = cacheByMedia[activeMedia] || [];
+  const item = list.find(r => r.rowIndex === id);
+  if (item) { item.pulledAt = ''; item.played = ''; }
+  refreshOnTableBadge(); renderOnTableList(); renderLibrary();
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+}
+$('putBackAllBtn').onclick = async () => {
+  const list = cacheByMedia[activeMedia] || [];
+  list.forEach(r => { r.pulledAt = ''; r.played = ''; });
+  refreshOnTableBadge(); renderOnTableList(); renderLibrary();
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+};
+
+// =========================================================================
+// CONDITION PILLS, STEPPERS, STATS & CSV
+// =========================================================================
+const GRADE_TIERS = [{v:'M',tier:'mint',label:'Mint'},{v:'NM',tier:'nm',label:'Near Mint'},{v:'VG+',tier:'vg',label:'V.Good+'},{v:'VG',tier:'vg',label:'V.Good'},{v:'G',tier:'g',label:'Good'},{v:'P',tier:'poor',label:'Poor'}];
+function gradePillsHTML(showLabel){ return GRADE_TIERS.map(t => `<button type="button" class="pill" data-v="${t.v}" data-tier="${t.tier}"><b>${t.v}</b>${showLabel ? `<small>${t.label}</small>` : ''}</button>`).join(''); }
+$('sleeveCondPills').innerHTML = gradePillsHTML(false);
+function bindPillRow(row){
+  row.querySelectorAll('.pill').forEach(btn => btn.onclick = () => {
+    row.querySelectorAll('.pill').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+}
+document.querySelectorAll('.pillrow').forEach(bindPillRow);
+function resetPills(){ document.querySelectorAll('.pillrow .pill').forEach(p => p.classList.remove('selected')); }
+function getSelectedPill(id){ const el = document.querySelector('#' + id + ' .pill.selected'); return el ? el.dataset.v : ''; }
+function selectPillValue(id, val){
+  document.querySelectorAll('#' + id + ' .pill').forEach(p => p.classList.remove('selected'));
+  if (!val) return;
+  const el = [...document.querySelectorAll('#' + id + ' .pill')].find(p => p.dataset.v === val);
+  if (el) el.classList.add('selected');
+}
+function gradeBadgeHtml(v){
+  if (!v) return '';
+  const tier = (GRADE_TIERS.find(t => t.v === v) || {}).tier || '';
+  return `<span class="grade-badge tier-${tier}">${escHtml(v)}</span>`;
+}
+function renderDiscConditionRows(n){
+  const wrap = $('discConditionRows');
+  let html = '';
+  for (let i = 1; i <= n; i++) {
+    const pfx = n > 1 ? `Disc ${i} — ` : '';
+    html += `<div class="field"><label>${pfx}${escHtml(profile().discCondLabel)}</label><div class="pillrow" id="mediaPills_${i}">${gradePillsHTML(true)}</div></div>`;
+    html += `<div class="field"><label>${pfx}${escHtml(profile().innerLabel)}</label><div class="pillrow" id="innerSleevePills_${i}"><button type="button" class="pill" data-v="Original" data-tier="original"><b>Original</b></button><button type="button" class="pill" data-v="Replacement"><b>Replacement</b></button><button type="button" class="pill" data-v="Missing" data-tier="poor"><b>Missing</b></button></div></div>`;
+  }
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.pillrow').forEach(bindPillRow);
+  for (let i = 1; i <= n; i++) { selectPillValue('mediaPills_' + i, 'NM'); selectPillValue('innerSleevePills_' + i, 'Original'); }
+}
+function updateDiscsUI(){
+  $('discsTotalVal').textContent = discsTotal;
+  $('discsPresentVal').textContent = discsPresent;
+  const miss = discsTotal - discsPresent;
+  $('discsWarn').style.display = miss > 0 ? 'block' : 'none';
+  $('discsWarn').textContent = miss > 0 ? `⚠ Missing ${miss} disc(s)` : '';
+  if (discsTotal !== lastRenderedDiscsTotal) { lastRenderedDiscsTotal = discsTotal; renderDiscConditionRows(discsTotal); }
+}
+$('discsTotalMinus').onclick = () => { discsTotal = Math.max(1, discsTotal - 1); if (discsPresent > discsTotal) discsPresent = discsTotal; updateDiscsUI(); };
+$('discsTotalPlus').onclick = () => { discsTotal = Math.min(20, discsTotal + 1); updateDiscsUI(); };
+$('discsPresentMinus').onclick = () => { discsPresent = Math.max(0, discsPresent - 1); updateDiscsUI(); };
+$('discsPresentPlus').onclick = () => { discsPresent = Math.min(discsTotal, discsPresent + 1); updateDiscsUI(); };
+
+function setFavourite(v){ currentFavourite = v; $('favBtn').classList.toggle('active', v); $('favBtn').textContent = v ? '★ Favourite' : '☆ Favourite'; }
+$('favBtn').onclick = () => setFavourite(!currentFavourite);
+
+function setPulled(v){
+  currentPulledAt = v ? (currentPulledAt || new Date().toISOString()) : null;
+  $('pullBtn').classList.toggle('active', !!v);
+  $('pullBtn').textContent = v ? profile().pulledLabel : profile().pullLabel;
+}
+$('pullBtn').onclick = async () => {
+  if (!currentRowIndex) return;
+  const want = !currentPulledAt;
+  setPulled(want);
+  const list = cacheByMedia[activeMedia] || [];
+  const item = list.find(r => r.rowIndex === currentRowIndex);
+  if (item) { item.pulledAt = currentPulledAt || ''; item.played = ''; }
+  refreshOnTableBadge();
+  await rewriteEntireTab(profile().tabName, list.slice().reverse());
+};
+
+function populateDatalists(){
+  $('genreDatalist').innerHTML = profile().genres.map(g => `<option value="${escHtml(g)}">`).join('');
+  $('formatDatalist').innerHTML = profile().formats.map(f => `<option value="${escHtml(f)}">`).join('');
+}
+function populateGenreFormatFilters(){
+  const list = cacheByMedia[activeMedia] || [];
+  const genres = new Set(), formats = new Set();
+  list.forEach(r => {
+    String(r.genre||'').split(',').map(g => g.trim()).filter(Boolean).forEach(g => genres.add(g));
+    String(r.format||'').split(',').map(f => f.trim()).filter(Boolean).forEach(f => formats.add(f));
+  });
+  $('genreFilterSelect').innerHTML = '<option value="">All Genres</option>' + [...genres].sort().map(g => `<option value="${escHtml(g)}">${escHtml(g)}</option>`).join('');
+  $('formatFilterSelect').innerHTML = '<option value="">All Formats</option>' + [...formats].sort().map(f => `<option value="${escHtml(f)}">${escHtml(f)}</option>`).join('');
+}
+$('genreFilterSelect').onchange = () => { browseGenreFilter = $('genreFilterSelect').value; renderLibrary(); };
+$('formatFilterSelect').onchange = () => { browseFormatFilter = $('formatFilterSelect').value; renderLibrary(); };
+
+function refreshStatsIfOpen(){
+  if ($('statsPanel').classList.contains('collapsed')) return;
+  const list = cacheByMedia[activeMedia] || [];
+  let val = 0, favs = 0;
+  list.forEach(r => { const v = parseFloat(r.estimatedValue); if (!isNaN(v)) val += v; if (r.favourite === 'Yes') favs++; });
+  $('statsBody').innerHTML = `<div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">${list.length}</div><div class="stat-label">Total Items</div></div>
+    <div class="stat-card"><div class="stat-num">$${val.toFixed(2)}</div><div class="stat-label">Est. Value</div></div>
+    <div class="stat-card"><div class="stat-num">${favs}</div><div class="stat-label">Favourites</div></div>
+  </div>`;
+}
+
+// CSV Export / Import
+$('exportCsvBtn').onclick = () => {
+  const list = cacheByMedia[activeMedia] || [];
+  if (!list.length) { toast('Nothing to export', true); return; }
+  const esc = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = [COLUMNS.join(','), ...list.map(r => COLUMNS.map(c => esc(r[c])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `trove-${activeMedia}-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+};
+$('importCsvBtn').onclick = () => $('importCsvFile').click();
+$('importCsvFile').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return; e.target.value = '';
+  const text = await file.text();
+  const lines = text.split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return;
+  const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+  const existing = (cacheByMedia[activeMedia] || []).slice().reverse();
+  lines.slice(1).forEach((line, idx) => {
+    const vals = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
+    const rec = { id: Date.now() + idx, dateAdded: new Date().toISOString() };
+    headers.forEach((h, i) => { if (COLUMNS.includes(h)) rec[h] = (vals[i] || '').replace(/^"|"$/g, ''); });
+    if (rec.artist || rec.title) existing.push(rec);
+  });
+  await rewriteEntireTab(profile().tabName, existing);
+  cacheByMedia[activeMedia] = existing.slice().reverse();
+  renderLibrary();
+  toast('CSV imported ✓');
+};
+
+// Barcode Scanner
+let barcodeScanner = null;
+async function openBarcodeScanner(){
+  $('barcodeModal').classList.add('show');
+  $('barcodeManualInput').value = '';
+  $('barcodeStatus').textContent = 'Starting camera…';
+  if (!window.Html5Qrcode) {
+    await new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js';
+      s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    }).catch(() => {});
+  }
+  if (!window.Html5Qrcode) { $('barcodeStatus').textContent = 'Use manual entry below.'; return; }
+  try {
+    barcodeScanner = new Html5Qrcode('barcodeReader');
+    await barcodeScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 250, height: 150 } }, code => {
+      closeBarcodeScanner();
+      runExternalSearch(code, true);
+    }, () => {});
+    $('barcodeStatus').textContent = 'Point camera at barcode…';
+  } catch(e) { $('barcodeStatus').textContent = 'Camera unavailable — enter barcode manually below.'; }
+}
+async function closeBarcodeScanner(){
+  $('barcodeModal').classList.remove('show');
+  if (barcodeScanner) { try { await barcodeScanner.stop(); barcodeScanner.clear(); } catch(e){} barcodeScanner = null; }
+}
+$('closeBarcodeScanner').onclick = closeBarcodeScanner;
+$('barcodeManualBtn').onclick = () => {
+  const v = $('barcodeManualInput').value.trim();
+  if (v) { closeBarcodeScanner(); runExternalSearch(v, true); }
+};
+
+// Settings & Modals
+$('settingsBtn').onclick = () => $('settingsModal').classList.add('show');
+$('closeSettings').onclick = () => $('settingsModal').classList.remove('show');
+$('saveApiKeysBtn').onclick = () => {
+  discogsToken = $('discogsTokenInput').value.trim();
+  tmdbApiKey = $('tmdbKeyInput').value.trim();
+  saveLocalPrefs();
+  toast('API keys saved ✓');
+  $('settingsModal').classList.remove('show');
+};
+$('signOutBtn').onclick = () => {
+  sessionStorage.removeItem('trove-google-token');
+  googleAccessToken = null;
+  $('settingsModal').classList.remove('show');
+  $('appHeader').style.display = 'none';
+  $('dashboardView').style.display = 'none';
+  $('authGateView').style.display = 'flex';
+};
+
+function openZoomModal(src){ if (!src) return; $('zoomImg').src = src; $('zoomModal').classList.add('show'); }
+$('cardCover').onclick = () => openZoomModal($('cardCover').src);
+$('closeZoom').onclick = () => $('zoomModal').classList.remove('show');
+function setAppBg(url){ const bg = $('appBg'); if (url) { bg.style.backgroundImage = `url('${url}')`; bg.classList.add('show'); } else bg.classList.remove('show'); }
+function setTheme(mode){
+  localStorage.setItem('trove-theme', mode);
+  const light = mode === 'light' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.classList.toggle('light-mode', light);
+  document.querySelectorAll('#themeToggle .chip').forEach(b => b.classList.toggle('active', b.dataset.theme === mode));
+}
+function toast(msg, isErr){
+  const t = $('toast'); clearTimeout(toastTimer);
+  t.textContent = msg; t.className = 'toast show' + (isErr ? ' err' : '');
+  toastTimer = setTimeout(() => t.className = 'toast', 2500);
+}
+</script>
+</body>
+</html>
