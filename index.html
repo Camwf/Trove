@@ -258,4 +258,326 @@
   .empty-state h4 { margin: 12px 0 6px; font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--text); }
   .empty-state p { margin: 0 0 18px; color: var(--dim); font-size: 13.5px; }
   .empty-state button { width: auto; padding: 10px 22px; margin: 0; }
-  .browse-table th.col-art { width: 64px
+  .browse-table th.col-art { width: 64px; text-align: center; }
+  .browse-table th.col-check { width: 32px; text-align: center; }
+  .browse-table td.col-check { width: 32px; text-align: center; padding: 6px 4px; }
+  .browse-table th.col-fav { width: 24px; }
+  .browse-table th.col-price { width: 80px; text-align: right; }
+  .browse-table th.col-action { width: 68px; text-align: right; padding-right: 14px; }
+  .browse-table td { padding: 8px 12px; border-bottom: 1px solid rgba(var(--overlay-rgb),0.04); vertical-align: middle; color: var(--text); }
+  .browse-table td.col-title { min-width: 170px; font-weight: 500; }
+  .browse-table td.col-artist { min-width: 130px; color: var(--dim); }
+  .browse-table td.col-art { width: 64px; padding: 6px; text-align: center; }
+  .browse-table td.col-price { text-align: right; font-weight: 600; color: var(--amber); white-space: nowrap; }
+  .browse-table td.col-action { text-align: right; color: rgba(var(--overlay-rgb),0.3); font-size: 16px; font-weight: bold; padding-right: 14px; white-space: nowrap; }
+  .browse-table img.table-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: var(--surface2); display: inline-block; cursor: zoom-in; }
+  .browse-table img.table-thumb.movie-thumb { width: 40px; height: 58px; }
+  .browse-table tbody tr { cursor: pointer; transition: background 0.12s; }
+  .browse-table tbody tr:hover { background: rgba(var(--overlay-rgb),0.05); }
+  .add-btn { background: rgba(var(--amber-rgb),0.1); border: 1px solid var(--amber); color: var(--amber); border-radius: 12px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+  .grade-badge { display: inline-block; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; font-family: 'Oswald', sans-serif; }
+  .grade-badge.tier-mint { background: var(--c-mint); color: #fff; }
+  .grade-badge.tier-nm { background: var(--c-nm); color: #111; }
+  .grade-badge.tier-vg { background: var(--c-vg); color: #111; }
+  .grade-badge.tier-g { background: var(--c-g); color: #111; }
+  .grade-badge.tier-poor { background: var(--c-poor); color: #fff; }
+  .browse-fav { color: var(--amber); font-size: 13px; }
+  .browse-summary { color: var(--dim); font-size: 12px; margin: -6px 0 12px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; z-index: 600; padding: 20px; }
+  .modal.show { display: flex; }
+  .modalbox { background: rgba(var(--surface-rgb), 0.97); border: 1px solid rgba(var(--overlay-rgb),0.1); border-radius: var(--radius); padding: 24px; max-width: 460px; width: 100%; box-shadow: 0 24px 48px rgba(0,0,0,0.7); max-height: 90vh; overflow-y: auto; }
+  .closebtn { float: right; background: none; border: none; color: var(--dim); font-size: 22px; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-top: -10px; margin-right: -10px; }
+  .collrow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .collrow input[type=color] { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: none; padding: 0; cursor: pointer; }
+  .collrow input[type=text] { flex: 1; padding: 10px 12px; }
+  .collrow .delbtn { background: none; border: none; color: var(--dim); font-size: 16px; cursor: pointer; padding: 10px 12px; }
+  .addcollrow { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .addcollrow input[type=text] { flex: 1; padding: 10px 12px; }
+  .addcollrow input[type=color] { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: none; padding: 0; cursor: pointer; }
+  .search-shell { display: flex; align-items: center; gap: 6px; background: var(--input-bg); border: 1px solid rgba(var(--overlay-rgb),0.08); border-radius: 999px; padding: 4px 4px 4px 16px; }
+  .search-shell:focus-within { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-dim); }
+  .search-shell input[type=text] { border: none; background: none; padding: 10px 8px; border-radius: 0; box-shadow: none !important; }
+  .search-mode-btn { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid transparent; color: var(--dim); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+  .search-mode-btn.has-value { color: var(--amber); background: var(--amber-dim); }
+  .search-clear-btn { flex: 0 0 auto; background: none; border: none; color: var(--dim); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .settings-section { border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; background: rgba(var(--overlay-rgb),0.015); }
+  .settings-section-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; user-select: none; }
+  .settings-section-header .ss-icon { font-size: 16px; width: 20px; text-align: center; }
+  .settings-section-header .ss-title { font-family: 'Oswald', sans-serif; font-size: 13.5px; font-weight: 600; text-transform: uppercase; flex: 1; }
+  .settings-section-header .ss-sub { font-size: 11.5px; color: var(--dim); font-weight: 400; text-transform: none; display: block; margin-top: 2px; }
+  .settings-section-body { padding: 0 16px 16px; display: none; }
+  .settings-section.open .settings-section-body { display: block; }
+  .editor-tabs { display: flex; gap: 6px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .editor-tab { flex: 1; background: none; border: none; border-bottom: 2px solid transparent; color: var(--dim); font-family: 'Oswald', sans-serif; font-size: 12.5px; font-weight: 600; text-transform: uppercase; padding: 12px 6px; cursor: pointer; }
+  .editor-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .editor-topbar { max-width: var(--app-max-w); margin: 0 auto 16px; display: flex; justify-content: flex-start; }
+  .editor-back-btn { display: flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 10px 18px; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .editor-close-fab { position: fixed; top: 16px; right: 16px; z-index: 210; }
+  #tablePopout .ot-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #tablePopout .ot-info { flex: 1; min-width: 0; }
+  #tablePopout .ot-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tablePopout .ot-sub { font-size: 11.5px; color: var(--dim); }
+  #tablePopout .ot-played-check { width: 18px; height: 18px; cursor: pointer; accent-color: var(--amber); }
+  #tablePopout .ot-putback { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 6px; padding: 5px 10px; font-size: 11px; cursor: pointer; }
+  #tablePopout .ot-item.played .ot-title, #tablePopout .ot-item.played .ot-sub { opacity: 0.45; text-decoration: line-through; }
+
+  #authGateView { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; }
+  .media-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .media-choice-card { background: var(--well-2); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px 12px; text-align: center; cursor: pointer; transition: 0.2s; }
+  .media-choice-card.selected { border-color: var(--amber); background: var(--amber-dim); }
+  .media-choice-card .mc-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .media-choice-card .mc-title { font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); text-transform: uppercase; }
+  .media-choice-card .mc-sub { font-size: 11.5px; color: var(--dim); margin-top: 4px; display: block; }
+  .api-guide-box { background: var(--well-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 12.5px; color: var(--dim); line-height: 1.5; margin-bottom: 14px; }
+  .api-guide-box b { color: var(--text); }
+  .api-guide-box a { color: var(--amber); }
+</style>
+</head>
+<body>
+<!-- Reusable Custom Vector Trove Chest Symbol -->
+<svg style="display:none;" aria-hidden="true">
+  <symbol id="trove-chest-symbol" viewBox="0 0 64 64">
+    <path d="M8 26 C8 15 18 11 32 11 C46 11 56 15 56 26 Z" fill="#D6953F" stroke="#F7D08A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M21 12.5 L21 26 M43 12.5 L43 26" stroke="#7A4B13" stroke-width="2.2" opacity="0.65"/>
+    <rect x="8" y="26" width="48" height="26" rx="4" fill="#9E6724" stroke="#E8AA55" stroke-width="2.4"/>
+    <line x1="8" y1="31" x2="56" y2="31" stroke="#181512" stroke-width="2.6"/>
+    <line x1="21" y1="31" x2="21" y2="52" stroke="#7A4B13" stroke-width="2.2" opacity="0.65"/>
+    <line x1="43" y1="31" x2="43" y2="52" stroke="#7A4B13" stroke-width="2.2" opacity="0.65"/>
+    <rect x="26.5" y="23" width="11" height="13" rx="2.5" fill="#F7D08A" stroke="#181512" stroke-width="2"/>
+    <circle cx="32" cy="28.5" r="2" fill="#181512"/>
+    <path d="M31 29.5 L30.2 33.2 L33.8 33.2 L33 29.5 Z" fill="#181512"/>
+  </symbol>
+</svg>
+
+<div id="appBg"></div>
+
+<!-- ==================== SIGN IN / ONBOARDING VIEW ==================== -->
+<div id="authGateView">
+  <div class="panel" style="max-width:460px; width:100%; margin:0;">
+    <div style="text-align:center; margin-bottom:22px;">
+      <div style="margin-bottom:12px;">
+        <span class="trove-icon" style="width:56px; height:56px;"><svg><use href="#trove-chest-symbol"/></svg></span>
+      </div>
+      <h1 style="margin:0 0 6px; font-size:30px; justify-content:center;">Trove</h1>
+      <p style="color:var(--dim); font-size:14px; margin:0; line-height:1.5;">Your personal physical media catalogue—saved directly to a private Google Sheet in your own Drive.</p>
+    </div>
+
+    <div id="stepGoogleSignIn">
+      <button class="primary" id="googleSignInBtn" style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:15px;">
+        <span>Sign in with Google</span>
+      </button>
+      <p style="color:var(--dim); font-size:12px; text-align:center; margin-top:12px; line-height:1.45;">
+        Trove automatically creates (or reconnects to) a single spreadsheet named <strong>Trove</strong> in your Google Drive. It cannot see any of your other files.
+      </p>
+    </div>
+
+    <div id="stepMediaSetup" style="display:none;">
+      <h3 style="margin:0 0 6px; font-size:16px; text-transform:uppercase;">What do you want to store in your Trove?</h3>
+      <p style="color:var(--dim); font-size:12.5px; margin:0 0 14px;">Records &amp; Music is ready by default. Only enable Movies if you want a separate DVD/Blu-ray tab.</p>
+
+      <div class="media-choice-grid">
+        <div class="media-choice-card selected" data-media="music" onclick="toggleMediaChoice(this)">
+          <span class="mc-icon">💿</span>
+          <span class="mc-title">Records &amp; Music</span>
+          <span class="mc-sub">Vinyl, CDs, Cassettes (Discogs)</span>
+        </div>
+        <div class="media-choice-card" data-media="movies" onclick="toggleMediaChoice(this)">
+          <span class="mc-icon">🎬</span>
+          <span class="mc-title">DVDs &amp; Movies</span>
+          <span class="mc-sub">4K, Blu-ray, DVD, TV (TMDB)</span>
+        </div>
+      </div>
+
+      <div id="onboardDiscogsBox" class="api-guide-box">
+        <b>Discogs Token (for Records &amp; Music):</b><br>
+        1. Log into <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com/settings/developers</a>.<br>
+        2. Click <b>Generate new token</b>, name it <code>Trove</code>, and paste it below:
+        <input type="text" id="onboardDiscogsInput" placeholder="Paste Discogs personal token (optional for now)" style="margin-top:8px;">
+      </div>
+
+      <div id="onboardTmdbBox" class="api-guide-box" style="display:none;">
+        <b>TMDB API Key (for DVDs &amp; Movies):</b><br>
+        1. Create a free account at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a>.<br>
+        2. Request a free <b>Developer</b> key and paste your <b>API Key (v3 auth)</b> below:
+        <input type="text" id="onboardTmdbInput" placeholder="Paste TMDB v3 API key (optional for now)" style="margin-top:8px;">
+      </div>
+
+      <button class="primary" id="finishOnboardBtn" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+        <span>Open My Trove</span>
+        <span class="trove-icon" style="width:18px; height:18px;"><svg><use href="#trove-chest-symbol"/></svg></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP HEADER ==================== -->
+<header id="appHeader" style="display:none;">
+  <div class="header-top">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <h1>
+        <span class="trove-icon" style="width:28px; height:28px;"><svg><use href="#trove-chest-symbol"/></svg></span>
+        <span>Trove</span>
+      </h1>
+      <div class="media-switcher" id="mediaSwitcher" style="display:none;">
+        <button class="media-tab active" data-type="music" onclick="switchMediaType('music')">💿 Records</button>
+        <button class="media-tab" data-type="movies" onclick="switchMediaType('movies')">🎬 Movies</button>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="reconnect-pill" id="reconnectBtn" style="display:none;" onclick="requestGoogleReconnect()">☁️ Reconnect</button>
+      <button class="icon-btn" id="tableBtn" title="Session Queue" style="display:none;" onclick="toggleTablePopout()">🎧<span id="tableBadge" class="icon-badge" style="display:none;"></span></button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </div>
+
+  <div id="tablePopout" class="popout-panel" style="display:none;">
+    <h4 style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <span id="queueHeaderLabel">🎧 On the Table</span>
+      <button class="secondary" id="putBackAllBtn" style="width:auto; padding:5px 12px; font-size:11px; margin:0;">Put All Back</button>
+    </h4>
+    <div id="onTableList"></div>
+  </div>
+
+  <div class="search-shell" id="searchPanel">
+    <span style="opacity:0.5;">🔎</span>
+    <input type="text" id="unifiedSearchInput" placeholder="Artist, title, barcode, label, cat#…">
+    <button class="search-clear-btn" id="clearSearchBtn" style="display:none;" title="Clear search" onclick="clearUnifiedSearch();">✕</button>
+    <button class="search-clear-btn" id="scanBarcodeBtn" title="Scan barcode" onclick="event.stopPropagation(); openBarcodeScanner();">📷</button>
+    <button class="search-mode-btn" id="searchModeToggleBtn" title="Search options" onclick="event.stopPropagation(); toggleSearchModeRow();">My Trove</button>
+  </div>
+
+  <div id="searchModeToggle" class="popout-panel" style="margin-top:10px; display:none;">
+    <div class="popout-header">
+      <h4 style="margin:0;">Search Source</h4>
+      <button type="button" class="popout-x" title="Close" onclick="toggleSearchModeRow()">✕</button>
+    </div>
+    <div class="chiprow" style="margin:0;">
+      <button class="chip active" data-mode="collection">My Trove</button>
+      <button class="chip" data-mode="external" id="externalSearchChip">Discogs</button>
+      <button class="chip" data-mode="both">Both</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== DASHBOARD VIEW ==================== -->
+<div id="dashboardView" style="display:none;">
+  <div class="panel" id="loadingPanel" style="display:none;">
+    <div class="scanhint" style="text-align:center; padding:12px;">Searching…</div>
+  </div>
+
+  <div class="panel" id="externalResultsWrap" style="display:none;">
+    <h3 id="externalResultsHeading" style="font-size:14px; color:var(--text); text-transform:uppercase; letter-spacing:0.05em; margin:0 0 12px;">Results</h3>
+    <div id="externalResultsList"></div>
+  </div>
+
+  <div class="panel" id="collectionPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px; gap:12px; flex-wrap:wrap;">
+      <h3 style="margin: 0; font-size: 20px; color: var(--text); font-weight: 600;" id="collectionHeading">Collection</h3>
+      <button class="secondary" style="width:auto; padding:8px 14px; font-size:12px;" onclick="openManualEntry()">+ Manual Entry</button>
+    </div>
+
+    <div class="chiprow" id="collectionFilterChips" style="margin-bottom: 12px;"></div>
+
+    <div class="filter-row" id="filterRow">
+      <select id="genreFilterSelect" class="pill-select"><option value="">All Genres</option></select>
+      <select id="formatFilterSelect" class="pill-select"><option value="">All Formats</option></select>
+    </div>
+
+    <div class="popout-panel" id="manageCratesPopout" style="display:none;">
+      <div class="popout-header">
+        <h4 style="margin:0;" id="manageGroupsHeading">✎ Manage Crates</h4>
+        <button type="button" class="popout-x" title="Close" onclick="toggleManageCratesPopout()">✕</button>
+      </div>
+      <div id="collEditList"></div>
+      <div class="addcollrow">
+        <input type="text" id="newCollName" placeholder="New crate name">
+        <input type="color" id="newCollColor" value="#B08C5C">
+        <button class="secondary" id="addCollBtn" style="width:auto;">Add</button>
+      </div>
+    </div>
+
+    <div class="popout-panel" id="csvPopout" style="display:none;">
+      <div class="popout-header">
+        <h4 style="margin:0;">📥 CSV Backup &amp; Import</h4>
+        <button type="button" class="popout-x" title="Close" onclick="toggleCsvPopout()">✕</button>
+      </div>
+      <p class="scanhint" style="margin:0 0 10px;">Supports Crate Log CSV exports, Google Sheet CSV downloads, and Trove backups.</p>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="secondary" id="exportCsvBtn" style="width:auto; padding:8px 14px; font-size:12px; margin:0;">Export CSV</button>
+        <button class="primary" id="importCsvBtn" style="width:auto; padding:8px 16px; font-size:12px; margin:0;">Import CSV</button>
+        <input type="file" id="importCsvFile" accept=".csv,text/csv" style="display:none;">
+        <span id="csvImportStatus" class="scanhint" style="margin:0;"></span>
+      </div>
+    </div>
+
+    <div class="chiprow" id="viewModeToggle" style="margin-bottom:10px; align-items:center;">
+      <button class="chip active" data-view="table" onclick="setBrowseViewMode('table')">▤ Table</button>
+      <button class="chip" data-view="crate" onclick="setBrowseViewMode('crate')" id="crateViewChip">🗃 Crate</button>
+      <button class="chip" data-view="wall" onclick="setBrowseViewMode('wall')">🖼 Wall</button>
+    </div>
+
+    <div class="browse-summary" id="browseSummary"></div>
+    <div id="collectionResultsList"></div>
+    <div id="crateGroupedView" style="display:none;"></div>
+    <div id="recordWallView" style="display:none;"></div>
+  </div>
+
+  <div class="panel collapsed" id="statsPanel">
+    <div class="panel-header" onclick="this.closest('.panel').classList.toggle('collapsed'); refreshStatsIfOpen();">
+      <h3>📊 Trove Stats</h3>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="panel-body">
+      <div id="statsBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EDITOR VIEW ==================== -->
+<div id="editorView" style="display:none;">
+  <div class="editor-topbar">
+    <button id="backToDashboardBtn" class="editor-back-btn">← Back</button>
+  </div>
+  <div class="editor-close-fab">
+    <button class="icon-btn" id="editorCloseBtn" title="Close">✕</button>
+  </div>
+  <div class="panel card" id="cardPanel">
+    <div class="alert alert-dup" id="dupWarning">
+      <span class="trove-icon" style="width:18px; height:18px;"><svg><use href="#trove-chest-symbol"/></svg></span>
+      <span></span>
+    </div>
+    <div class="alert alert-artist" id="artistWarning">
+      <span>💿</span>
+      <span></span>
+    </div>
+    <div class="editor-layout">
+      <div class="editor-sidebar">
+        <div class="coverwrap">
+          <img class="cover" id="cardCover" src="" title="Tap to zoom" onerror="this.style.visibility='hidden'">
+          <div class="cover-hint">Tap to zoom</div>
+        </div>
+        <div class="action-links" id="externalLinks" style="display:none;"></div>
+
+        <div class="field"><label id="coverPresentLabel">🗂️ Sleeve / Jacket</label>
+          <div class="pillrow" id="coverPills">
+            <button type="button" class="pill" data-v="Yes" data-tier="original"><b>Original</b></button>
+            <button type="button" class="pill" data-v="Repro" data-tier="neutral"><b>Replacement</b></button>
+            <button type="button" class="pill" data-v="No" data-tier="poor"><b>Missing</b></button>
+          </div>
+        </div>
+
+        <div class="field"><label id="sleeveCondLabel">🗂️ Sleeve Condition</label>
+          <div class="pillrow" id="sleeveCondPills"></div>
+        </div>
+
+        <div class="field"><label id="outerSleeveLabel">Outer Plastic Sleeve</label>
+          <div class="pillrow" id="outerSleevePills">
+            <button type="button" class="pill" data-v="Yes" data-tier="plastic"><b>Yes (Plastic)</b></button>
+            <button type="button" class="pill" data-v="No" data-tier="neutral"><b>No</b></button>
+          </div>
+        </div>
+
+        <span class="infolink" id="gradeToggle" style="display:block; text-align:center; margin:12px
