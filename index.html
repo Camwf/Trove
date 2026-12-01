@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,23 +127,32 @@
 
   /* ==================== STUDIO SPLIT SHELL ==================== */
   #studioShell { display: none; height: 100vh; width: 100vw; overflow: hidden; position: relative; }
-  .studio-grid { display: flex; height: 100%; width: 100%; overflow: hidden; }
+  .studio-grid { display: flex; height: 100%; width: 100%; overflow: hidden; position: relative; }
 
   /* LEFT SIDEBAR */
   .studio-sidebar {
     width: var(--sidebar-w); flex: 0 0 var(--sidebar-w); background: var(--sidebar-bg);
     border-right: 1px solid var(--line); display: flex; flex-direction: column;
     transition: margin-left 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 40; overflow-y: auto; user-select: none;
+    z-index: 46; overflow-y: auto; user-select: none; position: relative;
   }
   body.sidebar-collapsed .studio-sidebar { margin-left: calc(-1 * var(--sidebar-w)); }
   .sb-brand {
-    height: var(--header-h); padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid var(--line); flex-shrink: 0;
+    height: var(--header-h); padding: 0 14px 0 18px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line); flex-shrink: 0; gap: 6px;
   }
-  .sb-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--text); }
+  .sb-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--text); min-width: 0; }
   .trove-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .trove-icon svg { width: 100%; height: 100%; display: block; }
+
+  .sb-collapse-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface-card); color: var(--text-soft); display: inline-flex;
+    align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    transition: all 0.16s ease; padding: 0;
+  }
+  .sb-collapse-btn:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-hover); }
+  .sb-collapse-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   .sb-section { padding: 16px 12px 6px; }
   .sb-heading {
@@ -183,6 +193,25 @@
   }
   .sb-valuation .sv-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--dim); font-weight: 700; }
   .sb-valuation .sv-num { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  /* DOCKED CHEVRON EDGE TABS (< and > indicators for Left & Right panels) */
+  .edge-dock-tab {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 56px; border: 1px solid var(--line-strong);
+    background: var(--surface-card); color: var(--text-soft);
+    display: none; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 44; padding: 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    transition: background 0.16s, color 0.16s, width 0.16s;
+  }
+  .edge-dock-tab:hover { background: var(--jade-glass); color: var(--jade-text); border-color: var(--jade-rim); width: 26px; }
+  .edge-dock-tab svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
+  .edge-dock-left { left: 0; border-left: none; border-radius: 0 10px 10px 0; }
+  .edge-dock-right { right: 0; border-right: none; border-radius: 10px 0 0 10px; }
+
+  body.sidebar-collapsed .edge-dock-left { display: flex; }
+  body.has-inspected-record:not(.inspector-open) .edge-dock-right { display: flex; }
 
   /* CENTER MAIN STAGE */
   .studio-center { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; background: var(--bg); position: relative; }
@@ -295,7 +324,7 @@
 
   .discogs-row {
     display: flex; align-items: center; gap: 12px; padding: 9px 8px; border-radius: 10px;
-    border-bottom: 1px solid var(--line); transition: background 0.14s;
+    border-bottom: 1px solid var(--line); transition: background 0.14s; cursor: pointer;
   }
   .discogs-row:hover { background: var(--surface-hover); }
   .discogs-row img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; background: #111; flex-shrink: 0; }
@@ -333,33 +362,65 @@
   }
   .wall-grid.compact { --tile-min: 122px; gap: 13px; }
   .wall-tile {
-    group: tile; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    cursor: pointer; display: flex; flex-direction: column; gap: 8px; min-width: 0;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .wall-tile:hover { transform: translateY(-4px); }
   .wall-art {
     position: relative; aspect-ratio: 1 / 1; width: 100%; border-radius: 9px; overflow: hidden;
-    background: var(--surface-well); border: 1px solid var(--line);
+    background: linear-gradient(145deg, var(--surface-well), var(--sidebar-bg));
+    border: 1px solid var(--line);
     box-shadow: 0 8px 20px -6px rgba(20, 17, 13, 0.16);
   }
   .wall-art.movie-aspect { aspect-ratio: 2 / 3; }
   .wall-tile.selected .wall-art { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
   .wall-art img {
     width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.28s ease;
+    position: relative; z-index: 1;
   }
   .wall-art img.loaded { opacity: 1; }
-  .wall-art .art-fallback {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    padding: 12px; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--dim);
+  /* Clean subtle vinyl disc watermark only when cover image is absent — ZERO grey text over cover art */
+  .wall-art::before {
+    content: ''; position: absolute; inset: 28%; border-radius: 50%;
+    border: 1.5px solid var(--line); opacity: 0.55; pointer-events: none; z-index: 0;
   }
-  .tile-badges { position: absolute; top: 7px; right: 7px; display: flex; gap: 4px; }
+  .tile-badges { position: absolute; top: 7px; right: 7px; display: flex; gap: 4px; z-index: 2; }
   .t-badge {
     background: rgba(18, 17, 15, 0.76); backdrop-filter: blur(6px); color: #fff;
     font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
   }
   .t-badge.fav { color: #F7C95C; }
-  .wall-caption .wc-title { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
-  .wall-caption .wc-artist { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+  /* Marquee Scrolling Title Below Cover Art when Truncated */
+  .wall-caption { min-width: 0; overflow: hidden; }
+  .wc-title-viewport {
+    overflow: hidden; white-space: nowrap; width: 100%; position: relative;
+  }
+  .wc-title-track {
+    display: inline-block; font-size: 13px; font-weight: 700; color: var(--text);
+    line-height: 1.28; white-space: nowrap; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
+  }
+  .wall-tile.is-overflowing .wc-title-viewport {
+    mask-image: linear-gradient(90deg, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent 100%);
+  }
+  .wall-tile.is-overflowing:hover .wc-title-viewport,
+  .wall-tile.is-overflowing.selected .wc-title-viewport {
+    mask-image: none; -webkit-mask-image: none;
+  }
+  .wall-tile.is-overflowing:hover .wc-title-track,
+  .wall-tile.is-overflowing.selected .wc-title-track {
+    max-width: none; overflow: visible; text-overflow: clip;
+    animation: title-marquee var(--marquee-dur, 4.5s) ease-in-out infinite alternate;
+  }
+  @keyframes title-marquee {
+    0%, 15% { transform: translateX(0); }
+    85%, 100% { transform: translateX(var(--marquee-dist, -40px)); }
+  }
+  .wall-caption .wc-artist {
+    font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+  }
 
   /* LIST / LEDGER TABLE VIEW */
   .table-shell {
@@ -382,17 +443,25 @@
   /* RIGHT DOCKED CREAM CARDSTOCK INSPECTOR (READ-FIRST + AUTO-EDIT ON ADD) */
   .studio-inspector {
     width: 0; flex: 0 0 0; background: var(--surface-card); border-left: 0 solid var(--line);
-    display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    display: flex; flex-direction: column; height: 100%; overflow: hidden; position: relative;
     transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 45;
+    z-index: 47;
   }
   body.inspector-open .studio-inspector {
     width: var(--inspector-w); flex: 0 0 var(--inspector-w); border-left-width: 1px;
   }
   .insp-topbar {
-    height: var(--header-h); padding: 0 18px; border-bottom: 1px solid var(--line);
+    height: var(--header-h); padding: 0 14px 0 14px; border-bottom: 1px solid var(--line);
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
   }
+  .insp-hide-btn {
+    height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-strong);
+    background: var(--surface-well); color: var(--text-soft); display: inline-flex;
+    align-items: center; gap: 5px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.16s;
+  }
+  .insp-hide-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--text-soft); }
+  .insp-hide-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
   .insp-scroll { flex: 1; overflow-y: auto; padding: 20px; }
   .insp-footer {
     padding: 14px 18px; border-top: 1px solid var(--line); background: var(--surface-card);
@@ -562,21 +631,30 @@
   .sync-dot.syncing { background: var(--terracotta); animation: pulse 1s infinite alternate; }
   @keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }
 
-  /* Mobile Responsive Drawer Behaviour */
-  .mobile-scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 38; }
-  @media (max-width: 960px) {
-    .studio-sidebar { position: fixed; top: 0; bottom: 0; left: 0; margin-left: 0 !important; transform: translateX(-100%); }
+  /* Responsive Drawer & Scrim Behaviour for Narrow / Non-Fullscreen Windows */
+  .mobile-scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 43; backdrop-filter: blur(2px); }
+  @media (max-width: 1100px) {
+    .studio-sidebar {
+      position: fixed; top: 0; bottom: 0; left: 0; margin-left: 0 !important;
+      transform: translateX(-100%); box-shadow: 16px 0 40px rgba(0,0,0,0.22);
+    }
     body.mobile-sb-open .studio-sidebar { transform: translateX(0); }
-    body.mobile-sb-open .mobile-scrim { display: block; }
-    .studio-inspector { position: fixed; top: 0; bottom: 0; right: 0; width: 0; max-width: 100vw; box-shadow: -16px 0 40px rgba(0,0,0,0.25); }
+    body:not(.mobile-sb-open) .edge-dock-left { display: flex; }
+
+    .studio-inspector {
+      position: fixed; top: 0; bottom: 0; right: 0; width: 0; max-width: 100vw;
+      box-shadow: -16px 0 44px rgba(0,0,0,0.28);
+    }
     body.inspector-open .studio-inspector { width: min(430px, 100vw); flex-basis: auto; }
+    body.mobile-sb-open .mobile-scrim,
+    body.inspector-open .mobile-scrim { display: block; }
     .wall-grid { --tile-min: 138px; gap: 14px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Custom Vector Symbols (Distinct Sidebar Panel, Wall 2x2, Ledger Table, Trove Chest) -->
+<!-- Custom Vector Symbols -->
 <svg style="display:none;" aria-hidden="true">
   <symbol id="trove-chest-symbol" viewBox="0 0 64 64">
     <path d="M8 26 C8 15 18 11 32 11 C46 11 56 15 56 26 Z" fill="#D6953F" stroke="#F7D08A" stroke-width="2.4" stroke-linejoin="round"/>
@@ -586,21 +664,18 @@
     <rect x="26.5" y="23" width="11" height="13" rx="2.5" fill="#F7D08A" stroke="#181512" stroke-width="2"/>
     <circle cx="32" cy="28.5" r="2" fill="#181512"/>
   </symbol>
-  <!-- Left Sidebar Panel Icon (Distinct from Table View!) -->
   <symbol id="ico-sidebar" viewBox="0 0 24 24">
     <rect x="3" y="4" width="18" height="16" rx="2.5"/>
     <line x1="9" y1="4" x2="9" y2="20"/>
     <line x1="5.5" y1="8.5" x2="7" y2="8.5"/>
     <line x1="5.5" y1="12" x2="7" y2="12"/>
   </symbol>
-  <!-- 2x2 Album Wall Grid Icon -->
   <symbol id="ico-wall" viewBox="0 0 24 24">
     <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
     <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
     <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
     <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
   </symbol>
-  <!-- Ledger Table Rows Icon -->
   <symbol id="ico-table" viewBox="0 0 24 24">
     <rect x="3" y="4" width="18" height="16" rx="2.5"/>
     <line x1="3" y1="9.5" x2="21" y2="9.5"/>
@@ -610,6 +685,12 @@
   <symbol id="ico-search" viewBox="0 0 24 24">
     <circle cx="11" cy="11" r="7"/>
     <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+  </symbol>
+  <symbol id="ico-chev-left" viewBox="0 0 24 24">
+    <polyline points="15 18 9 12 15 6"/>
+  </symbol>
+  <symbol id="ico-chev-right" viewBox="0 0 24 24">
+    <polyline points="9 18 15 12 9 6"/>
   </symbol>
 </svg>
 
@@ -664,10 +745,20 @@
 
 <!-- ==================== STUDIO SPLIT WORKSPACE ==================== -->
 <div id="studioShell">
-  <div class="mobile-scrim" onclick="document.body.classList.remove('mobile-sb-open')"></div>
+  <!-- Scrim closes whichever overlay panel is open when window is narrow / not fullscreen -->
+  <div class="mobile-scrim" onclick="closeOverlayPanels()"></div>
+
+  <!-- Floating `<` and `>` Edge Tabs when panels are hidden away -->
+  <button type="button" class="edge-dock-tab edge-dock-left" id="edgeOpenLeftBtn" title="Show Side Menu" onclick="openLeftSidebar()">
+    <svg><use href="#ico-chev-right"/></svg>
+  </button>
+  <button type="button" class="edge-dock-tab edge-dock-right" id="edgeOpenRightBtn" title="Show Record Panel" onclick="reopenRightInspector()">
+    <svg><use href="#ico-chev-left"/></svg>
+  </button>
+
   <div class="studio-grid">
 
-    <!-- 1. PERSISTENT LEFT SIDEBAR -->
+    <!-- 1. PERSISTENT LEFT SIDEBAR (With `<` Hide Button inside header) -->
     <aside class="studio-sidebar" id="studioSidebar">
       <div class="sb-brand">
         <div class="sb-logo">
@@ -675,7 +766,12 @@
           <span>Trove</span>
           <span id="syncDot" class="sync-dot" title="Synced with Google Sheets"></span>
         </div>
-        <button class="icon-btn" id="mediaSwitchPill" style="display:none; width:auto; padding:0 10px; font-size:11.5px; font-weight:700;" onclick="cycleMediaType()"></button>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button class="icon-btn" id="mediaSwitchPill" style="display:none; width:auto; height:32px; padding:0 9px; font-size:11px; font-weight:700;" onclick="cycleMediaType()"></button>
+          <button type="button" class="sb-collapse-btn" title="Hide Side Menu" onclick="hideLeftSidebar()">
+            <svg><use href="#ico-chev-left"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="sb-section">
@@ -694,7 +790,6 @@
         <button class="sb-item" onclick="openManualEntry()">
           <span>✎</span><span>Manual Entry</span>
         </button>
-        <!-- Barcode / Photo Lookup tucked cleanly into the Side Menu -->
         <button class="sb-item" onclick="openBarcodeScanner()">
           <span>📷</span><span>Barcode / Photo Lookup</span>
         </button>
@@ -731,7 +826,7 @@
           <button class="btn-secondary" id="reconnectBtn" style="display:none; padding:7px 12px; font-size:12px; border-color:var(--terracotta); color:var(--terracotta);" onclick="requestGoogleReconnect()">☁️ Reconnect</button>
         </div>
 
-        <!-- Expanding Vintage Pressed Green Glass Search Capsule (No button clutter inside) -->
+        <!-- Expanding Vintage Pressed Green Glass Search Capsule -->
         <div class="search-stage">
           <div class="jade-search-capsule" id="jadeSearchCapsule">
             <svg class="s-ico"><use href="#ico-search"/></svg>
@@ -758,7 +853,7 @@
           <button class="icon-btn" id="themeBtn" title="Toggle Light / Dark Lounge" onclick="toggleThemeQuick()">🌙</button>
         </div>
 
-        <!-- Expanded Search Dropdown Tray (Holds Trove / Discogs switcher & instant Discogs results) -->
+        <!-- Expanded Search Dropdown Tray -->
         <div class="search-tray" id="searchTray">
           <div class="tray-header">
             <div class="source-pills">
@@ -809,20 +904,24 @@
       </div>
     </main>
 
-    <!-- 3. DOCKED RIGHT SPLIT-PANE INSPECTOR (READ-FIRST + AUTO-EDIT ON ADD) -->
+    <!-- 3. DOCKED RIGHT SPLIT-PANE INSPECTOR (With `>` Hide Button + `✕` Close Button) -->
     <aside class="studio-inspector" id="studioInspector">
       <div class="insp-topbar">
         <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="insp-hide-btn" title="Hide Panel (keep record loaded)" onclick="minimizeRightInspector()">
+            <svg><use href="#ico-chev-right"/></svg>
+            <span>Hide</span>
+          </button>
           <span id="inspModeBadge" class="count-chip" style="font-weight:700;">Liner Notes</span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
           <button type="button" class="btn-secondary" id="toggleEditModeBtn" style="padding:6px 12px; font-size:12px;" onclick="setInspectorMode('edit')">✎ Edit</button>
-          <button type="button" class="icon-btn" title="Close Inspector" onclick="closeInspector()">✕</button>
+          <button type="button" class="icon-btn" style="width:34px; height:34px;" title="Close Inspector" onclick="closeInspector()">✕</button>
         </div>
       </div>
 
       <div class="insp-scroll" id="inspScroll">
-        <!-- READ-FIRST LINER NOTES VIEW -->
+        <!-- READ-FIRST LINER NOTES VIEW (For Owned Records) -->
         <div id="inspReadPane">
           <div class="liner-cover-wrap" id="readCoverWrap" onclick="openZoomModal($('readCoverImg').src)">
             <img id="readCoverImg" src="" alt="">
@@ -850,9 +949,9 @@
           </div>
         </div>
 
-        <!-- EDIT / CONDITION REPORTING PANE (Auto-opens when adding a new record!) -->
+        <!-- EDIT / CONDITION REPORTING PANE (Always defaults open when adding any new record!) -->
         <div id="inspEditPane" style="display:none;">
-          <div class="cond-banner" id="newAddBanner">Report condition &amp; sleeve details before saving to your Trove.</div>
+          <div class="cond-banner" id="newAddBanner">Review details &amp; grade condition before saving to your Trove.</div>
           <div class="alert-banner" id="dupWarning"></div>
           <div class="alert-banner" id="artistWarning"></div>
 
@@ -860,11 +959,11 @@
             <img id="editCoverThumb" src="" style="width:76px; height:76px; border-radius:10px; object-fit:cover; background:var(--surface-well); border:1px solid var(--line); flex-shrink:0;">
             <div style="flex:1; min-width:0;">
               <div style="font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="editHeaderTitle">New Record</div>
-              <div style="font-size:12.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="editHeaderArtist">Grade condition below</div>
+              <div style="font-size:12.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="editHeaderArtist">Adjust fields &amp; condition below</div>
             </div>
           </div>
 
-          <!-- 1. CONDITION & SLEEVE REPORTING FIRST WHEN ADDING -->
+          <!-- 1. CRATE & CONDITION -->
           <div class="field">
             <label id="lblSaveGroup">1. Save To Crate</label>
             <div class="pillrow" id="saveCollPills"></div>
@@ -924,7 +1023,7 @@
 
           <hr style="border:0; border-bottom:1px solid var(--line); margin:18px 0;">
 
-          <!-- 2. RELEASE METADATA -->
+          <!-- 2. EDITABLE RELEASE METADATA -->
           <div class="form-2col">
             <div class="field"><label for="fArtist" id="lblArtist">Artist</label><input type="text" id="fArtist"></div>
             <div class="field"><label for="fTitle" id="lblTitle">Title</label><input type="text" id="fTitle"></div>
@@ -975,7 +1074,6 @@
 </div>
 
 <!-- ==================== MODALS ==================== -->
-<!-- Manage Crates Modal -->
 <div class="modal" id="cratesModal">
   <div class="modalbox">
     <button class="closebtn" onclick="$('cratesModal').classList.remove('show')">✕</button>
@@ -989,7 +1087,6 @@
   </div>
 </div>
 
-<!-- Stats Modal -->
 <div class="modal" id="statsModal">
   <div class="modalbox" style="max-width:540px;">
     <button class="closebtn" onclick="$('statsModal').classList.remove('show')">✕</button>
@@ -998,7 +1095,6 @@
   </div>
 </div>
 
-<!-- CSV Import / Export Modal -->
 <div class="modal" id="csvModal">
   <div class="modalbox">
     <button class="closebtn" onclick="$('csvModal').classList.remove('show')">✕</button>
@@ -1015,12 +1111,11 @@
   </div>
 </div>
 
-<!-- Barcode / Photo Lookup Modal (Accessed from Side Menu) -->
 <div class="modal" id="barcodeModal">
   <div class="modalbox" style="max-width:420px;">
     <button class="closebtn" id="closeBarcodeScanner">✕</button>
     <h3 style="margin:0 0 6px;">📷 Barcode Lookup</h3>
-    <p style="color:var(--dim); font-size:12.5px; margin:0 0 12px;">Scan a sleeve barcode to jump straight into Discogs lookup &amp; grading.</p>
+    <p style="color:var(--dim); font-size:12.5px; margin:0 0 12px;">Scan a sleeve barcode to open Discogs matches directly in the edit &amp; grading view.</p>
     <div id="barcodeReader" style="width:100%; border-radius:10px; overflow:hidden; background:#000; min-height:200px;"></div>
     <div id="barcodeStatus" style="font-size:12px; color:var(--dim); text-align:center; margin-top:8px;">Starting camera…</div>
     <hr style="border:0; border-bottom:1px solid var(--line); margin:14px 0;">
@@ -1031,7 +1126,6 @@
   </div>
 </div>
 
-<!-- Settings Modal -->
 <div class="modal" id="settingsModal">
   <div class="modalbox">
     <button class="closebtn" onclick="$('settingsModal').classList.remove('show')">✕</button>
@@ -1065,7 +1159,6 @@
   </div>
 </div>
 
-<!-- Confirm Modal -->
 <div class="modal" id="confirmModal">
   <div class="modalbox" style="max-width:380px;">
     <h3 id="confirmModalTitle" style="margin:0 0 8px;">Confirm</h3>
@@ -1077,7 +1170,6 @@
   </div>
 </div>
 
-<!-- Cover Zoom Modal -->
 <div class="modal" id="zoomModal">
   <div class="modalbox" style="max-width:min(92vw, 760px); padding:10px;">
     <button class="closebtn" onclick="$('zoomModal').classList.remove('show')">✕</button>
@@ -1091,7 +1183,7 @@
 
 <script>
 // =========================================================================
-// HOST CONFIGURATION (Pre-configured with your Google Cloud Web Client ID)
+// HOST CONFIGURATION
 // =========================================================================
 const GOOGLE_CLIENT_ID = "522819971755-gocb0kta875ms5omm1kjhpv3gm52bh9g.apps.googleusercontent.com";
 const GOOGLE_SCOPES = "https://www.googleapis.com/auth/drive.file";
@@ -1198,10 +1290,10 @@ let collectionsByMedia = {
 let activeCollectionId = 'wishlist';
 let cacheByMedia = { music: null, movies: null };
 
-// Browse & Performance State (Wall-First Chunked + Background Idle Table)
-let browseViewMode = 'wall'; // Default to fast Wall View
+// Browse & Performance State
+let browseViewMode = 'wall';
 let wallCompact = false;
-let activeSidebarFilter = 'ALL'; // 'ALL' | 'FAV' | crateId
+let activeSidebarFilter = 'ALL';
 let browseGenreFilter = '';
 let browseFormatFilter = '';
 let browseSortMode = 'artist';
@@ -1214,7 +1306,8 @@ let idleTableHandle = null;
 
 // Inspector State
 let inspectedRecord = null;
-let inspectorMode = 'read'; // 'read' | 'edit'
+let hasActiveDraftOrRecord = false;
+let inspectorMode = 'read';
 let currentRowIndex = null;
 let currentSelection = null;
 let currentExternalId = '';
@@ -1290,6 +1383,53 @@ function saveLocalPrefs(){
     }));
   } catch(e){}
 }
+
+// =========================================================================
+// PANEL HIDE / OPEN / SCRIM CONTROLS (< and > indicators in all window sizes)
+// =========================================================================
+function isNarrowViewport(){
+  return window.innerWidth <= 1100;
+}
+function toggleLeftSidebar(){
+  if (isNarrowViewport()) {
+    document.body.classList.toggle('mobile-sb-open');
+  } else {
+    document.body.classList.toggle('sidebar-collapsed');
+  }
+}
+function openLeftSidebar(){
+  if (isNarrowViewport()) {
+    document.body.classList.add('mobile-sb-open');
+  } else {
+    document.body.classList.remove('sidebar-collapsed');
+  }
+}
+function hideLeftSidebar(){
+  if (isNarrowViewport()) {
+    document.body.classList.remove('mobile-sb-open');
+  } else {
+    document.body.classList.add('sidebar-collapsed');
+  }
+}
+function minimizeRightInspector(){
+  document.body.classList.remove('inspector-open');
+  if (hasActiveDraftOrRecord) {
+    document.body.classList.add('has-inspected-record');
+  }
+}
+function reopenRightInspector(){
+  if (!hasActiveDraftOrRecord) return;
+  if (isNarrowViewport()) document.body.classList.remove('mobile-sb-open');
+  document.body.classList.add('inspector-open');
+}
+function closeOverlayPanels(){
+  document.body.classList.remove('mobile-sb-open');
+  if (isNarrowViewport() && document.body.classList.contains('inspector-open')) {
+    minimizeRightInspector();
+  }
+}
+
+$('toggleSidebarBtn').onclick = toggleLeftSidebar;
 
 // =========================================================================
 // GOOGLE OAUTH + ATOMIC SHEETS SYNC
@@ -1580,14 +1720,6 @@ function startApp(){
   loadLibrary();
 }
 
-$('toggleSidebarBtn').onclick = () => {
-  if (window.innerWidth <= 960) {
-    document.body.classList.toggle('mobile-sb-open');
-  } else {
-    document.body.classList.toggle('sidebar-collapsed');
-  }
-};
-
 function syncMediaSettingsUI(){
   const hasMovies = enabledMedia.includes('movies');
   $('toggleMusicMediaBtn').style.borderColor = enabledMedia.includes('music') ? 'var(--terracotta)' : 'var(--line-strong)';
@@ -1719,7 +1851,6 @@ function renderSidebarCrates(){
   });
   $('sidebarCrateList').innerHTML = html;
 
-  // Update Sub-Bar Heading
   if (activeSidebarFilter === 'ALL') $('activeCrateTitle').textContent = 'All ' + p.groupPlural;
   else if (activeSidebarFilter === 'FAV') $('activeCrateTitle').textContent = '★ Favourites';
   else {
@@ -1785,7 +1916,7 @@ function setSearchMode(mode){
     $('trayExternalResults').innerHTML = '';
     renderLibrary();
   } else {
-    $('trayHint').textContent = `Search ${profile().externalName} — click "+ Grade & Add" to report condition`;
+    $('trayHint').textContent = `Search ${profile().externalName} — click any result to edit & grade before saving`;
     if (q.length >= 2) runExternalSearch(q);
   }
 }
@@ -1888,6 +2019,12 @@ async function runExternalSearch(query, isBarcode = false){
       box.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--dim);">No matches found on ${escHtml(profile().externalName)}.</div>`;
       return;
     }
+    // If barcode scan returned an exact single match, jump straight into the Edit & Grade view automatically!
+    if (isBarcode && results.length === 1) {
+      collapseSearchBar();
+      openNewCandidateInConditionEditor(results[0]);
+      return;
+    }
     box.innerHTML = results.map((r, i) => `
       <div class="discogs-row" data-idx="${i}">
         <img src="${escHtml(r.cover)}" alt="" onerror="this.style.visibility='hidden'">
@@ -1895,7 +2032,7 @@ async function runExternalSearch(query, isBarcode = false){
           <div class="dm-title">${escHtml(r.artist ? r.artist + ' — ' + r.title : r.title)}</div>
           <div class="dm-sub mono">${escHtml([r.year, r.format, r.label, r.catno].filter(Boolean).join(' · '))}</div>
         </div>
-        <button type="button" class="grade-add-btn">+ Grade &amp; Add</button>
+        <button type="button" class="grade-add-btn">+ Edit &amp; Add</button>
       </div>`).join('');
     box.querySelectorAll('.discogs-row').forEach((row, i) => {
       row.onclick = () => {
@@ -1933,7 +2070,7 @@ async function enrichSelectedCandidate(item){
         const directors = ((data.credits && data.credits.crew) || []).filter(c => c.job === 'Director').map(c => c.name);
         const creators = (data.created_by || []).map(c => c.name);
         $('fArtist').value = [...directors, ...creators].join(', ');
-        $('editHeaderArtist').textContent = $('fArtist').value || 'Grade condition below';
+        $('editHeaderArtist').textContent = $('fArtist').value || 'Adjust fields & condition below';
         const studios = (data.production_companies || []).slice(0, 2).map(s => s.name);
         $('fLabel').value = studios.join(', ');
         const cast = ((data.credits && data.credits.cast) || []).slice(0, 6).map(c => c.name).join(', ');
@@ -1945,11 +2082,10 @@ async function enrichSelectedCandidate(item){
 }
 
 // =========================================================================
-// WALL-FIRST CHUNKED RENDERER + IDLE BACKGROUND TABLE PRE-WARMING
+// WALL-FIRST CHUNKED RENDERER + MARQUEE SCROLL TITLES + IDLE TABLE
 // =========================================================================
 async function loadLibrary(){
   const tab = profile().tabName;
-  // 1. Instant <10ms paint from local cache in Wall View
   try {
     const cached = localStorage.getItem('trove-cache-' + tab);
     if (cached) {
@@ -1964,7 +2100,6 @@ async function loadLibrary(){
 
   if (!googleAccessToken) return;
 
-  // 2. Non-blocking background sync with Google Sheets
   try {
     const rows = await fetchSheetRows(tab);
     cacheByMedia[activeMedia] = rows;
@@ -2039,6 +2174,24 @@ function renderWallInitial(){
   appendMoreWallTiles();
 }
 
+// Measures whether a Wall tile's title overflows its container so it smoothly scrolls across on hover/select
+function updateTileMarquee(tile){
+  const viewport = tile.querySelector('.wc-title-viewport');
+  const track = tile.querySelector('.wc-title-track');
+  if (!viewport || !track) return;
+  const fullWidth = track.scrollWidth;
+  const boxWidth = viewport.clientWidth;
+  const diff = fullWidth - boxWidth;
+  if (diff > 3) {
+    tile.classList.add('is-overflowing');
+    tile.style.setProperty('--marquee-dist', `-${diff + 6}px`);
+    const dur = Math.max(2.6, Math.min(8, diff / 28));
+    tile.style.setProperty('--marquee-dur', `${dur.toFixed(2)}s`);
+  } else {
+    tile.classList.remove('is-overflowing');
+  }
+}
+
 function appendMoreWallTiles(){
   if (wallRenderedCount >= filteredListCache.length) return;
   const wrap = $('recordWallView');
@@ -2046,6 +2199,7 @@ function appendMoreWallTiles(){
   const frag = document.createDocumentFragment();
   const isMovie = activeMedia === 'movies';
   const selId = inspectedRecord ? inspectedRecord.rowIndex : null;
+  const appendedTiles = [];
 
   slice.forEach(r => {
     const tile = document.createElement('div');
@@ -2059,20 +2213,29 @@ function appendMoreWallTiles(){
 
     tile.innerHTML = `
       <div class="wall-art ${isMovie ? 'movie-aspect' : ''}">
-        <div class="art-fallback">${escHtml(r.title || r.artist)}</div>
         ${r.coverImage ? `<img loading="lazy" decoding="async" src="${escHtml(r.coverImage)}" alt="" onload="this.classList.add('loaded')" onerror="this.remove()">` : ''}
         <div class="tile-badges">${badges}</div>
       </div>
       <div class="wall-caption">
-        <div class="wc-title">${escHtml(r.title || 'Untitled')}</div>
+        <div class="wc-title-viewport"><span class="wc-title-track">${escHtml(r.title || 'Untitled')}</span></div>
         <div class="wc-artist">${escHtml(r.artist || '—')}</div>
       </div>`;
+    tile.addEventListener('mouseenter', () => updateTileMarquee(tile), { passive: true });
     tile.onclick = () => openRecordInReadInspector(r);
     frag.appendChild(tile);
+    appendedTiles.push(tile);
   });
   wrap.appendChild(frag);
   wallRenderedCount += slice.length;
+
+  requestAnimationFrame(() => appendedTiles.forEach(updateTileMarquee));
 }
+
+window.addEventListener('resize', () => {
+  if (browseViewMode === 'wall') {
+    document.querySelectorAll('.wall-tile').forEach(updateTileMarquee);
+  }
+});
 
 function setupWallIntersectionObserver(){
   if (!('IntersectionObserver' in window)) return;
@@ -2084,7 +2247,6 @@ function setupWallIntersectionObserver(){
   io.observe($('wallSentinel'));
 }
 
-// Pre-warms the full Ledger Table quietly during browser idle frames while user browses Wall View
 function scheduleBackgroundTableBuild(){
   if (idleTableHandle) {
     (window.cancelIdleCallback || clearTimeout)(idleTableHandle);
@@ -2170,6 +2332,7 @@ function toggleWallDensity(){
   $('recordWallView').classList.toggle('compact', wallCompact);
   $('densityBtn').textContent = wallCompact ? 'Compact' : 'Cozy';
   saveLocalPrefs();
+  requestAnimationFrame(() => document.querySelectorAll('.wall-tile').forEach(updateTileMarquee));
 }
 
 function onSortSelectChange(val){
@@ -2180,16 +2343,20 @@ function onSortSelectChange(val){
 }
 
 // =========================================================================
-// SPLIT-PANE INSPECTOR: READ-FIRST FOR OWNED, AUTO-EDIT FOR NEW ADDITIONS
+// SPLIT-PANE INSPECTOR: READ-FIRST FOR OWNED, ALWAYS DEFAULT TO EDIT FOR NEW
 // =========================================================================
 function highlightSelectedTile(rowIndex){
   document.querySelectorAll('.wall-tile.selected, .ledger-table tr.selected').forEach(el => el.classList.remove('selected'));
   if (!rowIndex) return;
-  document.querySelectorAll(`[data-id="${rowIndex}"]`).forEach(el => el.classList.add('selected'));
+  document.querySelectorAll(`[data-id="${rowIndex}"]`).forEach(el => {
+    el.classList.add('selected');
+    if (el.classList.contains('wall-tile')) updateTileMarquee(el);
+  });
 }
 
 function openRecordInReadInspector(r){
   inspectedRecord = r;
+  hasActiveDraftOrRecord = true;
   currentRowIndex = r.rowIndex;
   currentSelection = null;
   currentExternalId = r.externalId || '';
@@ -2197,12 +2364,14 @@ function openRecordInReadInspector(r){
   populateReadPane(r);
   populateEditFieldsFromRecord(r);
   setInspectorMode('read');
-  document.body.classList.add('inspector-open');
+  if (isNarrowViewport()) document.body.classList.remove('mobile-sb-open');
+  document.body.classList.add('has-inspected-record', 'inspector-open');
 }
 
-// Auto-navigates directly to Edit / Condition Report mode when adding a record!
+// Every path that adds a new record (Discogs search, Barcode scan, Manual Entry) routes here and defaults straight into Edit view!
 function openNewCandidateInConditionEditor(item){
   inspectedRecord = null;
+  hasActiveDraftOrRecord = true;
   currentRowIndex = null;
   currentSelection = item;
   currentExternalId = item.id || '';
@@ -2211,7 +2380,7 @@ function openNewCandidateInConditionEditor(item){
   $('editCoverThumb').src = item.cover || '';
   $('editCoverThumb').style.visibility = item.cover ? 'visible' : 'hidden';
   $('editHeaderTitle').textContent = item.title || 'New Record';
-  $('editHeaderArtist').textContent = item.artist || 'Grade condition & sleeves below';
+  $('editHeaderArtist').textContent = item.artist || 'Adjust fields & condition below';
 
   $('fArtist').value = item.artist || '';
   $('fTitle').value = item.title || '';
@@ -2226,7 +2395,6 @@ function openNewCandidateInConditionEditor(item){
   $('fTracklist').value = item.overview || '';
   $('fNotes').value = '';
 
-  // Pre-select current sidebar crate if user was browsing a specific crate
   if (activeSidebarFilter !== 'ALL' && activeSidebarFilter !== 'FAV') {
     activeCollectionId = activeSidebarFilter;
   }
@@ -2247,12 +2415,23 @@ function openNewCandidateInConditionEditor(item){
   $('removeBtn').style.display = 'none';
   $('saveBtn').textContent = 'Save to Trove';
 
+  // Strictly enforce Edit View for all new additions
   setInspectorMode('edit', true);
-  document.body.classList.add('inspector-open');
+  if (isNarrowViewport()) document.body.classList.remove('mobile-sb-open');
+  document.body.classList.add('has-inspected-record', 'inspector-open');
   $('inspScroll').scrollTop = 0;
 
   if (item.id) enrichSelectedCandidate(item);
 }
+
+// Keep live preview header & cover thumb synced as user edits fields
+$('fTitle').addEventListener('input', () => { $('editHeaderTitle').textContent = $('fTitle').value.trim() || 'New Record'; });
+$('fArtist').addEventListener('input', () => { $('editHeaderArtist').textContent = $('fArtist').value.trim() || 'Adjust fields & condition below'; });
+$('fCoverUrl').addEventListener('input', () => {
+  const u = $('fCoverUrl').value.trim();
+  $('editCoverThumb').src = u;
+  $('editCoverThumb').style.visibility = u ? 'visible' : 'hidden';
+});
 
 function openManualEntry(){
   document.body.classList.remove('mobile-sb-open');
@@ -2260,22 +2439,26 @@ function openManualEntry(){
     source: 'manual', id: '', artist: '', title: '', year: '',
     format: profile().formats[0], label: '', catno: '', genre: '', barcode: '', cover: '', url: ''
   });
+  setTimeout(() => $('fArtist').focus(), 100);
 }
 
 function setInspectorMode(mode, isNewAdd = false){
+  // Never allow switching to 'read' if there is no saved record yet
+  if (!inspectedRecord && mode === 'read') mode = 'edit';
   inspectorMode = mode;
   const isEdit = mode === 'edit';
   $('inspReadPane').style.display = isEdit ? 'none' : 'block';
   $('inspEditPane').style.display = isEdit ? 'block' : 'none';
   $('inspFooter').classList.toggle('visible', isEdit);
   $('toggleEditModeBtn').style.display = isEdit ? 'none' : 'inline-flex';
-  $('inspModeBadge').textContent = isNewAdd ? 'Condition Report' : (isEdit ? 'Editing Record' : 'Liner Notes');
-  if (!isNewAdd) $('newAddBanner').classList.remove('show');
+  $('inspModeBadge').textContent = isNewAdd ? 'New Record (Edit)' : (isEdit ? 'Editing Record' : 'Liner Notes');
+  if (!isNewAdd && inspectedRecord) $('newAddBanner').classList.remove('show');
 }
 
 function closeInspector(){
-  document.body.classList.remove('inspector-open');
+  document.body.classList.remove('inspector-open', 'has-inspected-record');
   inspectedRecord = null;
+  hasActiveDraftOrRecord = false;
   highlightSelectedTile(null);
 }
 
@@ -2523,7 +2706,7 @@ $('removeBtn').onclick = async () => {
 };
 
 // =========================================================================
-// CONDITION PILLS (WITH FROSTED LIGHT-BLUE PLASTIC SLEEVE), QUEUE & BULK
+// CONDITION PILLS, QUEUE & BULK ACTIONS
 // =========================================================================
 const GRADE_TIERS = [
   {v:'M',tier:'mint',label:'Mint'},
@@ -2611,7 +2794,6 @@ function renderSaveCollPills(){
   });
 }
 
-// Crates Management Modal
 function openCratesModal(){ document.body.classList.remove('mobile-sb-open'); renderCollEditList(); $('cratesModal').classList.add('show'); }
 function renderCollEditList(){
   const wrap = $('collEditList');
@@ -2645,7 +2827,6 @@ $('addCollBtn').onclick = () => {
   saveLocalPrefs(); pushCloudConfig().catch(()=>{}); renderCollEditList(); renderSidebarCrates(); renderSaveCollPills();
 };
 
-// Session Queue ("On the Table")
 function toggleQueuePopover(){
   $('queuePopover').classList.toggle('open');
   if ($('queuePopover').classList.contains('open')) renderOnTableList();
@@ -2697,7 +2878,6 @@ $('putBackAllBtn').onclick = async () => {
   localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
 };
 
-// Bulk Actions (Table View)
 function refreshBulkToolbar(){
   const n = selectedRowIds.size;
   $('bulkToolbar').classList.toggle('visible', n > 0);
@@ -2741,7 +2921,6 @@ $('bulkDeleteBtn').onclick = async () => {
   selectedRowIds.clear(); refreshBulkToolbar(); renderSidebarCrates(); renderLibrary(); toast('Deleted');
 };
 
-// Filters, Stats & CSV
 function populateDatalists(){
   $('genreDatalist').innerHTML = profile().genres.map(g => `<option value="${escHtml(g)}">`).join('');
   $('formatDatalist').innerHTML = profile().formats.map(f => `<option value="${escHtml(f)}">`).join('');
@@ -2871,7 +3050,6 @@ $('importCsvFile').addEventListener('change', async e => {
   }
 });
 
-// Barcode Lookup (from Side Menu -> jumps directly to Discogs lookup & condition grading)
 let barcodeScanner = null;
 async function openBarcodeScanner(){
   document.body.classList.remove('mobile-sb-open');
@@ -2907,7 +3085,6 @@ $('barcodeManualBtn').onclick = () => {
   if (v) { closeBarcodeScanner(); runExternalSearch(v, true); }
 };
 
-// Settings, Theme & Utilities
 function openSettingsModal(){ document.body.classList.remove('mobile-sb-open'); $('settingsModal').classList.add('show'); }
 $('saveApiKeysBtn').onclick = () => {
   discogsToken = $('discogsTokenInput').value.trim();
@@ -2944,3 +3121,4 @@ function toast(msg, isErr){
 </script>
 </body>
 </html>
+Calculating ingredient costs for forty people
