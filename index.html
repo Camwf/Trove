@@ -64,7 +64,7 @@
     --radius-lg: 16px;
     --radius: 12px;
     --radius-sm: 8px;
-    --sidebar-w: 248px;
+    --sidebar-w: 256px;
     --inspector-w: 410px;
     --header-h: 68px;
   }
@@ -171,7 +171,6 @@
     font-weight: 600; cursor: pointer; text-align: left; transition: all 0.16s ease; margin-bottom: 2px;
   }
   .sb-item:hover { background: var(--surface-hover); color: var(--text); }
-  /* Active Crate gets Vintage Pressed Jade Glass Pill */
   .sb-item.active {
     background: var(--jade-glass); color: var(--jade-text);
     border-color: var(--jade-rim);
@@ -184,6 +183,31 @@
   .crate-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
   .sb-item.active .crate-dot { box-shadow: 0 0 0 2px rgba(255,255,255,0.35); }
 
+  /* Prominent "+ Add Crate / + Add Shelf" Quick Button & Inline Creator in Sidebar */
+  .sb-add-crate-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 8px 11px; margin-top: 6px; border-radius: 9px;
+    border: 1.5px dashed rgba(200, 75, 49, 0.42);
+    background: var(--terracotta-dim); color: var(--terracotta);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+  }
+  .sb-add-crate-btn:hover { background: var(--terracotta); color: var(--on-terracotta); border-style: solid; border-color: var(--terracotta); }
+
+  .sb-inline-creator {
+    display: none; background: var(--surface-card); border: 1px solid var(--line-strong);
+    border-radius: 10px; padding: 9px; margin-top: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+  .sb-inline-creator.open { display: block; }
+  .sb-inline-row { display: flex; align-items: center; gap: 6px; }
+  .sb-inline-row input[type=text] {
+    flex: 1; min-width: 0; padding: 7px 9px; font-size: 12.5px; border-radius: 7px;
+    border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); outline: none;
+  }
+  .sb-inline-row input[type=text]:focus { border-color: var(--terracotta); }
+  .sb-inline-row input[type=color] {
+    width: 30px; height: 30px; border: none; background: none; padding: 0; cursor: pointer; flex-shrink: 0;
+  }
+
   .sb-footer {
     margin-top: auto; padding: 14px 14px 18px; border-top: 1px solid var(--line);
     display: flex; flex-direction: column; gap: 8px;
@@ -194,7 +218,7 @@
   .sb-valuation .sv-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--dim); font-weight: 700; }
   .sb-valuation .sv-num { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
-  /* DOCKED CHEVRON EDGE TABS (< and > indicators for Left & Right panels) */
+  /* DOCKED CHEVRON EDGE TABS */
   .edge-dock-tab {
     position: fixed; top: 50%; transform: translateY(-50%);
     width: 22px; height: 56px; border: 1px solid var(--line-strong);
@@ -232,7 +256,6 @@
   .icon-btn:hover { border-color: var(--line-strong); color: var(--text); transform: translateY(-1px); }
   .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Pressed Jade Queue Pill */
   .queue-btn {
     height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--jade-rim);
     background: var(--jade-glass); color: var(--jade-text); display: inline-flex; align-items: center; gap: 7px;
@@ -284,11 +307,8 @@
     border-radius: 50%; font-size: 12px; cursor: pointer; display: none; align-items: center; justify-content: center;
   }
 
-  /* EXPANDED SEARCH STATE — Fills entire top bar cleanly */
   .top-bar.search-expanded .bar-left,
-  .top-bar.search-expanded .bar-right {
-    display: none;
-  }
+  .top-bar.search-expanded .bar-right { display: none; }
   .top-bar.search-expanded .jade-search-capsule {
     max-width: 100%; height: 48px;
     box-shadow:
@@ -303,7 +323,6 @@
   }
   .top-bar.search-expanded .search-close-esc { display: inline-flex; }
 
-  /* SEARCH TRAY DROPDOWN (Holds Trove vs + Add from Discogs switcher cleanly) */
   .search-tray {
     position: absolute; top: calc(var(--header-h) - 4px); left: 20px; right: 20px;
     background: var(--surface-card); border: 1px solid var(--line-strong); border-radius: 14px;
@@ -337,7 +356,22 @@
   }
   .grade-add-btn:hover { background: var(--terracotta-hover); }
 
-  /* SUB-TOOLBAR (Filter Bar & Tile Size) */
+  /* BACKGROUND ARTWORK ENRICHMENT BANNER */
+  .enrich-banner {
+    display: none; align-items: center; gap: 12px; padding: 9px 22px;
+    background: var(--jade-glass); color: var(--jade-text);
+    border-bottom: 1px solid var(--jade-rim); font-size: 12.5px; flex-shrink: 0;
+  }
+  .enrich-banner.active { display: flex; }
+  .enrich-progress-track {
+    flex: 1; max-width: 240px; height: 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); overflow: hidden;
+  }
+  .enrich-progress-fill {
+    height: 100%; width: 0%; background: #74E3AE; border-radius: 999px; transition: width 0.25s ease;
+  }
+
+  /* SUB-TOOLBAR */
   .sub-bar {
     padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     border-bottom: 1px solid var(--line); flex-wrap: wrap; flex-shrink: 0;
@@ -345,6 +379,12 @@
   .sub-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .active-crate-title { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; }
   .count-chip { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--dim); background: var(--surface-well); padding: 3px 9px; border-radius: 999px; }
+  .quick-add-group-chip {
+    background: transparent; border: 1px dashed var(--line-strong); color: var(--text-soft);
+    border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: 0.15s;
+  }
+  .quick-add-group-chip:hover { border-color: var(--terracotta); color: var(--terracotta); background: var(--terracotta-dim); border-style: solid; }
+
   .slim-select {
     appearance: none; -webkit-appearance: none; background: var(--surface-card); border: 1px solid var(--line);
     color: var(--text-soft); font-size: 12.5px; font-weight: 600; padding: 6px 26px 6px 11px; border-radius: 8px; cursor: pointer;
@@ -352,7 +392,7 @@
     background-repeat: no-repeat; background-position: right 9px center;
   }
 
-  /* GALLERY SCROLL AREA (WALL DEFAULT + BACKGROUND TABLE) */
+  /* GALLERY SCROLL AREA */
   .gallery-scroll { flex: 1; overflow-y: auto; padding: 20px 22px 80px; }
 
   .wall-grid {
@@ -379,7 +419,6 @@
     position: relative; z-index: 1;
   }
   .wall-art img.loaded { opacity: 1; }
-  /* Clean subtle vinyl disc watermark only when cover image is absent — ZERO grey text over cover art */
   .wall-art::before {
     content: ''; position: absolute; inset: 28%; border-radius: 50%;
     border: 1.5px solid var(--line); opacity: 0.55; pointer-events: none; z-index: 0;
@@ -391,7 +430,6 @@
   }
   .t-badge.fav { color: #F7C95C; }
 
-  /* Marquee Scrolling Title Below Cover Art when Truncated */
   .wall-caption { min-width: 0; overflow: hidden; }
   .wc-title-viewport {
     overflow: hidden; white-space: nowrap; width: 100%; position: relative;
@@ -439,8 +477,9 @@
   .ledger-table tbody tr:hover { background: var(--surface-hover); }
   .ledger-table tbody tr.selected { background: var(--terracotta-dim); }
   .t-thumb { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; background: var(--surface-well); display: block; }
+  .t-thumb.movie-thumb { width: 34px; height: 50px; }
 
-  /* RIGHT DOCKED CREAM CARDSTOCK INSPECTOR (READ-FIRST + AUTO-EDIT ON ADD) */
+  /* RIGHT DOCKED CREAM CARDSTOCK INSPECTOR */
   .studio-inspector {
     width: 0; flex: 0 0 0; background: var(--surface-card); border-left: 0 solid var(--line);
     display: flex; flex-direction: column; height: 100%; overflow: hidden; position: relative;
@@ -451,7 +490,7 @@
     width: var(--inspector-w); flex: 0 0 var(--inspector-w); border-left-width: 1px;
   }
   .insp-topbar {
-    height: var(--header-h); padding: 0 14px 0 14px; border-bottom: 1px solid var(--line);
+    height: var(--header-h); padding: 0 14px; border-bottom: 1px solid var(--line);
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
   }
   .insp-hide-btn {
@@ -469,12 +508,12 @@
   }
   .insp-footer.visible { display: flex; }
 
-  /* Read-First Liner Notes Styling */
   .liner-cover-wrap {
     position: relative; width: 100%; max-width: 260px; margin: 0 auto 18px; aspect-ratio: 1/1;
     border-radius: 12px; overflow: hidden; background: var(--surface-well); border: 1px solid var(--line);
     box-shadow: 0 16px 36px -10px rgba(20, 17, 13, 0.28); cursor: zoom-in;
   }
+  .liner-cover-wrap.movie-aspect { aspect-ratio: 2/3; max-width: 210px; }
   .liner-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .liner-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 4px; }
   .liner-artist { font-size: 15px; font-weight: 600; color: var(--terracotta); margin: 0 0 14px; }
@@ -486,12 +525,8 @@
   .q-act-btn.active { background: var(--jade-glass); color: var(--jade-text); border-color: var(--jade-rim); }
   .q-act-btn.fav-on { background: var(--terracotta-dim); color: var(--terracotta); border-color: var(--terracotta); }
 
-  .spec-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px;
-  }
-  .spec-cell {
-    background: var(--surface-well); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px;
-  }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .spec-cell { background: var(--surface-well); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; }
   .spec-cell .sc-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); }
   .spec-cell .sc-v { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 3px; word-break: break-word; }
 
@@ -501,7 +536,6 @@
     white-space: pre-wrap; color: var(--text-soft); margin-bottom: 16px;
   }
 
-  /* Edit & Condition Reporting Controls */
   .cond-banner {
     background: var(--terracotta-dim); border: 1px solid rgba(200, 75, 49, 0.28); color: var(--terracotta);
     border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; display: none;
@@ -522,7 +556,6 @@
   .field input[type=text]:focus, .field textarea:focus { border-color: var(--terracotta); }
   .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-  /* Grade & Frosted Light-Blue Plastic Sleeve Pills */
   .pillrow { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill {
     flex: 1; min-width: 44px; min-height: 40px; padding: 6px 8px; border-radius: 8px;
@@ -537,7 +570,6 @@
   .pill[data-tier="g"].selected { background: var(--c-g); border-color: var(--c-g); color: #fff; }
   .pill[data-tier="poor"].selected { background: var(--c-poor); border-color: var(--c-poor); color: #fff; }
   .pill[data-tier="original"].selected { background: var(--c-orig); border-color: var(--c-orig); color: #fff; }
-  /* Frosted Translucent Light-Blue Plastic Sleeve */
   .pill[data-tier="plastic"].selected {
     background: linear-gradient(145deg, rgba(150, 216, 252, 0.52) 0%, rgba(102, 184, 238, 0.26) 100%);
     border-color: rgba(58, 145, 204, 0.72);
@@ -554,6 +586,11 @@
   .pill[data-tier="neutral"].selected, .pill.selected:not([data-tier]) {
     background: var(--text); color: var(--bg); border-color: var(--text);
   }
+  .pill.pill-add-new {
+    border-style: dashed; border-color: rgba(200, 75, 49, 0.5); color: var(--terracotta);
+    background: var(--terracotta-dim); flex: 0 0 auto; padding: 6px 12px;
+  }
+  .pill.pill-add-new:hover { background: var(--terracotta); color: var(--on-terracotta); border-style: solid; }
 
   .grade-badge {
     display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
@@ -569,7 +606,6 @@
   .stepper button { width: 32px; height: 32px; border: none; background: transparent; color: var(--text); font-size: 16px; cursor: pointer; }
   .stepper span { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 0 12px; }
 
-  /* Buttons */
   .btn-primary {
     background: var(--terracotta); color: var(--on-terracotta); border: none; border-radius: 10px;
     padding: 11px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: 0.16s;
@@ -586,7 +622,6 @@
     border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
 
-  /* Popovers & Modals */
   .queue-popover {
     position: absolute; top: calc(var(--header-h) - 4px); right: 20px; width: 340px; max-width: calc(100vw - 32px);
     background: var(--surface-card); border: 1px solid var(--line-strong); border-radius: 14px;
@@ -625,13 +660,10 @@
   .toast.show { opacity: 1; transform: translateY(0); }
   .toast.err { background: var(--c-poor); border-color: rgba(255,255,255,0.25); color: #fff; }
 
-  .sync-dot {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--c-mint); display: inline-block;
-  }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-mint); display: inline-block; }
   .sync-dot.syncing { background: var(--terracotta); animation: pulse 1s infinite alternate; }
   @keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }
 
-  /* Responsive Drawer & Scrim Behaviour for Narrow / Non-Fullscreen Windows */
   .mobile-scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 43; backdrop-filter: blur(2px); }
   @media (max-width: 1100px) {
     .studio-sidebar {
@@ -712,7 +744,7 @@
 
     <div id="stepMediaSetup" style="display:none;">
       <div style="font-size:14px; font-weight:800; margin-bottom:4px;">Choose your archive</div>
-      <p style="color:var(--dim); font-size:12.5px; margin:0 0 14px;">Records &amp; Music is ready by default. Enable Movies only if you also catalogue discs.</p>
+      <p style="color:var(--dim); font-size:12.5px; margin:0 0 14px;">Select one or both—each gets its own tailored interface and spreadsheet tab.</p>
       <div class="media-choice-grid">
         <div class="media-choice-card selected" data-media="music" onclick="toggleMediaChoice(this)">
           <span class="mc-icon">💿</span>
@@ -745,20 +777,18 @@
 
 <!-- ==================== STUDIO SPLIT WORKSPACE ==================== -->
 <div id="studioShell">
-  <!-- Scrim closes whichever overlay panel is open when window is narrow / not fullscreen -->
   <div class="mobile-scrim" onclick="closeOverlayPanels()"></div>
 
-  <!-- Floating `<` and `>` Edge Tabs when panels are hidden away -->
   <button type="button" class="edge-dock-tab edge-dock-left" id="edgeOpenLeftBtn" title="Show Side Menu" onclick="openLeftSidebar()">
     <svg><use href="#ico-chev-right"/></svg>
   </button>
-  <button type="button" class="edge-dock-tab edge-dock-right" id="edgeOpenRightBtn" title="Show Record Panel" onclick="reopenRightInspector()">
+  <button type="button" class="edge-dock-tab edge-dock-right" id="edgeOpenRightBtn" title="Show Panel" onclick="reopenRightInspector()">
     <svg><use href="#ico-chev-left"/></svg>
   </button>
 
   <div class="studio-grid">
 
-    <!-- 1. PERSISTENT LEFT SIDEBAR (With `<` Hide Button inside header) -->
+    <!-- 1. PERSISTENT LEFT SIDEBAR -->
     <aside class="studio-sidebar" id="studioSidebar">
       <div class="sb-brand">
         <div class="sb-logo">
@@ -777,9 +807,24 @@
       <div class="sb-section">
         <div class="sb-heading">
           <span id="sbGroupsHeading">Crates</span>
-          <button type="button" onclick="openCratesModal()">Manage</button>
+          <button type="button" onclick="openCratesModal()">Edit All</button>
         </div>
         <div id="sidebarCrateList"></div>
+
+        <!-- Prominent 1-Click "+ Add Crate / + Add Shelf" right inside Sidebar -->
+        <button type="button" class="sb-add-crate-btn" id="sbQuickAddBtn" onclick="toggleSidebarInlineCreator()">
+          <span>＋</span><span id="sbAddGroupBtnLabel">Add Crate</span>
+        </button>
+        <div class="sb-inline-creator" id="sbInlineCreator">
+          <div class="sb-inline-row">
+            <input type="color" id="sbQuickGroupColor" value="#C84B31" title="Pick colour">
+            <input type="text" id="sbQuickGroupName" placeholder="e.g. Movie Case 12">
+          </div>
+          <div style="display:flex; gap:6px; margin-top:7px;">
+            <button type="button" class="btn-secondary" style="flex:1; padding:6px 8px; font-size:11.5px;" onclick="toggleSidebarInlineCreator(false)">Cancel</button>
+            <button type="button" class="btn-primary" style="flex:1; padding:6px 8px; font-size:11.5px;" onclick="submitSidebarInlineGroup()">Create</button>
+          </div>
+        </div>
       </div>
 
       <div class="sb-section">
@@ -797,11 +842,15 @@
 
       <div class="sb-section">
         <div class="sb-heading"><span>Archive Tools</span></div>
-        <button class="sb-item" onclick="openStatsModal()">
-          <span>📊</span><span>Archive Stats</span>
+        <button class="sb-item" id="sbFetchArtBtn" style="display:none;" onclick="startMissingArtworkEnrichment()">
+          <span>✨</span><span>Fetch Missing Artwork</span>
+          <span class="sb-count" id="sbMissingArtCount">0</span>
         </button>
         <button class="sb-item" onclick="openCsvModal()">
           <span>📥</span><span>CSV Import &amp; Backup</span>
+        </button>
+        <button class="sb-item" onclick="openStatsModal()">
+          <span>📊</span><span>Archive Stats</span>
         </button>
         <button class="sb-item" onclick="openSettingsModal()">
           <span>⚙</span><span>Settings &amp; Keys</span>
@@ -875,17 +924,26 @@
         </div>
       </header>
 
+      <!-- Live Background Artwork & Metadata Enrichment Progress Bar -->
+      <div class="enrich-banner" id="enrichBanner">
+        <span id="enrichStatusText" style="font-weight:700;">✨ Fetching posters &amp; details…</span>
+        <div class="enrich-progress-track"><div class="enrich-progress-fill" id="enrichProgressFill"></div></div>
+        <span id="enrichCountText" class="mono" style="font-size:11.5px; opacity:0.85;">0 / 0</span>
+        <button type="button" class="btn-secondary" id="enrichStopBtn" style="margin-left:auto; padding:4px 11px; font-size:11.5px; background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="stopArtworkEnrichment()">Pause &amp; Save</button>
+      </div>
+
       <!-- Filter & Density Sub-Bar -->
       <div class="sub-bar">
         <div class="sub-left">
           <span class="active-crate-title" id="activeCrateTitle">All Crates</span>
           <span class="count-chip" id="browseSummary">0 records</span>
+          <button type="button" class="quick-add-group-chip" id="subAddGroupChip" onclick="quickPromptNewGroup()">＋ Add Crate</button>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <select id="genreFilterSelect" class="slim-select"><option value="">All Genres</option></select>
           <select id="formatFilterSelect" class="slim-select"><option value="">All Formats</option></select>
           <select id="sortSelect" class="slim-select" onchange="onSortSelectChange(this.value)">
-            <option value="artist:1">Artist A–Z</option>
+            <option value="artist:1">Artist / Director A–Z</option>
             <option value="title:1">Title A–Z</option>
             <option value="dateAdded:-1">Recently Added</option>
             <option value="year:-1">Year (Newest)</option>
@@ -896,19 +954,19 @@
         </div>
       </div>
 
-      <!-- Main Scroll Canvas: Wall View Default + Lazy Sentinel + Background-Warmed Table -->
+      <!-- Main Scroll Canvas -->
       <div class="gallery-scroll" id="galleryScroll">
         <div id="recordWallView" class="wall-grid"></div>
-        <div id="wallSentinel" style="height:24px;"></div>
         <div id="collectionTableView" style="display:none;"></div>
+        <div id="scrollSentinel" style="height:28px;"></div>
       </div>
     </main>
 
-    <!-- 3. DOCKED RIGHT SPLIT-PANE INSPECTOR (With `>` Hide Button + `✕` Close Button) -->
+    <!-- 3. DOCKED RIGHT SPLIT-PANE INSPECTOR -->
     <aside class="studio-inspector" id="studioInspector">
       <div class="insp-topbar">
         <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" class="insp-hide-btn" title="Hide Panel (keep record loaded)" onclick="minimizeRightInspector()">
+          <button type="button" class="insp-hide-btn" title="Hide Panel" onclick="minimizeRightInspector()">
             <svg><use href="#ico-chev-right"/></svg>
             <span>Hide</span>
           </button>
@@ -921,7 +979,7 @@
       </div>
 
       <div class="insp-scroll" id="inspScroll">
-        <!-- READ-FIRST LINER NOTES VIEW (For Owned Records) -->
+        <!-- READ-FIRST LINER NOTES VIEW -->
         <div id="inspReadPane">
           <div class="liner-cover-wrap" id="readCoverWrap" onclick="openZoomModal($('readCoverImg').src)">
             <img id="readCoverImg" src="" alt="">
@@ -949,7 +1007,7 @@
           </div>
         </div>
 
-        <!-- EDIT / CONDITION REPORTING PANE (Always defaults open when adding any new record!) -->
+        <!-- EDIT / CONDITION REPORTING PANE -->
         <div id="inspEditPane" style="display:none;">
           <div class="cond-banner" id="newAddBanner">Review details &amp; grade condition before saving to your Trove.</div>
           <div class="alert-banner" id="dupWarning"></div>
@@ -963,10 +1021,15 @@
             </div>
           </div>
 
-          <!-- 1. CRATE & CONDITION -->
+          <!-- 1. CRATE / SHELF & CONDITION (With inline + New Crate/Shelf button!) -->
           <div class="field">
             <label id="lblSaveGroup">1. Save To Crate</label>
             <div class="pillrow" id="saveCollPills"></div>
+            <div id="inspInlineGroupBox" style="display:none; margin-top:8px; gap:6px; align-items:center;">
+              <input type="text" id="inspNewGroupName" placeholder="New crate / shelf name…" style="flex:1; padding:8px 10px; font-size:12.5px;">
+              <button type="button" class="btn-primary" style="padding:8px 12px; font-size:12px;" onclick="submitInspNewGroup()">Add</button>
+              <button type="button" class="btn-secondary" style="padding:8px 10px; font-size:12px;" onclick="$('inspInlineGroupBox').style.display='none'">✕</button>
+            </div>
           </div>
 
           <div class="field">
@@ -1018,7 +1081,7 @@
 
           <div class="field">
             <label for="fNotes">Condition &amp; Pressing Notes</label>
-            <textarea id="fNotes" rows="2" placeholder="Light hairlines on Side B, hype sticker intact, matrix #…"></textarea>
+            <textarea id="fNotes" rows="2" placeholder="Light hairlines on Side B, slipcover wear, notes…"></textarea>
           </div>
 
           <hr style="border:0; border-bottom:1px solid var(--line); margin:18px 0;">
@@ -1080,7 +1143,7 @@
     <h3 id="manageGroupsHeading" style="margin:0 0 16px;">Manage Crates</h3>
     <div id="collEditList"></div>
     <div style="display:flex; gap:8px; margin-top:14px;">
-      <input type="text" id="newCollName" placeholder="New crate name" style="flex:1; padding:9px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); color:var(--text);">
+      <input type="text" id="newCollName" placeholder="New crate / shelf name" style="flex:1; padding:9px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); color:var(--text);">
       <input type="color" id="newCollColor" value="#C84B31" style="width:40px; height:38px; border:none; background:none; cursor:pointer;">
       <button class="btn-primary" id="addCollBtn">Add</button>
     </div>
@@ -1095,13 +1158,23 @@
   </div>
 </div>
 
+<!-- CSV Import / Export Modal (With Auto-Fetch Artwork & Metadata Option!) -->
 <div class="modal" id="csvModal">
   <div class="modalbox">
     <button class="closebtn" onclick="$('csvModal').classList.remove('show')">✕</button>
     <h3 style="margin:0 0 8px;">📥 CSV Import &amp; Backup</h3>
-    <p style="color:var(--dim); font-size:13px; margin:0 0 16px; line-height:1.5;">
-      Supports Crate Log CSV exports, Google Sheets CSV downloads, and Trove backups. Crate filter pills are created automatically.
+    <p style="color:var(--dim); font-size:13px; margin:0 0 14px; line-height:1.5;">
+      Supports Movie spreadsheets (<code>Title, Format, Location</code>), Crate Log exports, Google Sheets CSVs, and Trove backups. Crates/Shelves are created automatically.
     </p>
+
+    <label style="display:flex; align-items:flex-start; gap:10px; padding:12px; border-radius:10px; background:var(--surface-well); border:1px solid var(--line); margin-bottom:16px; cursor:pointer;">
+      <input type="checkbox" id="csvAutoEnrichCheck" checked style="margin-top:3px; width:16px; height:16px; accent-color:var(--terracotta);">
+      <span style="font-size:12.5px; line-height:1.45; color:var(--text);">
+        <strong id="csvAutoEnrichTitle">✨ Auto-pull missing posters, years &amp; genres</strong><br>
+        <span style="color:var(--dim);" id="csvAutoEnrichSub">Looks up imported titles in the background and saves artwork back to your Google Sheet automatically.</span>
+      </span>
+    </label>
+
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <button class="btn-secondary" id="exportCsvBtn" style="flex:1;">Export CSV</button>
       <button class="btn-primary" id="importCsvBtn" style="flex:1;">Import CSV</button>
@@ -1115,7 +1188,7 @@
   <div class="modalbox" style="max-width:420px;">
     <button class="closebtn" id="closeBarcodeScanner">✕</button>
     <h3 style="margin:0 0 6px;">📷 Barcode Lookup</h3>
-    <p style="color:var(--dim); font-size:12.5px; margin:0 0 12px;">Scan a sleeve barcode to open Discogs matches directly in the edit &amp; grading view.</p>
+    <p style="color:var(--dim); font-size:12.5px; margin:0 0 12px;">Scan a sleeve or case barcode to open matches directly in the edit &amp; grading view.</p>
     <div id="barcodeReader" style="width:100%; border-radius:10px; overflow:hidden; background:#000; min-height:200px;"></div>
     <div id="barcodeStatus" style="font-size:12px; color:var(--dim); text-align:center; margin-top:8px;">Starting camera…</div>
     <hr style="border:0; border-bottom:1px solid var(--line); margin:14px 0;">
@@ -1132,18 +1205,19 @@
     <h3 style="margin:0 0 16px;">⚙ Trove Settings</h3>
 
     <div class="field">
-      <label for="discogsTokenInput">Discogs Personal Token</label>
+      <label for="discogsTokenInput">Discogs Personal Token (Records)</label>
       <input type="text" id="discogsTokenInput" placeholder="Paste Discogs token">
       <div style="font-size:11.5px; color:var(--dim); margin-top:4px;">Free at <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener" style="color:var(--terracotta);">discogs.com/settings/developers</a></div>
     </div>
 
     <div class="field" id="tmdbSettingsField" style="display:none;">
-      <label for="tmdbKeyInput">TMDB v3 API Key (Movies)</label>
-      <input type="text" id="tmdbKeyInput" placeholder="Paste TMDB v3 key">
+      <label for="tmdbKeyInput">TMDB v3 API Key (Movies &amp; TV Posters)</label>
+      <input type="text" id="tmdbKeyInput" placeholder="Paste TMDB v3 API key">
+      <div style="font-size:11.5px; color:var(--dim); margin-top:4px;">Free at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener" style="color:var(--terracotta);">themoviedb.org/settings/api</a></div>
     </div>
 
     <div class="field">
-      <label>Optional Media Shelves</label>
+      <label>Enabled Media Collections</label>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn-secondary" id="toggleMusicMediaBtn" style="flex:1;" onclick="toggleEnabledMedia('music')">💿 Records</button>
         <button type="button" class="btn-secondary" id="toggleMoviesMediaBtn" style="flex:1;" onclick="toggleEnabledMedia('movies')">🎬 Movies</button>
@@ -1166,6 +1240,21 @@
     <div style="display:flex; gap:10px;">
       <button class="btn-secondary" id="confirmCancelBtn" style="flex:1;">Cancel</button>
       <button class="btn-primary" id="confirmOkBtn" style="flex:1;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Prompt Modal for "+ Add Crate / Shelf" from Sub-Bar -->
+<div class="modal" id="promptGroupModal">
+  <div class="modalbox" style="max-width:360px;">
+    <h3 id="promptGroupModalTitle" style="margin:0 0 12px;">Add New Crate</h3>
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:16px;">
+      <input type="color" id="promptGroupColor" value="#C84B31" style="width:38px; height:38px; border:none; background:none; cursor:pointer;">
+      <input type="text" id="promptGroupName" placeholder="e.g. Movie Case 12" style="flex:1; padding:10px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); color:var(--text);">
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button type="button" class="btn-secondary" style="flex:1;" onclick="$('promptGroupModal').classList.remove('show')">Cancel</button>
+      <button type="button" class="btn-primary" style="flex:1;" onclick="submitPromptNewGroup()">Create</button>
     </div>
   </div>
 </div>
@@ -1195,21 +1284,23 @@ const COLUMNS = [
   'mediaCondition', 'sleeveCondition', 'favourite', 'externalId', 'pulledAt', 'played', 'dateAdded'
 ];
 
+// Supports Movie spreadsheets ("Title, Format, Location"), Crate Log CSVs, and Trove CSVs
 const CSV_HEADER_ALIASES = {
   'id': 'id',
   'collection': 'collection', 'crate': 'collection', 'shelf': 'collection', 'group': 'collection',
+  'location': 'collection', 'case': 'collection', 'storage': 'collection', 'box': 'collection', 'folder': 'collection',
   'artist': 'artist', 'director / creator': 'artist', 'director': 'artist', 'creator': 'artist',
-  'title': 'title', 'album': 'title',
-  'year': 'year', 'released': 'year',
-  'format': 'format',
-  'label': 'label', 'record label': 'label', 'studio': 'label',
-  'catno': 'catno', 'catalog #': 'catno', 'catalog#': 'catno', 'catalogue #': 'catno', 'region code': 'catno',
-  'genre': 'genre', 'genre/style': 'genre', 'genre / style': 'genre',
-  'notes': 'notes', 'personal notes': 'notes',
-  'tracklist': 'tracklist', 'synopsis & cast': 'tracklist',
-  'barcode': 'barcode', 'upc': 'barcode',
+  'title': 'title', 'album': 'title', 'movie': 'title', 'movie title': 'title', 'film': 'title', 'name': 'title',
+  'year': 'year', 'released': 'year', 'release year': 'year',
+  'format': 'format', 'medium': 'format', 'disc format': 'format',
+  'label': 'label', 'record label': 'label', 'studio': 'label', 'distributor': 'label',
+  'catno': 'catno', 'catalog #': 'catno', 'catalog#': 'catno', 'catalogue #': 'catno', 'region code': 'catno', 'region': 'catno',
+  'genre': 'genre', 'genre/style': 'genre', 'genre / style': 'genre', 'genres': 'genre',
+  'notes': 'notes', 'personal notes': 'notes', 'comments': 'notes',
+  'tracklist': 'tracklist', 'synopsis & cast': 'tracklist', 'synopsis': 'tracklist', 'overview': 'tracklist',
+  'barcode': 'barcode', 'upc': 'barcode', 'ean': 'barcode',
   'estimatedvalue': 'estimatedValue', 'estimated value': 'estimatedValue', 'value': 'estimatedValue', 'price': 'estimatedValue',
-  'coverimage': 'coverImage', 'cover image': 'coverImage', 'cover': 'coverImage', 'thumb': 'coverImage',
+  'coverimage': 'coverImage', 'cover image': 'coverImage', 'cover': 'coverImage', 'poster': 'coverImage', 'thumb': 'coverImage',
   'sleevepresent': 'sleevePresent', 'album cover': 'sleevePresent', 'cover present': 'sleevePresent',
   'innersleeve': 'innerSleeve', 'inner sleeve': 'innerSleeve',
   'outersleeve': 'outerSleeve', 'outer sleeve': 'outerSleeve', 'outer plastic sleeve': 'outerSleeve',
@@ -1219,13 +1310,20 @@ const CSV_HEADER_ALIASES = {
   'mediacondition': 'mediaCondition', 'media grade': 'mediaCondition', 'vinyl condition': 'mediaCondition', 'grade': 'mediaCondition',
   'sleevecondition': 'sleeveCondition', 'sleeve grade': 'sleeveCondition', 'cover condition': 'sleeveCondition',
   'favourite': 'favourite', 'favorite': 'favourite',
-  'externalid': 'externalId', 'discogsid': 'externalId', 'discogs release id': 'externalId', 'release_id': 'externalId',
+  'externalid': 'externalId', 'discogsid': 'externalId', 'discogs release id': 'externalId', 'tmdb id': 'externalId', 'tmdbid': 'externalId', 'release_id': 'externalId',
   'pulledat': 'pulledAt',
-  'played': 'played',
+  'played': 'played', 'watched': 'played',
   'dateadded': 'dateAdded', 'date added': 'dateAdded'
 };
 
-const CRATE_PALETTE = ['#C84B31', '#2D6A4F', '#8E7CC3', '#B88628', '#4A7C9B', '#A86448', '#5C8038', '#7A6174'];
+const TMDB_GENRE_MAP = {
+  28:'Action', 12:'Adventure', 16:'Animation', 35:'Comedy', 80:'Crime', 99:'Documentary',
+  18:'Drama', 10751:'Family', 14:'Fantasy', 36:'History', 27:'Horror', 10402:'Music',
+  9648:'Mystery', 10749:'Romance', 878:'Sci-Fi', 10770:'TV Movie', 53:'Thriller',
+  10752:'War', 37:'Western', 10759:'Action & Adventure', 10765:'Sci-Fi & Fantasy'
+};
+
+const CRATE_PALETTE = ['#C84B31', '#2D6A4F', '#8E7CC3', '#B88628', '#4A7C9B', '#A86448', '#5C8038', '#7A6174', '#3D7A74', '#9E5847'];
 
 const MEDIA_PROFILES = {
   music: {
@@ -1266,7 +1364,7 @@ const MEDIA_PROFILES = {
     outerLabel: 'Slipcover / Plastic Protector',
     discCondLabel: 'Disc Surface Grade',
     innerLabel: 'Insert / Booklet',
-    formats: ['4K UHD', 'Blu-ray', 'DVD', 'VHS', 'Steelbook', 'Box Set'],
+    formats: ['4K UHD', 'Blu-ray', 'DVD', '3D', 'VHS', 'Steelbook', 'Box Set'],
     genres: ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy', 'Horror', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'Western'],
     defaultGroups: [{ id: 'watchlist', name: 'Watchlist', color: '#4A7C9B' }]
   }
@@ -1290,7 +1388,7 @@ let collectionsByMedia = {
 let activeCollectionId = 'wishlist';
 let cacheByMedia = { music: null, movies: null };
 
-// Browse & Performance State
+// Chunked Browse State (Handles 3,400+ items smoothly in both Wall & Table views)
 let browseViewMode = 'wall';
 let wallCompact = false;
 let activeSidebarFilter = 'ALL';
@@ -1300,9 +1398,14 @@ let browseSortMode = 'artist';
 let browseSortDir = 1;
 let filteredListCache = [];
 let wallRenderedCount = 0;
-const WALL_CHUNK_SIZE = 48;
+let tableRenderedCount = 0;
+const WALL_CHUNK_SIZE = 60;
+const TABLE_CHUNK_SIZE = 100;
 let tableDirty = true;
-let idleTableHandle = null;
+
+// Background Artwork Enrichment State
+let enrichRunning = false;
+let enrichStopRequested = false;
 
 // Inspector State
 let inspectedRecord = null;
@@ -1327,6 +1430,10 @@ const escHtml = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&
 const profile = () => MEDIA_PROFILES[activeMedia];
 const getCollections = () => collectionsByMedia[activeMedia] || profile().defaultGroups;
 const getActiveCollection = () => getCollections().find(c => c.id === activeCollectionId) || getCollections()[0];
+
+function saveCacheLocal(tab, rows){
+  try { localStorage.setItem('trove-cache-' + tab, JSON.stringify(rows)); } catch(e){}
+}
 
 // Generate PWA Manifest & Apple Touch Icon
 (function setupBrandAssets(){
@@ -1385,37 +1492,24 @@ function saveLocalPrefs(){
 }
 
 // =========================================================================
-// PANEL HIDE / OPEN / SCRIM CONTROLS (< and > indicators in all window sizes)
+// PANEL HIDE / OPEN / SCRIM CONTROLS
 // =========================================================================
-function isNarrowViewport(){
-  return window.innerWidth <= 1100;
-}
+function isNarrowViewport(){ return window.innerWidth <= 1100; }
 function toggleLeftSidebar(){
-  if (isNarrowViewport()) {
-    document.body.classList.toggle('mobile-sb-open');
-  } else {
-    document.body.classList.toggle('sidebar-collapsed');
-  }
+  if (isNarrowViewport()) document.body.classList.toggle('mobile-sb-open');
+  else document.body.classList.toggle('sidebar-collapsed');
 }
 function openLeftSidebar(){
-  if (isNarrowViewport()) {
-    document.body.classList.add('mobile-sb-open');
-  } else {
-    document.body.classList.remove('sidebar-collapsed');
-  }
+  if (isNarrowViewport()) document.body.classList.add('mobile-sb-open');
+  else document.body.classList.remove('sidebar-collapsed');
 }
 function hideLeftSidebar(){
-  if (isNarrowViewport()) {
-    document.body.classList.remove('mobile-sb-open');
-  } else {
-    document.body.classList.add('sidebar-collapsed');
-  }
+  if (isNarrowViewport()) document.body.classList.remove('mobile-sb-open');
+  else document.body.classList.add('sidebar-collapsed');
 }
 function minimizeRightInspector(){
   document.body.classList.remove('inspector-open');
-  if (hasActiveDraftOrRecord) {
-    document.body.classList.add('has-inspected-record');
-  }
+  if (hasActiveDraftOrRecord) document.body.classList.add('has-inspected-record');
 }
 function reopenRightInspector(){
   if (!hasActiveDraftOrRecord) return;
@@ -1424,19 +1518,14 @@ function reopenRightInspector(){
 }
 function closeOverlayPanels(){
   document.body.classList.remove('mobile-sb-open');
-  if (isNarrowViewport() && document.body.classList.contains('inspector-open')) {
-    minimizeRightInspector();
-  }
+  if (isNarrowViewport() && document.body.classList.contains('inspector-open')) minimizeRightInspector();
 }
-
 $('toggleSidebarBtn').onclick = toggleLeftSidebar;
 
 // =========================================================================
 // GOOGLE OAUTH + ATOMIC SHEETS SYNC
 // =========================================================================
-function setSyncIndicator(busy){
-  $('syncDot').classList.toggle('syncing', !!busy);
-}
+function setSyncIndicator(busy){ $('syncDot').classList.toggle('syncing', !!busy); }
 
 function initGoogleClient(){
   if (!window.google || !google.accounts || !google.accounts.oauth2) return false;
@@ -1465,7 +1554,7 @@ function initGoogleClient(){
 window.addEventListener('load', () => {
   loadLocalPrefs();
   initGoogleClient();
-  setupWallIntersectionObserver();
+  setupScrollIntersectionObserver();
   if (spreadsheetId) {
     if (!googleAccessToken) $('reconnectBtn').style.display = 'inline-flex';
     startApp();
@@ -1657,15 +1746,22 @@ async function fetchSheetRows(tabName){
   }).filter(r => r.artist || r.title).reverse();
 }
 
-async function appendSheetRowsBatch(tabName, recordsArray){
+// Chunked batch append (safely handles 3,500+ rows without payload issues)
+async function appendSheetRowsBatch(tabName, recordsArray, onProgress){
   await ensureTabExists(tabName);
-  const rows = recordsArray.map(rec => COLUMNS.map(c => rec[c] !== undefined && rec[c] !== null ? String(rec[c]) : ''));
-  await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
-    method: 'POST', body: JSON.stringify({ values: rows })
-  });
+  const CHUNK = 1000;
+  for (let offset = 0; offset < recordsArray.length; offset += CHUNK) {
+    const slice = recordsArray.slice(offset, offset + CHUNK);
+    const rows = slice.map(rec => COLUMNS.map(c => rec[c] !== undefined && rec[c] !== null ? String(rec[c]) : ''));
+    await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+      method: 'POST', body: JSON.stringify({ values: rows })
+    });
+    if (onProgress) onProgress(Math.min(recordsArray.length, offset + slice.length), recordsArray.length);
+  }
 }
 
 async function updateSheetRowsByIds(tabName, updatedMap){
+  if (!updatedMap.size) return;
   await ensureTabExists(tabName);
   const idCol = await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${tabName}!A1:A`);
   const colValues = idCol.values || [];
@@ -1681,9 +1777,10 @@ async function updateSheetRowsByIds(tabName, updatedMap){
       });
     }
   }
-  if (dataUpdates.length) {
+  const BATCH = 500;
+  for (let offset = 0; offset < dataUpdates.length; offset += BATCH) {
     await googleApiFetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values:batchUpdate`, {
-      method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: dataUpdates })
+      method: 'POST', body: JSON.stringify({ valueInputOption: 'RAW', data: dataUpdates.slice(offset, offset + BATCH) })
     });
   }
 }
@@ -1708,7 +1805,7 @@ async function deleteSheetRowsByIds(tabName, idsSet){
 }
 
 // =========================================================================
-// STUDIO SPLIT INITIALISATION & SIDEBAR
+// STUDIO SPLIT INITIALISATION, SIDEBAR & EASY "+ ADD CRATE / SHELF"
 // =========================================================================
 function startApp(){
   $('authGateView').style.display = 'none';
@@ -1735,10 +1832,14 @@ function syncMediaSettingsUI(){
 }
 
 function cycleMediaType(){
+  if (enrichRunning) { toast('Pause artwork fetch before switching shelves', true); return; }
   const next = activeMedia === 'music' ? 'movies' : 'music';
   if (!enabledMedia.includes(next)) return;
   activeMedia = next;
   activeSidebarFilter = 'ALL';
+  browseGenreFilter = '';
+  browseFormatFilter = '';
+  if (activeMedia === 'movies' && browseSortMode === 'artist') browseSortMode = 'title';
   closeInspector();
   saveLocalPrefs();
   syncMediaSettingsUI();
@@ -1764,6 +1865,9 @@ function toggleEnabledMedia(type){
 function applyMediaProfileUI(){
   const p = profile();
   $('sbGroupsHeading').textContent = p.groupPlural;
+  $('sbAddGroupBtnLabel').textContent = 'Add ' + p.groupSingular;
+  $('sbQuickGroupName').placeholder = activeMedia === 'movies' ? 'e.g. Movie Case 12' : 'e.g. Jazz Crate';
+  $('subAddGroupChip').textContent = '＋ Add ' + p.groupSingular;
   $('sbAddExternalLabel').textContent = 'Add from ' + p.externalName;
   $('trayExternalPill').textContent = '+ Add from ' + p.externalName;
   $('queueEmoji').textContent = activeMedia === 'movies' ? '🎬' : '🎧';
@@ -1779,6 +1883,10 @@ function applyMediaProfileUI(){
   $('sleeveCondLabel').textContent = p.condLabel;
   $('outerSleeveLabel').textContent = p.outerLabel;
   $('lblSaveGroup').textContent = '1. Save To ' + p.groupSingular;
+  $('readCoverWrap').classList.toggle('movie-aspect', activeMedia === 'movies');
+  $('csvAutoEnrichTitle').textContent = activeMedia === 'movies'
+    ? '✨ Auto-pull movie posters, years, directors & genres from TMDB'
+    : '✨ Auto-pull album covers, years & genres from Discogs';
 
   if (!getCollections().some(c => c.id === activeCollectionId)) {
     activeCollectionId = getCollections()[0].id;
@@ -1789,23 +1897,107 @@ function applyMediaProfileUI(){
   populateDatalists();
 }
 
+// Helper to create & persist a new Crate / Shelf from ANY UI entry point
+function createNewGroup(rawName, hexColor){
+  const name = String(rawName || '').trim();
+  if (!name) return null;
+  const groups = getCollections();
+  const existing = groups.find(g => g.name.trim().toLowerCase() === name.toLowerCase());
+  if (existing) {
+    toast(`"${existing.name}" already exists`);
+    return existing;
+  }
+  const color = hexColor || CRATE_PALETTE[groups.length % CRATE_PALETTE.length];
+  const created = { id: 'g_' + Date.now(), name, color };
+  groups.push(created);
+  collectionsByMedia[activeMedia] = groups;
+  saveLocalPrefs();
+  pushCloudConfig().catch(() => {});
+  renderSidebarCrates();
+  renderSaveCollPills();
+  renderCollEditList();
+  toast(`Created ${profile().groupSingular.toLowerCase()} "${name}" ✓`);
+  return created;
+}
+
+// 1. Sidebar Inline "+ Add Crate / Shelf"
+function toggleSidebarInlineCreator(force){
+  const box = $('sbInlineCreator');
+  const open = force !== undefined ? force : !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  if (open) {
+    $('sbQuickGroupColor').value = CRATE_PALETTE[getCollections().length % CRATE_PALETTE.length];
+    $('sbQuickGroupName').value = '';
+    setTimeout(() => $('sbQuickGroupName').focus(), 40);
+  }
+}
+function submitSidebarInlineGroup(){
+  const created = createNewGroup($('sbQuickGroupName').value, $('sbQuickGroupColor').value);
+  if (created) {
+    toggleSidebarInlineCreator(false);
+    selectSidebarFilter(created.id);
+  }
+}
+$('sbQuickGroupName').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); submitSidebarInlineGroup(); }
+  else if (e.key === 'Escape') toggleSidebarInlineCreator(false);
+});
+
+// 2. Sub-Bar "+ Add Crate / Shelf" Quick Modal
+function quickPromptNewGroup(){
+  $('promptGroupModalTitle').textContent = 'Add New ' + profile().groupSingular;
+  $('promptGroupName').placeholder = activeMedia === 'movies' ? 'e.g. Movie Case 12' : 'e.g. 70s Soul';
+  $('promptGroupName').value = '';
+  $('promptGroupColor').value = CRATE_PALETTE[getCollections().length % CRATE_PALETTE.length];
+  $('promptGroupModal').classList.add('show');
+  setTimeout(() => $('promptGroupName').focus(), 50);
+}
+function submitPromptNewGroup(){
+  const created = createNewGroup($('promptGroupName').value, $('promptGroupColor').value);
+  if (created) {
+    $('promptGroupModal').classList.remove('show');
+    selectSidebarFilter(created.id);
+  }
+}
+$('promptGroupName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitPromptNewGroup(); } });
+
+// 3. Inspector Inline "+ New" Pill
+function submitInspNewGroup(){
+  const created = createNewGroup($('inspNewGroupName').value);
+  if (created) {
+    activeCollectionId = created.id;
+    $('inspNewGroupName').value = '';
+    $('inspInlineGroupBox').style.display = 'none';
+    renderSaveCollPills();
+  }
+}
+$('inspNewGroupName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitInspNewGroup(); } });
+
+// Natural sort ("Movie Case 1", "Movie Case 2", ..., "Movie Case 10", "Movie Case 11") when discovering groups
 function discoverGroupsFromRecords(records){
   const groups = getCollections();
   const seen = new Set(groups.map(g => g.name.trim().toLowerCase()));
-  let added = false;
+  const newNames = [];
   records.forEach(r => {
     const raw = String(r.collection || '').trim();
     if (raw && !seen.has(raw.toLowerCase())) {
       seen.add(raw.toLowerCase());
+      newNames.push(raw);
+    }
+  });
+  if (newNames.length) {
+    newNames.sort((a, b) => {
+      if (a.toLowerCase() === 'unsorted') return 1;
+      if (b.toLowerCase() === 'unsorted') return -1;
+      return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+    });
+    newNames.forEach(raw => {
       groups.push({
         id: 'g_' + raw.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + groups.length,
         name: raw,
         color: CRATE_PALETTE[groups.length % CRATE_PALETTE.length]
       });
-      added = true;
-    }
-  });
-  if (added) {
+    });
     collectionsByMedia[activeMedia] = groups;
     saveLocalPrefs();
     renderSaveCollPills();
@@ -1817,15 +2009,20 @@ function discoverGroupsFromRecords(records){
 function renderSidebarCrates(){
   const all = cacheByMedia[activeMedia] || [];
   const counts = {};
-  let favCount = 0, totalVal = 0;
+  let favCount = 0, totalVal = 0, missingArt = 0;
   all.forEach(r => {
     const k = String(r.collection || '').trim().toLowerCase();
     counts[k] = (counts[k] || 0) + 1;
     if (r.favourite === 'Yes') favCount++;
+    if (!r.coverImage) missingArt++;
     const v = parseFloat(r.estimatedValue);
     if (!isNaN(v) && v > 0) totalVal += v;
   });
   $('sbTotalValuation').textContent = '$' + totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // Show "✨ Fetch Missing Artwork" tool in Sidebar whenever items lack cover art
+  $('sbFetchArtBtn').style.display = missingArt > 0 ? 'flex' : 'none';
+  $('sbMissingArtCount').textContent = missingArt;
 
   const p = profile();
   let html = `
@@ -1879,10 +2076,7 @@ function collapseSearchBar(){
 }
 
 $('unifiedSearchInput').addEventListener('focus', expandSearchBar);
-$('collapseSearchBtn').onclick = e => {
-  e.stopPropagation();
-  collapseSearchBar();
-};
+$('collapseSearchBtn').onclick = e => { e.stopPropagation(); collapseSearchBar(); };
 document.addEventListener('mousedown', e => {
   if (!$('topBar').contains(e.target)) {
     $('searchTray').classList.remove('open');
@@ -1969,8 +2163,7 @@ async function searchExternalMedia(query, isBarcode = false){
     return (data.results || []).slice(0, 12).map(r => {
       const parts = (r.title || '').split(' - ');
       return {
-        source: 'discogs',
-        id: r.id,
+        source: 'discogs', id: r.id,
         artist: parts.length > 1 ? parts[0] : (r.artist || ''),
         title: parts.length > 1 ? parts.slice(1).join(' - ') : (r.title || ''),
         year: r.year || '',
@@ -1992,14 +2185,13 @@ async function searchExternalMedia(query, isBarcode = false){
     const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(tmdbApiKey)}&query=${encodeURIComponent(query)}&include_adult=false`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.status_message || 'TMDB lookup failed');
-    const genreMap = { 28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',9648:'Mystery',10749:'Romance',878:'Sci-Fi',53:'Thriller',10752:'War',37:'Western' };
     return (data.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, 12).map(r => ({
       source: 'tmdb', mediaType: r.media_type, id: r.id, artist: '',
       title: r.title || r.name || '',
       year: (r.release_date || r.first_air_date || '').slice(0, 4),
       format: r.media_type === 'tv' ? 'TV Series (Blu-ray/DVD)' : 'Blu-ray / DVD',
       label: '', catno: 'Region All',
-      genre: (r.genre_ids || []).map(id => genreMap[id]).filter(Boolean).join(', '),
+      genre: (r.genre_ids || []).map(id => TMDB_GENRE_MAP[id]).filter(Boolean).join(', '),
       barcode: isBarcode ? query : '',
       cover: r.poster_path ? ('https://image.tmdb.org/t/p/w500' + r.poster_path) : '',
       overview: r.overview || '',
@@ -2019,7 +2211,6 @@ async function runExternalSearch(query, isBarcode = false){
       box.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--dim);">No matches found on ${escHtml(profile().externalName)}.</div>`;
       return;
     }
-    // If barcode scan returned an exact single match, jump straight into the Edit & Grade view automatically!
     if (isBarcode && results.length === 1) {
       collapseSearchBar();
       openNewCandidateInConditionEditor(results[0]);
@@ -2082,7 +2273,219 @@ async function enrichSelectedCandidate(item){
 }
 
 // =========================================================================
-// WALL-FIRST CHUNKED RENDERER + MARQUEE SCROLL TITLES + IDLE TABLE
+// SMART TITLE CLEANER & BULK POSTER / METADATA ENRICHER (TMDB & DISCOGS)
+// =========================================================================
+function cleanMovieLookupTitle(rawTitle){
+  let t = String(rawTitle || '').trim();
+  let yearHint = '';
+  const mYear = t.match(/\s*\(((?:19|20)\d{2})\)\s*$/);
+  if (mYear) {
+    yearHint = mYear[1];
+    t = t.slice(0, mYear.index).trim();
+  }
+  // Strip trailing Disc 1 / Disc 2 / Bonus Disc
+  t = t.replace(/\s*[-–:]?\s*\b(?:Bonus\s+Disc|Disc\s*\d+|Disk\s*\d+)\b.*$/i, '').trim();
+  // Strip edition parentheticals like (Theatrical Version), (Ultimate special Edition), (Special features), (Original)
+  t = t.replace(/\s*\((?:[^)]*\b(?:edition|version|cut|features|unrated|extended|original|remastered|blu-?ray|dvd|3d|4k)\b[^)]*)\)/gi, '').trim();
+  // Strip trailing edition suffixes without parentheses
+  t = t.replace(/\s+[-–:]?\s*\b(?:extended\s+edition|special\s+edition|collector'?s\s+edition|ultimate\s+edition|director'?s\s+cut|theatrical\s+cut|unrated\s+edition|anniversary\s+edition)\b.*$/i, '').trim();
+  return { cleanTitle: t || String(rawTitle || '').trim(), yearHint };
+}
+
+async function lookupSingleMovieMetadata(rawTitle, existingYear){
+  const { cleanTitle, yearHint } = cleanMovieLookupTitle(rawTitle);
+  const yr = existingYear || yearHint;
+  const tryFetch = async (q, y) => {
+    let url = `https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(tmdbApiKey)}&query=${encodeURIComponent(q)}&include_adult=false`;
+    const res = await fetch(url);
+    if (res.status === 429) {
+      await new Promise(r => setTimeout(r, 1500));
+      return tryFetch(q, y);
+    }
+    if (!res.ok) return null;
+    const data = await res.json();
+    const candidates = (data.results || []).filter(x => x.media_type === 'movie' || x.media_type === 'tv');
+    if (!candidates.length) return null;
+    if (y) {
+      const exactYr = candidates.find(x => (x.release_date || x.first_air_date || '').startsWith(String(y)));
+      if (exactYr) return exactYr;
+    }
+    return candidates[0];
+  };
+
+  let hit = await tryFetch(cleanTitle, yr);
+  if (!hit && cleanTitle !== rawTitle) hit = await tryFetch(rawTitle, yr);
+  if (!hit) return null;
+
+  return {
+    coverImage: hit.poster_path ? ('https://image.tmdb.org/t/p/w500' + hit.poster_path) : '',
+    year: (hit.release_date || hit.first_air_date || '').slice(0, 4),
+    genre: (hit.genre_ids || []).map(id => TMDB_GENRE_MAP[id]).filter(Boolean).join(', '),
+    tracklist: hit.overview || '',
+    externalId: String(hit.id || '')
+  };
+}
+
+async function lookupSingleDiscogsMetadata(artist, title){
+  const q = [artist, title].filter(Boolean).join(' ').trim();
+  if (!q) return null;
+  const res = await fetch(`https://api.discogs.com/database/search?type=release&per_page=3&q=${encodeURIComponent(q)}`, {
+    headers: { 'Authorization': 'Discogs token=' + discogsToken }
+  });
+  if (res.status === 429) {
+    await new Promise(r => setTimeout(r, 2500));
+    return lookupSingleDiscogsMetadata(artist, title);
+  }
+  if (!res.ok) return null;
+  const data = await res.json();
+  const hit = (data.results || [])[0];
+  if (!hit) return null;
+  return {
+    coverImage: hit.cover_image || hit.thumb || '',
+    year: hit.year ? String(hit.year) : '',
+    label: Array.isArray(hit.label) ? (hit.label[0] || '') : (hit.label || ''),
+    catno: hit.catno || '',
+    genre: [...(hit.genre || []), ...(hit.style || [])].join(', '),
+    externalId: String(hit.id || '')
+  };
+}
+
+function stopArtworkEnrichment(){
+  enrichStopRequested = true;
+  $('enrichStopBtn').textContent = 'Saving…';
+  $('enrichStopBtn').disabled = true;
+}
+
+async function startMissingArtworkEnrichment(){
+  document.body.classList.remove('mobile-sb-open');
+  if (enrichRunning) return;
+
+  const targetMedia = activeMedia;
+  const tabName = MEDIA_PROFILES[targetMedia].tabName;
+  if (targetMedia === 'movies' && !tmdbApiKey) {
+    toast('Add your free TMDB API key in Settings first to pull movie posters', true);
+    openSettingsModal();
+    return;
+  }
+  if (targetMedia === 'music' && !discogsToken) {
+    toast('Add your free Discogs token in Settings first to pull album covers', true);
+    openSettingsModal();
+    return;
+  }
+
+  const all = cacheByMedia[targetMedia] || [];
+  const missing = all.filter(r => !r.coverImage && (r.title || r.artist));
+  if (!missing.length) {
+    toast('All items already have artwork!');
+    return;
+  }
+
+  enrichRunning = true;
+  enrichStopRequested = false;
+  $('enrichBanner').classList.add('active');
+  $('enrichStopBtn').textContent = 'Pause & Save';
+  $('enrichStopBtn').disabled = false;
+
+  const lookupCache = new Map();
+  const pendingSheetUpdates = new Map();
+  let processed = 0;
+  let matched = 0;
+  const total = missing.length;
+
+  const updateBanner = () => {
+    const pct = Math.round((processed / total) * 100);
+    $('enrichProgressFill').style.width = pct + '%';
+    $('enrichCountText').textContent = `${processed} / ${total}`;
+    $('enrichStatusText').textContent = `✨ Pulling posters & details (${matched} found)…`;
+  };
+  updateBanner();
+
+  // Refresh visible Wall tiles live as posters arrive
+  const updateVisibleTileArt = (rec) => {
+    if (!rec.coverImage || activeMedia !== targetMedia) return;
+    const tile = document.querySelector(`.wall-tile[data-id="${rec.rowIndex}"] .wall-art`);
+    if (tile && !tile.querySelector('img')) {
+      const img = document.createElement('img');
+      img.src = rec.coverImage;
+      img.loading = 'lazy';
+      img.onload = () => img.classList.add('loaded');
+      tile.insertBefore(img, tile.firstChild);
+    }
+  };
+
+  //TMDB handles 6 concurrent requests easily; Discogs requires 1 request every ~1.1s
+  const concurrency = targetMedia === 'movies' ? 6 : 1;
+  let cursor = 0;
+
+  const flushUpdatesToSheet = async () => {
+    if (!pendingSheetUpdates.size) return;
+    const snapshot = new Map(pendingSheetUpdates);
+    pendingSheetUpdates.clear();
+    saveCacheLocal(tabName, cacheByMedia[targetMedia]);
+    try {
+      await updateSheetRowsByIds(tabName, snapshot);
+    } catch(e) {}
+  };
+
+  const worker = async () => {
+    while (cursor < missing.length && !enrichStopRequested) {
+      const rec = missing[cursor++];
+      const key = targetMedia === 'movies'
+        ? (() => { const c = cleanMovieLookupTitle(rec.title); return c.cleanTitle.toLowerCase() + '|' + (rec.year || c.yearHint); })()
+        : ((rec.artist || '') + '|' + (rec.title || '')).toLowerCase();
+
+      let info = lookupCache.get(key);
+      if (info === undefined) {
+        try {
+          info = targetMedia === 'movies'
+            ? await lookupSingleMovieMetadata(rec.title, rec.year)
+            : await lookupSingleDiscogsMetadata(rec.artist, rec.title);
+        } catch(e) { info = null; }
+        lookupCache.set(key, info);
+        if (targetMedia === 'music') await new Promise(r => setTimeout(r, 1050));
+      }
+
+      if (info && (info.coverImage || info.year || info.genre)) {
+        if (info.coverImage && !rec.coverImage) rec.coverImage = info.coverImage;
+        if (info.year && !rec.year) rec.year = info.year;
+        if (info.genre && !rec.genre) rec.genre = info.genre;
+        if (info.label && !rec.label) rec.label = info.label;
+        if (info.catno && !rec.catno) rec.catno = info.catno;
+        if (info.tracklist && !rec.tracklist) rec.tracklist = info.tracklist;
+        if (info.externalId && !rec.externalId) rec.externalId = info.externalId;
+        if (rec.coverImage) matched++;
+        pendingSheetUpdates.set(rec.rowIndex, rec);
+        updateVisibleTileArt(rec);
+      }
+
+      processed++;
+      updateBanner();
+
+      // Flush every 75 matched records so progress is safely saved in Google Sheets
+      if (pendingSheetUpdates.size >= 75 && cursor % concurrency === 0) {
+        await flushUpdatesToSheet();
+        if (activeMedia === targetMedia) renderSidebarCrates();
+      }
+    }
+  };
+
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  await flushUpdatesToSheet();
+
+  enrichRunning = false;
+  $('enrichBanner').classList.remove('active');
+  if (activeMedia === targetMedia) {
+    populateGenreFormatFilters();
+    renderSidebarCrates();
+    renderLibrary();
+  }
+  toast(enrichStopRequested
+    ? `Paused — saved ${matched} posters to Google Sheets ✓`
+    : `Finished! Pulled ${matched} posters & details ✓`);
+}
+
+// =========================================================================
+// CHUNKED WALL & TABLE RENDERER (0-LAG EVEN WITH 3,400+ MOVIES)
 // =========================================================================
 async function loadLibrary(){
   const tab = profile().tabName;
@@ -2091,6 +2494,10 @@ async function loadLibrary(){
     if (cached) {
       cacheByMedia[activeMedia] = JSON.parse(cached);
       discoverGroupsFromRecords(cacheByMedia[activeMedia]);
+      if (activeMedia === 'movies' && !(cacheByMedia.movies || []).some(r => r.artist) && browseSortMode === 'artist') {
+        browseSortMode = 'title';
+        $('sortSelect').value = 'title:1';
+      }
       populateGenreFormatFilters();
       renderSidebarCrates();
       renderLibrary();
@@ -2103,8 +2510,12 @@ async function loadLibrary(){
   try {
     const rows = await fetchSheetRows(tab);
     cacheByMedia[activeMedia] = rows;
-    try { localStorage.setItem('trove-cache-' + tab, JSON.stringify(rows)); } catch(e){}
+    saveCacheLocal(tab, rows);
     discoverGroupsFromRecords(rows);
+    if (activeMedia === 'movies' && !rows.some(r => r.artist) && browseSortMode === 'artist') {
+      browseSortMode = 'title';
+      $('sortSelect').value = 'title:1';
+    }
     populateGenreFormatFilters();
     renderSidebarCrates();
     renderLibrary();
@@ -2120,7 +2531,7 @@ function getFilteredLibrary(){
   let list = (cacheByMedia[activeMedia] || []).slice();
   const q = $('unifiedSearchInput').value.trim().toLowerCase();
   if (q && searchMode === 'collection') {
-    list = list.filter(r => ((r.artist||'') + ' ' + (r.title||'') + ' ' + (r.label||'') + ' ' + (r.genre||'') + ' ' + (r.catno||'') + ' ' + (r.barcode||'')).toLowerCase().includes(q));
+    list = list.filter(r => ((r.artist||'') + ' ' + (r.title||'') + ' ' + (r.label||'') + ' ' + (r.genre||'') + ' ' + (r.catno||'') + ' ' + (r.collection||'') + ' ' + (r.barcode||'')).toLowerCase().includes(q));
   }
   if (activeSidebarFilter === 'FAV') {
     list = list.filter(r => r.favourite === 'Yes');
@@ -2135,7 +2546,7 @@ function getFilteredLibrary(){
   if (browseFormatFilter) list = list.filter(r => String(r.format || '').split(',').map(f => f.trim()).includes(browseFormatFilter));
 
   const dir = browseSortDir;
-  if (browseSortMode === 'artist') list.sort((a,b) => dir * (a.artist||'').localeCompare(b.artist||''));
+  if (browseSortMode === 'artist') list.sort((a,b) => dir * ((a.artist || a.title || '').localeCompare(b.artist || b.title || '')));
   else if (browseSortMode === 'title') list.sort((a,b) => dir * (a.title||'').localeCompare(b.title||''));
   else if (browseSortMode === 'year') list.sort((a,b) => dir * ((parseInt(a.year,10)||0) - (parseInt(b.year,10)||0)));
   else if (browseSortMode === 'price') list.sort((a,b) => dir * ((parseFloat(a.estimatedValue)||0) - (parseFloat(b.estimatedValue)||0)));
@@ -2147,15 +2558,14 @@ function renderLibrary(){
   filteredListCache = getFilteredLibrary();
   let val = 0, priced = 0;
   filteredListCache.forEach(r => { const v = parseFloat(r.estimatedValue); if (!isNaN(v) && v > 0) { val += v; priced++; } });
-  const unit = activeMedia === 'music' ? (filteredListCache.length === 1 ? 'record' : 'records') : 'items';
-  $('browseSummary').textContent = `${filteredListCache.length} ${unit}` + (priced ? ` · $${val.toFixed(0)}` : '');
+  const unit = activeMedia === 'music' ? (filteredListCache.length === 1 ? 'record' : 'records') : (filteredListCache.length === 1 ? 'movie' : 'movies');
+  $('browseSummary').textContent = `${filteredListCache.length.toLocaleString()} ${unit}` + (priced ? ` · $${val.toFixed(0)}` : '');
 
   tableDirty = true;
   if (browseViewMode === 'wall') {
     renderWallInitial();
-    scheduleBackgroundTableBuild();
   } else {
-    buildTableDOM();
+    renderTableInitial();
   }
 }
 
@@ -2165,28 +2575,27 @@ function renderWallInitial(){
   wallRenderedCount = 0;
   if (!filteredListCache.length) {
     wrap.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:64px 20px;">
-      <div style="font-size:17px; font-weight:800; margin-bottom:6px;">No records in this view</div>
-      <div style="font-size:13.5px; color:var(--dim); margin-bottom:18px;">Use the green search capsule above to add from ${escHtml(profile().externalName)}, or import a CSV backup from the left menu.</div>
-      <button class="btn-primary" onclick="triggerDiscogsAddSearch()">+ Add from ${escHtml(profile().externalName)}</button>
+      <div style="font-size:17px; font-weight:800; margin-bottom:6px;">Nothing in this shelf yet</div>
+      <div style="font-size:13.5px; color:var(--dim); margin-bottom:18px;">Use the green search bar above to add from ${escHtml(profile().externalName)}, or import a CSV spreadsheet from the left menu.</div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="triggerDiscogsAddSearch()">+ Add from ${escHtml(profile().externalName)}</button>
+        <button class="btn-secondary" onclick="openCsvModal()">📥 Import CSV</button>
+      </div>
     </div>`;
     return;
   }
   appendMoreWallTiles();
 }
 
-// Measures whether a Wall tile's title overflows its container so it smoothly scrolls across on hover/select
 function updateTileMarquee(tile){
   const viewport = tile.querySelector('.wc-title-viewport');
   const track = tile.querySelector('.wc-title-track');
   if (!viewport || !track) return;
-  const fullWidth = track.scrollWidth;
-  const boxWidth = viewport.clientWidth;
-  const diff = fullWidth - boxWidth;
+  const diff = track.scrollWidth - viewport.clientWidth;
   if (diff > 3) {
     tile.classList.add('is-overflowing');
     tile.style.setProperty('--marquee-dist', `-${diff + 6}px`);
-    const dur = Math.max(2.6, Math.min(8, diff / 28));
-    tile.style.setProperty('--marquee-dur', `${dur.toFixed(2)}s`);
+    tile.style.setProperty('--marquee-dur', `${Math.max(2.6, Math.min(8, diff / 28)).toFixed(2)}s`);
   } else {
     tile.classList.remove('is-overflowing');
   }
@@ -2199,7 +2608,7 @@ function appendMoreWallTiles(){
   const frag = document.createDocumentFragment();
   const isMovie = activeMedia === 'movies';
   const selId = inspectedRecord ? inspectedRecord.rowIndex : null;
-  const appendedTiles = [];
+  const appended = [];
 
   slice.forEach(r => {
     const tile = document.createElement('div');
@@ -2208,9 +2617,10 @@ function appendMoreWallTiles(){
     const badges = [
       r.favourite === 'Yes' ? '<span class="t-badge fav">★</span>' : '',
       r.pulledAt ? `<span class="t-badge">${isMovie ? '🎬' : '🎧'}</span>` : '',
-      r.mediaCondition ? `<span class="t-badge">${escHtml(r.mediaCondition)}</span>` : ''
+      r.mediaCondition ? `<span class="t-badge">${escHtml(r.mediaCondition)}</span>` : (isMovie && r.format ? `<span class="t-badge">${escHtml(r.format)}</span>` : '')
     ].filter(Boolean).join('');
 
+    const subLine = r.artist || (isMovie ? [r.year, r.collection].filter(Boolean).join(' · ') : '—');
     tile.innerHTML = `
       <div class="wall-art ${isMovie ? 'movie-aspect' : ''}">
         ${r.coverImage ? `<img loading="lazy" decoding="async" src="${escHtml(r.coverImage)}" alt="" onload="this.classList.add('loaded')" onerror="this.remove()">` : ''}
@@ -2218,59 +2628,32 @@ function appendMoreWallTiles(){
       </div>
       <div class="wall-caption">
         <div class="wc-title-viewport"><span class="wc-title-track">${escHtml(r.title || 'Untitled')}</span></div>
-        <div class="wc-artist">${escHtml(r.artist || '—')}</div>
+        <div class="wc-artist">${escHtml(subLine || '—')}</div>
       </div>`;
     tile.addEventListener('mouseenter', () => updateTileMarquee(tile), { passive: true });
     tile.onclick = () => openRecordInReadInspector(r);
     frag.appendChild(tile);
-    appendedTiles.push(tile);
+    appended.push(tile);
   });
   wrap.appendChild(frag);
   wallRenderedCount += slice.length;
-
-  requestAnimationFrame(() => appendedTiles.forEach(updateTileMarquee));
+  requestAnimationFrame(() => appended.forEach(updateTileMarquee));
 }
 
-window.addEventListener('resize', () => {
-  if (browseViewMode === 'wall') {
-    document.querySelectorAll('.wall-tile').forEach(updateTileMarquee);
-  }
-});
-
-function setupWallIntersectionObserver(){
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting) && browseViewMode === 'wall') {
-      appendMoreWallTiles();
-    }
-  }, { root: $('galleryScroll'), rootMargin: '320px' });
-  io.observe($('wallSentinel'));
-}
-
-function scheduleBackgroundTableBuild(){
-  if (idleTableHandle) {
-    (window.cancelIdleCallback || clearTimeout)(idleTableHandle);
-  }
-  const runner = window.requestIdleCallback || (fn => setTimeout(fn, 350));
-  idleTableHandle = runner(() => {
-    if (tableDirty) buildTableDOM();
-  });
-}
-
-function buildTableDOM(){
+function renderTableInitial(){
   tableDirty = false;
+  tableRenderedCount = 0;
   const wrap = $('collectionTableView');
   if (!filteredListCache.length) {
-    wrap.innerHTML = `<div style="text-align:center; padding:48px; color:var(--dim);">No matching records.</div>`;
+    wrap.innerHTML = `<div style="text-align:center; padding:48px; color:var(--dim);">No matching items.</div>`;
     return;
   }
   const p = profile();
-  const selId = inspectedRecord ? inspectedRecord.rowIndex : null;
   wrap.innerHTML = `<div class="table-shell"><table class="ledger-table"><thead><tr>
     <th style="width:34px;"><input type="checkbox" id="browseSelectAll"></th>
     <th style="width:54px;"></th>
-    <th>${escHtml(p.artistLabel)}</th>
     <th>Title</th>
+    <th>${escHtml(p.artistLabel)}</th>
     <th>Year</th>
     <th>Format</th>
     <th>${escHtml(p.groupSingular)}</th>
@@ -2278,9 +2661,26 @@ function buildTableDOM(){
     <th style="text-align:right;">Value</th>
   </tr></thead><tbody id="browseTbody"></tbody></table></div>`;
 
+  $('browseSelectAll').onclick = e => {
+    e.stopPropagation();
+    if (e.target.checked) filteredListCache.forEach(r => selectedRowIds.add(r.rowIndex));
+    else selectedRowIds.clear();
+    refreshBulkToolbar();
+    wrap.querySelectorAll('.row-check').forEach(cb => cb.checked = e.target.checked);
+  };
+  appendMoreTableRows();
+}
+
+function appendMoreTableRows(){
+  if (tableRenderedCount >= filteredListCache.length) return;
   const tbody = $('browseTbody');
+  if (!tbody) return;
+  const slice = filteredListCache.slice(tableRenderedCount, tableRenderedCount + TABLE_CHUNK_SIZE);
   const frag = document.createDocumentFragment();
-  filteredListCache.forEach(r => {
+  const selId = inspectedRecord ? inspectedRecord.rowIndex : null;
+  const isMovie = activeMedia === 'movies';
+
+  slice.forEach(r => {
     const tr = document.createElement('tr');
     if (selId === r.rowIndex) tr.classList.add('selected');
     tr.dataset.id = r.rowIndex;
@@ -2288,9 +2688,9 @@ function buildTableDOM(){
     const vStr = (!isNaN(v) && v > 0) ? ('$' + v.toFixed(2)) : '—';
     tr.innerHTML = `
       <td><input type="checkbox" class="row-check" ${selectedRowIds.has(r.rowIndex) ? 'checked' : ''}></td>
-      <td>${r.coverImage ? `<img class="t-thumb" loading="lazy" decoding="async" src="${escHtml(r.coverImage)}">` : '<div class="t-thumb"></div>'}</td>
-      <td style="color:var(--text-soft); font-weight:600;">${escHtml(r.artist)}</td>
+      <td>${r.coverImage ? `<img class="t-thumb ${isMovie ? 'movie-thumb' : ''}" loading="lazy" decoding="async" src="${escHtml(r.coverImage)}">` : `<div class="t-thumb ${isMovie ? 'movie-thumb' : ''}"></div>`}</td>
       <td style="font-weight:700;">${r.favourite === 'Yes' ? '<span style="color:var(--terracotta);">★</span> ' : ''}${escHtml(r.title)}</td>
+      <td style="color:var(--text-soft); font-weight:600;">${escHtml(r.artist || '—')}</td>
       <td class="mono" style="color:var(--dim);">${escHtml(r.year)}</td>
       <td style="color:var(--dim);">${escHtml(r.format)}</td>
       <td>${escHtml(r.collection)}</td>
@@ -2305,14 +2705,17 @@ function buildTableDOM(){
     frag.appendChild(tr);
   });
   tbody.appendChild(frag);
+  tableRenderedCount += slice.length;
+}
 
-  $('browseSelectAll').onclick = e => {
-    e.stopPropagation();
-    if (e.target.checked) filteredListCache.forEach(r => selectedRowIds.add(r.rowIndex));
-    else selectedRowIds.clear();
-    refreshBulkToolbar();
-    wrap.querySelectorAll('.row-check').forEach(cb => cb.checked = e.target.checked);
-  };
+function setupScrollIntersectionObserver(){
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    if (browseViewMode === 'wall') appendMoreWallTiles();
+    else appendMoreTableRows();
+  }, { root: $('galleryScroll'), rootMargin: '400px' });
+  io.observe($('scrollSentinel'));
 }
 
 function setBrowseViewMode(mode){
@@ -2321,9 +2724,8 @@ function setBrowseViewMode(mode){
   $('viewTableBtn').classList.toggle('active', mode === 'table');
   $('densityBtn').style.display = mode === 'wall' ? 'inline-block' : 'none';
   $('recordWallView').style.display = mode === 'wall' ? 'grid' : 'none';
-  $('wallSentinel').style.display = mode === 'wall' ? 'block' : 'none';
   $('collectionTableView').style.display = mode === 'table' ? 'block' : 'none';
-  if (mode === 'table' && tableDirty) buildTableDOM();
+  if (mode === 'table' && (tableDirty || !tableRenderedCount)) renderTableInitial();
   else if (mode === 'wall' && !wallRenderedCount) renderWallInitial();
 }
 
@@ -2343,7 +2745,7 @@ function onSortSelectChange(val){
 }
 
 // =========================================================================
-// SPLIT-PANE INSPECTOR: READ-FIRST FOR OWNED, ALWAYS DEFAULT TO EDIT FOR NEW
+// SPLIT-PANE INSPECTOR: READ-FIRST FOR OWNED, STRICT EDIT FOR NEW
 // =========================================================================
 function highlightSelectedTile(rowIndex){
   document.querySelectorAll('.wall-tile.selected, .ledger-table tr.selected').forEach(el => el.classList.remove('selected'));
@@ -2368,7 +2770,6 @@ function openRecordInReadInspector(r){
   document.body.classList.add('has-inspected-record', 'inspector-open');
 }
 
-// Every path that adds a new record (Discogs search, Barcode scan, Manual Entry) routes here and defaults straight into Edit view!
 function openNewCandidateInConditionEditor(item){
   inspectedRecord = null;
   hasActiveDraftOrRecord = true;
@@ -2379,7 +2780,7 @@ function openNewCandidateInConditionEditor(item){
 
   $('editCoverThumb').src = item.cover || '';
   $('editCoverThumb').style.visibility = item.cover ? 'visible' : 'hidden';
-  $('editHeaderTitle').textContent = item.title || 'New Record';
+  $('editHeaderTitle').textContent = item.title || ('New ' + (activeMedia === 'movies' ? 'Movie' : 'Record'));
   $('editHeaderArtist').textContent = item.artist || 'Adjust fields & condition below';
 
   $('fArtist').value = item.artist || '';
@@ -2415,7 +2816,6 @@ function openNewCandidateInConditionEditor(item){
   $('removeBtn').style.display = 'none';
   $('saveBtn').textContent = 'Save to Trove';
 
-  // Strictly enforce Edit View for all new additions
   setInspectorMode('edit', true);
   if (isNarrowViewport()) document.body.classList.remove('mobile-sb-open');
   document.body.classList.add('has-inspected-record', 'inspector-open');
@@ -2424,8 +2824,7 @@ function openNewCandidateInConditionEditor(item){
   if (item.id) enrichSelectedCandidate(item);
 }
 
-// Keep live preview header & cover thumb synced as user edits fields
-$('fTitle').addEventListener('input', () => { $('editHeaderTitle').textContent = $('fTitle').value.trim() || 'New Record'; });
+$('fTitle').addEventListener('input', () => { $('editHeaderTitle').textContent = $('fTitle').value.trim() || 'New Entry'; });
 $('fArtist').addEventListener('input', () => { $('editHeaderArtist').textContent = $('fArtist').value.trim() || 'Adjust fields & condition below'; });
 $('fCoverUrl').addEventListener('input', () => {
   const u = $('fCoverUrl').value.trim();
@@ -2439,11 +2838,10 @@ function openManualEntry(){
     source: 'manual', id: '', artist: '', title: '', year: '',
     format: profile().formats[0], label: '', catno: '', genre: '', barcode: '', cover: '', url: ''
   });
-  setTimeout(() => $('fArtist').focus(), 100);
+  setTimeout(() => $('fTitle').focus(), 100);
 }
 
 function setInspectorMode(mode, isNewAdd = false){
-  // Never allow switching to 'read' if there is no saved record yet
   if (!inspectedRecord && mode === 'read') mode = 'edit';
   inspectorMode = mode;
   const isEdit = mode === 'edit';
@@ -2451,7 +2849,7 @@ function setInspectorMode(mode, isNewAdd = false){
   $('inspEditPane').style.display = isEdit ? 'block' : 'none';
   $('inspFooter').classList.toggle('visible', isEdit);
   $('toggleEditModeBtn').style.display = isEdit ? 'none' : 'inline-flex';
-  $('inspModeBadge').textContent = isNewAdd ? 'New Record (Edit)' : (isEdit ? 'Editing Record' : 'Liner Notes');
+  $('inspModeBadge').textContent = isNewAdd ? 'New Entry (Edit)' : (isEdit ? 'Editing' : 'Details');
   if (!isNewAdd && inspectedRecord) $('newAddBanner').classList.remove('show');
 }
 
@@ -2476,7 +2874,7 @@ function populateReadPane(r){
   $('readCoverImg').src = r.coverImage || '';
   $('readCoverWrap').style.display = r.coverImage ? 'block' : 'none';
   $('readTitle').textContent = r.title || 'Untitled';
-  $('readArtist').textContent = r.artist || '—';
+  $('readArtist').textContent = r.artist || (activeMedia === 'movies' ? [r.year, r.format].filter(Boolean).join(' · ') : '—');
 
   const favOn = r.favourite === 'Yes';
   $('readFavBtn').className = 'q-act-btn' + (favOn ? ' fav-on' : '');
@@ -2484,7 +2882,7 @@ function populateReadPane(r){
 
   const qOn = !!r.pulledAt;
   $('readQueueBtn').className = 'q-act-btn' + (qOn ? ' active' : '');
-  $('readQueueBtn').textContent = qOn ? p.queueLabel + ' ✓' : (activeMedia === 'movies' ? '🎬 Queue Up Next' : '🎧 Pull to Table');
+  $('readQueueBtn').textContent = qOn ? p.queueLabel + ' ✓' : (activeMedia === 'movies' ? '🎬 Add to Up Next' : '🎧 Pull to Table');
 
   const q = encodeURIComponent(((r.artist || '') + ' ' + (r.title || '')).trim());
   if (activeMedia === 'music') {
@@ -2493,19 +2891,18 @@ function populateReadPane(r){
       <a href="${dUrl}" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none; padding:6px 12px; font-size:12px;">💿 Discogs ↗</a>
       <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none; padding:6px 12px; font-size:12px;">🎧 Spotify ↗</a>`;
   } else {
-    $('readExtLinks').innerHTML = `<a href="https://www.themoviedb.org/search?query=${q}" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none; padding:6px 12px; font-size:12px;">🎬 TMDB ↗</a>`;
+    const tUrl = `https://www.themoviedb.org/search?query=${encodeURIComponent(r.title || '')}`;
+    $('readExtLinks').innerHTML = `<a href="${tUrl}" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none; padding:6px 12px; font-size:12px;">🎬 TMDB ↗</a>`;
   }
 
   const priceNum = parseFloat(r.estimatedValue);
   const specs = [
     [p.groupSingular, r.collection || '—'],
-    ['Media Grade', r.mediaCondition ? gradeBadgeHtml(r.mediaCondition) : '—', true],
-    ['Jacket Grade', r.sleeveCondition ? gradeBadgeHtml(r.sleeveCondition) : '—', true],
-    ['Year & Format', [r.year, r.format].filter(Boolean).join(' · ') || '—'],
-    [p.labelLabel, [r.label, r.catno].filter(Boolean).join(' · ') || '—'],
-    ['Est. Value', (!isNaN(priceNum) && priceNum > 0) ? ('$' + priceNum.toFixed(2)) : '—'],
-    ['Sleeves', `Inner: ${r.innerSleeve || '—'} · Outer: ${r.outerSleeve || '—'}`],
-    ['Discs', `${r.discsPresent || r.discsTotal || 1} of ${r.discsTotal || 1} present`]
+    ['Format & Year', [r.format, r.year].filter(Boolean).join(' · ') || '—'],
+    ['Disc Grade', r.mediaCondition ? gradeBadgeHtml(r.mediaCondition) : '—', true],
+    ['Case / Jacket', r.sleeveCondition ? gradeBadgeHtml(r.sleeveCondition) : '—', true],
+    ['Genre', r.genre || '—'],
+    ['Est. Value', (!isNaN(priceNum) && priceNum > 0) ? ('$' + priceNum.toFixed(2)) : '—']
   ];
   $('readSpecGrid').innerHTML = specs.map(([k, v, raw]) => `
     <div class="spec-cell">
@@ -2576,13 +2973,13 @@ function checkLocalDuplicates(artist, title, barcode){
     const a = (r.artist || '').trim().toLowerCase();
     const t = (r.title || '').trim().toLowerCase();
     const b = (r.barcode || '').trim();
-    if ((bWant && b && b === bWant) || (aWant && tWant && a === aWant && t === tWant)) exact.push(r.collection || 'Trove');
+    if ((bWant && b && b === bWant) || (tWant && t === tWant && (!aWant || a === aWant))) exact.push(`${r.collection || 'Trove'}${r.format ? ' · ' + r.format : ''}`);
     else if (aWant && a === aWant) sameArtist.push(r.title);
   });
   const dup = $('dupWarning'), art = $('artistWarning');
-  if (exact.length) { dup.textContent = '⚠ Already in your Trove (' + [...new Set(exact)].join(', ') + ')'; dup.classList.add('show'); }
+  if (exact.length) { dup.textContent = '⚠ Already in your Trove (' + [...new Set(exact)].slice(0, 4).join(', ') + ')'; dup.classList.add('show'); }
   else dup.classList.remove('show');
-  if (sameArtist.length) { art.textContent = '💿 Also owned by this artist: ' + sameArtist.slice(0, 5).join(', '); art.classList.add('show'); }
+  if (sameArtist.length) { art.textContent = 'Also owned: ' + sameArtist.slice(0, 5).join(', '); art.classList.add('show'); }
   else art.classList.remove('show');
 }
 
@@ -2593,7 +2990,7 @@ async function quickToggleFav(){
   renderSidebarCrates();
   renderLibrary();
   await updateSheetRowsByIds(profile().tabName, new Map([[inspectedRecord.rowIndex, inspectedRecord]]));
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(cacheByMedia[activeMedia]));
+  saveCacheLocal(profile().tabName, cacheByMedia[activeMedia]);
 }
 
 async function quickToggleQueue(){
@@ -2604,7 +3001,7 @@ async function quickToggleQueue(){
   refreshQueueBadge();
   renderLibrary();
   await updateSheetRowsByIds(profile().tabName, new Map([[inspectedRecord.rowIndex, inspectedRecord]]));
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(cacheByMedia[activeMedia]));
+  saveCacheLocal(profile().tabName, cacheByMedia[activeMedia]);
 }
 
 const GRADE_ORDER = ['P', 'G', 'VG', 'VG+', 'NM', 'M'];
@@ -2616,7 +3013,7 @@ function worstOf(order, vals){
 $('saveBtn').onclick = async () => {
   const title = $('fTitle').value.trim();
   const artist = $('fArtist').value.trim();
-  if (!title && !artist) { toast('Enter an artist or title first', true); return; }
+  if (!title && !artist) { toast('Enter a title first', true); return; }
 
   const activeGroup = getActiveCollection();
   const mediaGrades = [], innerGrades = [];
@@ -2628,11 +3025,9 @@ $('saveBtn').onclick = async () => {
   const existingRec = currentRowIndex ? (cacheByMedia[activeMedia] || []).find(r => r.rowIndex === currentRowIndex) : null;
   const recordId = currentRowIndex || Date.now();
   const record = {
-    id: recordId,
-    rowIndex: recordId,
+    id: recordId, rowIndex: recordId,
     collection: activeGroup.name,
-    artist,
-    title,
+    artist, title,
     year: $('fYear').value.trim(),
     format: $('fFormat').value.trim(),
     label: $('fLabel').value.trim(),
@@ -2646,8 +3041,7 @@ $('saveBtn').onclick = async () => {
     sleevePresent: getSelectedPill('coverPills'),
     innerSleeve: worstOf(['Missing', 'Paper', 'Poly', 'Original'], innerGrades),
     outerSleeve: getSelectedPill('outerSleevePills'),
-    discsTotal,
-    discsPresent,
+    discsTotal, discsPresent,
     discsMissing: Math.max(0, discsTotal - discsPresent),
     mediaCondition: worstOf(GRADE_ORDER, mediaGrades),
     sleeveCondition: getSelectedPill('sleeveCondPills'),
@@ -2666,7 +3060,7 @@ $('saveBtn').onclick = async () => {
       const list = cacheByMedia[activeMedia] || [];
       const idx = list.findIndex(r => r.rowIndex === currentRowIndex);
       if (idx >= 0) list[idx] = record;
-      toast('Record updated ✓');
+      toast('Updated ✓');
     } else {
       await appendSheetRowsBatch(tab, [record]);
       const list = cacheByMedia[activeMedia] || [];
@@ -2674,7 +3068,7 @@ $('saveBtn').onclick = async () => {
       cacheByMedia[activeMedia] = list;
       toast('Added to ' + activeGroup.name + ' ✓');
     }
-    localStorage.setItem('trove-cache-' + tab, JSON.stringify(cacheByMedia[activeMedia]));
+    saveCacheLocal(tab, cacheByMedia[activeMedia]);
     populateGenreFormatFilters();
     renderSidebarCrates();
     renderLibrary();
@@ -2687,14 +3081,14 @@ $('saveBtn').onclick = async () => {
 
 $('removeBtn').onclick = async () => {
   if (!currentRowIndex) return;
-  const ok = await askConfirm('Remove Record', 'Remove this record permanently from your Trove Google Sheet?', 'Remove');
+  const ok = await askConfirm('Remove Item', 'Remove this item permanently from your Trove Google Sheet?', 'Remove');
   if (!ok) return;
   $('removeBtn').disabled = true;
   try {
     const tab = profile().tabName;
     await deleteSheetRowsByIds(tab, new Set([currentRowIndex]));
     cacheByMedia[activeMedia] = (cacheByMedia[activeMedia] || []).filter(r => r.rowIndex !== currentRowIndex);
-    localStorage.setItem('trove-cache-' + tab, JSON.stringify(cacheByMedia[activeMedia]));
+    saveCacheLocal(tab, cacheByMedia[activeMedia]);
     closeInspector();
     renderSidebarCrates();
     renderLibrary();
@@ -2706,7 +3100,7 @@ $('removeBtn').onclick = async () => {
 };
 
 // =========================================================================
-// CONDITION PILLS, QUEUE & BULK ACTIONS
+// CONDITION PILLS, QUEUE, BULK & CSV IMPORT WITH AUTO-ARTWORK
 // =========================================================================
 const GRADE_TIERS = [
   {v:'M',tier:'mint',label:'Mint'},
@@ -2722,7 +3116,7 @@ function gradePillsHTML(showLabel){
 $('sleeveCondPills').innerHTML = gradePillsHTML(false);
 
 function bindPillRow(row){
-  row.querySelectorAll('.pill').forEach(btn => btn.onclick = () => {
+  row.querySelectorAll('.pill:not(.pill-add-new)').forEach(btn => btn.onclick = () => {
     row.querySelectorAll('.pill').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
   });
@@ -2733,7 +3127,7 @@ function getSelectedPill(id){ const el = document.querySelector('#' + id + ' .pi
 function selectPillValue(id, val){
   document.querySelectorAll('#' + id + ' .pill').forEach(p => p.classList.remove('selected'));
   if (!val) return;
-  const el = [...document.querySelectorAll('#' + id + ' .pill')].find(p => p.dataset.v.toLowerCase() === String(val).trim().toLowerCase());
+  const el = [...document.querySelectorAll('#' + id + ' .pill')].find(p => p.dataset.v && p.dataset.v.toLowerCase() === String(val).trim().toLowerCase());
   if (el) el.classList.add('selected');
 }
 function gradeBadgeHtml(v){
@@ -2792,6 +3186,18 @@ function renderSaveCollPills(){
     btn.onclick = () => { activeCollectionId = c.id; renderSaveCollPills(); };
     wrap.appendChild(btn);
   });
+  // Always append "+ New Crate / Shelf" pill right inside the Inspector!
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'pill pill-add-new';
+  addBtn.innerHTML = `<b>＋ New ${escHtml(profile().groupSingular)}</b>`;
+  addBtn.onclick = () => {
+    const box = $('inspInlineGroupBox');
+    box.style.display = 'flex';
+    $('inspNewGroupName').placeholder = `New ${profile().groupSingular.toLowerCase()} name…`;
+    $('inspNewGroupName').focus();
+  };
+  wrap.appendChild(addBtn);
 }
 
 function openCratesModal(){ document.body.classList.remove('mobile-sb-open'); renderCollEditList(); $('cratesModal').classList.add('show'); }
@@ -2812,7 +3218,7 @@ function renderCollEditList(){
     if (c) { c.name = inp.value.trim() || c.name; saveLocalPrefs(); pushCloudConfig().catch(()=>{}); renderSidebarCrates(); renderSaveCollPills(); }
   });
   wrap.querySelectorAll('.cDel').forEach(btn => btn.onclick = () => {
-    if (getCollections().length <= 1) { toast('Keep at least one crate', true); return; }
+    if (getCollections().length <= 1) { toast('Keep at least one group', true); return; }
     collectionsByMedia[activeMedia] = getCollections().filter(x => x.id !== btn.dataset.id);
     activeCollectionId = getCollections()[0].id;
     if (activeSidebarFilter === btn.dataset.id) activeSidebarFilter = 'ALL';
@@ -2820,11 +3226,8 @@ function renderCollEditList(){
   });
 }
 $('addCollBtn').onclick = () => {
-  const name = $('newCollName').value.trim();
-  if (!name) return;
-  collectionsByMedia[activeMedia].push({ id: 'g' + Date.now(), name, color: $('newCollColor').value || '#C84B31' });
-  $('newCollName').value = '';
-  saveLocalPrefs(); pushCloudConfig().catch(()=>{}); renderCollEditList(); renderSidebarCrates(); renderSaveCollPills();
+  const created = createNewGroup($('newCollName').value, $('newCollColor').value);
+  if (created) $('newCollName').value = '';
 };
 
 function toggleQueuePopover(){
@@ -2844,10 +3247,10 @@ function renderOnTableList(){
       <input type="checkbox" ${r.played==='Yes'?'checked':''} onchange="toggleQueuedPlayed(${r.rowIndex}, this.checked)" style="accent-color:var(--terracotta); width:16px; height:16px; cursor:pointer;">
       <div style="flex:1; min-width:0; cursor:pointer;" onclick="openRecordInReadInspector((cacheByMedia[activeMedia]||[]).find(x=>x.rowIndex===${r.rowIndex})); $('queuePopover').classList.remove('open');">
         <div class="ot-title" style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(r.title)}</div>
-        <div style="font-size:11.5px; color:var(--dim);">${escHtml(r.artist)}</div>
+        <div style="font-size:11.5px; color:var(--dim);">${escHtml(r.artist || r.collection || '')}</div>
       </div>
       <button class="btn-secondary" style="padding:4px 9px; font-size:11px;" onclick="removeFromQueue(${r.rowIndex})">Back</button>
-    </div>`).join('') : `<div style="font-size:12.5px; color:var(--dim);">Nothing on the table right now.</div>`;
+    </div>`).join('') : `<div style="font-size:12.5px; color:var(--dim);">Queue is empty.</div>`;
 }
 window.toggleQueuedPlayed = async (id, played) => {
   const list = cacheByMedia[activeMedia] || [];
@@ -2856,7 +3259,7 @@ window.toggleQueuedPlayed = async (id, played) => {
   item.played = played ? 'Yes' : '';
   renderOnTableList();
   await updateSheetRowsByIds(profile().tabName, new Map([[id, item]]));
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
+  saveCacheLocal(profile().tabName, list);
 };
 window.removeFromQueue = async (id) => {
   const list = cacheByMedia[activeMedia] || [];
@@ -2866,7 +3269,7 @@ window.removeFromQueue = async (id) => {
   refreshQueueBadge(); renderOnTableList(); renderLibrary();
   if (inspectedRecord && inspectedRecord.rowIndex === id) populateReadPane(item);
   await updateSheetRowsByIds(profile().tabName, new Map([[id, item]]));
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
+  saveCacheLocal(profile().tabName, list);
 };
 $('putBackAllBtn').onclick = async () => {
   const list = cacheByMedia[activeMedia] || [];
@@ -2875,7 +3278,7 @@ $('putBackAllBtn').onclick = async () => {
   refreshQueueBadge(); renderOnTableList(); renderLibrary();
   $('queuePopover').classList.remove('open');
   await updateSheetRowsByIds(profile().tabName, updates);
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
+  saveCacheLocal(profile().tabName, list);
 };
 
 function refreshBulkToolbar(){
@@ -2892,7 +3295,7 @@ $('bulkMoveBtn').onclick = async () => {
   const updates = new Map();
   list.forEach(r => { if (selectedRowIds.has(r.rowIndex)) { r.collection = target; updates.set(r.rowIndex, r); } });
   await updateSheetRowsByIds(profile().tabName, updates);
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
+  saveCacheLocal(profile().tabName, list);
   selectedRowIds.clear(); refreshBulkToolbar(); renderSidebarCrates(); renderLibrary(); toast('Moved ✓');
 };
 $('bulkFavBtn').onclick = async () => {
@@ -2900,7 +3303,7 @@ $('bulkFavBtn').onclick = async () => {
   const updates = new Map();
   list.forEach(r => { if (selectedRowIds.has(r.rowIndex)) { r.favourite = 'Yes'; updates.set(r.rowIndex, r); } });
   await updateSheetRowsByIds(profile().tabName, updates);
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
+  saveCacheLocal(profile().tabName, list);
   selectedRowIds.clear(); refreshBulkToolbar(); renderSidebarCrates(); renderLibrary(); toast('Starred ✓');
 };
 $('bulkPullBtn').onclick = async () => {
@@ -2909,15 +3312,15 @@ $('bulkPullBtn').onclick = async () => {
   const updates = new Map();
   list.forEach(r => { if (selectedRowIds.has(r.rowIndex)) { r.pulledAt = now; updates.set(r.rowIndex, r); } });
   await updateSheetRowsByIds(profile().tabName, updates);
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(list));
+  saveCacheLocal(profile().tabName, list);
   selectedRowIds.clear(); refreshBulkToolbar(); refreshQueueBadge(); renderLibrary(); toast('Queued ✓');
 };
 $('bulkDeleteBtn').onclick = async () => {
-  const ok = await askConfirm('Delete Selected', `Delete ${selectedRowIds.size} selected records from Google Sheets?`, 'Delete');
+  const ok = await askConfirm('Delete Selected', `Delete ${selectedRowIds.size} selected items from Google Sheets?`, 'Delete');
   if (!ok) return;
   await deleteSheetRowsByIds(profile().tabName, selectedRowIds);
   cacheByMedia[activeMedia] = (cacheByMedia[activeMedia] || []).filter(r => !selectedRowIds.has(r.rowIndex));
-  localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(cacheByMedia[activeMedia]));
+  saveCacheLocal(profile().tabName, cacheByMedia[activeMedia]);
   selectedRowIds.clear(); refreshBulkToolbar(); renderSidebarCrates(); renderLibrary(); toast('Deleted');
 };
 
@@ -2942,23 +3345,25 @@ function openStatsModal(){
   document.body.classList.remove('mobile-sb-open');
   const list = cacheByMedia[activeMedia] || [];
   let val = 0, favs = 0;
-  const byCrate = {}, byArtist = {};
+  const byCrate = {}, bySecond = {};
+  const isMovie = activeMedia === 'movies';
   list.forEach(r => {
     const v = parseFloat(r.estimatedValue); if (!isNaN(v) && v > 0) val += v;
     if (r.favourite === 'Yes') favs++;
-    const c = (r.collection || 'Unassigned').trim(); byCrate[c] = (byCrate[c] || 0) + 1;
-    const a = (r.artist || '').trim(); if (a) byArtist[a] = (byArtist[a] || 0) + 1;
+    const c = (r.collection || 'Unsorted').trim(); byCrate[c] = (byCrate[c] || 0) + 1;
+    const key2 = isMovie ? (r.format || 'Unknown') : (r.artist || '').trim();
+    if (key2) bySecond[key2] = (bySecond[key2] || 0) + 1;
   });
   const topRows = (obj, n) => Object.entries(obj).sort((a,b) => b[1]-a[1]).slice(0, n).map(([k,v]) => `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px;"><span>${escHtml(k)}</span><strong class="mono">${v}</strong></div>`).join('');
   $('statsBody').innerHTML = `
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px;">
-      <div class="spec-cell" style="text-align:center;"><div class="sc-k">Records</div><div class="sc-v mono" style="font-size:20px; color:var(--terracotta);">${list.length}</div></div>
+      <div class="spec-cell" style="text-align:center;"><div class="sc-k">Total Items</div><div class="sc-v mono" style="font-size:20px; color:var(--terracotta);">${list.length.toLocaleString()}</div></div>
       <div class="spec-cell" style="text-align:center;"><div class="sc-k">Valuation</div><div class="sc-v mono" style="font-size:20px;">$${val.toFixed(0)}</div></div>
       <div class="spec-cell" style="text-align:center;"><div class="sc-k">Favourites</div><div class="sc-v mono" style="font-size:20px;">${favs}</div></div>
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
-      <div><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--dim); margin-bottom:6px;">By ${escHtml(profile().groupSingular)}</div>${topRows(byCrate, 8)}</div>
-      <div><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--dim); margin-bottom:6px;">Top Artists</div>${topRows(byArtist, 8)}</div>
+      <div><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--dim); margin-bottom:6px;">By ${escHtml(profile().groupSingular)}</div>${topRows(byCrate, 12)}</div>
+      <div><div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--dim); margin-bottom:6px;">${isMovie ? 'By Format' : 'Top Artists'}</div>${topRows(bySecond, 12)}</div>
     </div>`;
   $('statsModal').classList.add('show');
 }
@@ -2986,6 +3391,14 @@ function parseRfc4180Csv(rawText){
   return rows.filter(r => r.some(cell => String(cell || '').trim() !== ''));
 }
 
+function normalizeFormatLabel(fmt){
+  const f = String(fmt || '').trim();
+  if (/^blu-?ray$/i.test(f)) return 'Blu-ray';
+  if (/^4k(\s*uhd)?$/i.test(f)) return '4K UHD';
+  if (/^dvd$/i.test(f)) return 'DVD';
+  return f;
+}
+
 $('exportCsvBtn').onclick = () => {
   const list = cacheByMedia[activeMedia] || [];
   if (!list.length) { toast('Nothing to export', true); return; }
@@ -2995,7 +3408,7 @@ $('exportCsvBtn').onclick = () => {
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   a.download = `trove-${activeMedia}-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
-  toast(`Exported ${list.length} records`);
+  toast(`Exported ${list.length} items`);
 };
 
 $('importCsvBtn').onclick = () => $('importCsvFile').click();
@@ -3011,37 +3424,63 @@ $('importCsvFile').addEventListener('change', async e => {
     const colKeys = rows[0].map(h => CSV_HEADER_ALIASES[String(h || '').trim().toLowerCase()] || null);
     if (!colKeys.some(Boolean)) { statusEl.textContent = ''; toast('Unrecognised CSV headers', true); return; }
 
+    const hasCollectionColumn = colKeys.includes('collection');
     const baseNow = Date.now();
     const toImport = [];
     rows.slice(1).forEach((cells, idx) => {
       const rec = {};
-      colKeys.forEach((key, ci) => { if (key) rec[key] = cells[ci] !== undefined ? String(cells[ci]).trim() : ''; });
+      colKeys.forEach((key, ci) => { if (key && !rec[key]) rec[key] = cells[ci] !== undefined ? String(cells[ci]).trim() : ''; });
       if (!rec.artist && !rec.title) return;
+      if (rec.format) rec.format = normalizeFormatLabel(rec.format);
       if (rec.estimatedValue) rec.estimatedValue = rec.estimatedValue.replace(/[^0-9.-]/g, '');
+      // Extract trailing (YYYY) into year if year wasn't in CSV
+      if (!rec.year && rec.title) {
+        const ym = rec.title.match(/\(((?:19|20)\d{2})\)\s*$/);
+        if (ym) rec.year = ym[1];
+      }
       const uid = Number(rec.id) || (baseNow + idx);
       rec.id = uid; rec.rowIndex = uid;
-      if (!rec.collection) rec.collection = getActiveCollection().name;
+      if (!rec.collection) rec.collection = hasCollectionColumn ? 'Unsorted' : getActiveCollection().name;
       if (!rec.dateAdded) rec.dateAdded = new Date().toISOString();
       toImport.push(rec);
     });
 
-    if (!toImport.length) { statusEl.textContent = ''; toast('No valid records found', true); return; }
-    const ok = await askConfirm('Import Collection', `Import ${toImport.length} records into your Trove Google Sheet?`, `Import ${toImport.length}`);
+    if (!toImport.length) { statusEl.textContent = ''; toast('No valid rows found in CSV', true); return; }
+    const wantEnrich = $('csvAutoEnrichCheck').checked;
+    const missingCoversCount = toImport.filter(r => !r.coverImage).length;
+
+    const ok = await askConfirm(
+      'Import Collection',
+      `Import ${toImport.length.toLocaleString()} items into your ${profile().tabName} sheet?` +
+      (wantEnrich && missingCoversCount > 0 ? ` Trove will then automatically pull posters & details for ${missingCoversCount.toLocaleString()} items.` : ''),
+      `Import ${toImport.length.toLocaleString()}`
+    );
     if (!ok) { statusEl.textContent = ''; return; }
 
     $('importCsvBtn').disabled = true;
-    statusEl.textContent = `Uploading ${toImport.length} records to Google Sheets…`;
-    await appendSheetRowsBatch(profile().tabName, toImport);
+    await appendSheetRowsBatch(profile().tabName, toImport, (done, tot) => {
+      statusEl.textContent = `Uploading to Google Sheets (${done.toLocaleString()} / ${tot.toLocaleString()})…`;
+    });
+
+    statusEl.textContent = 'Syncing shelves…';
     const freshRows = await fetchSheetRows(profile().tabName);
     cacheByMedia[activeMedia] = freshRows;
-    localStorage.setItem('trove-cache-' + profile().tabName, JSON.stringify(freshRows));
+    saveCacheLocal(profile().tabName, freshRows);
     discoverGroupsFromRecords(freshRows);
+    if (activeMedia === 'movies' && !freshRows.some(r => r.artist)) {
+      browseSortMode = 'title';
+      $('sortSelect').value = 'title:1';
+    }
     populateGenreFormatFilters();
     renderSidebarCrates();
     renderLibrary();
     statusEl.textContent = '';
     $('csvModal').classList.remove('show');
-    toast(`Imported ${toImport.length} records ✓`);
+    toast(`Imported ${toImport.length.toLocaleString()} items ✓`);
+
+    if (wantEnrich && missingCoversCount > 0) {
+      startMissingArtworkEnrichment();
+    }
   } catch(err) {
     statusEl.textContent = '';
     toast('CSV import failed: ' + (err.message || err), true);
@@ -3070,7 +3509,7 @@ async function openBarcodeScanner(){
       closeBarcodeScanner();
       runExternalSearch(code, true);
     }, () => {});
-    $('barcodeStatus').textContent = 'Point camera at sleeve barcode…';
+    $('barcodeStatus').textContent = 'Point camera at barcode…';
   } catch(e) {
     $('barcodeStatus').textContent = 'Camera permission denied or unavailable — enter barcode manually.';
   }
@@ -3121,4 +3560,4 @@ function toast(msg, isErr){
 </script>
 </body>
 </html>
-Calculating ingredient costs for forty people
+Processed and analysed in code
