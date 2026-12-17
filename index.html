@@ -1803,42 +1803,19 @@ $('clearSearchBtn').onclick = () => {
 };
 
 let searchRequestSeq = 0;
-let discogsDirectBlocked = false;
+const DISCOGS_PROXY_URL = "https://script.google.com/macros/s/AKfycbynLlCJvRF1awI36g16J2tZFBf_WOdJPrlwin380r_QtVcYo3z522oVP5A4KXnzQ6sUjA/exec";
 
 async function discogsFetchJson(url){
-  // 1. Try direct only until we confirm the origin is CORS-blocked (prevents console spam)
-  if (!discogsDirectBlocked) {
-    try {
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || ('Discogs error ' + res.status));
-      return data;
-    } catch (directErr) {
-      if (!/failed to fetch|load failed|networkerror/i.test(String(directErr && directErr.message))) {
-        throw directErr;
-      }
-      discogsDirectBlocked = true;
-    }
+  const res = await fetch(DISCOGS_PROXY_URL + '?url=' + encodeURIComponent(url));
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    throw new Error('Unexpected response from Google Apps Script proxy');
   }
-  // 2. CORS proxy fallbacks (ordered to avoid corsproxy.io 429 limits)
-  const proxies = [
-    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-    u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
-    u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)
-  ];
-  let lastErr = null;
-  for (const build of proxies) {
-    try {
-      const res = await fetch(build(url));
-      if (res.status === 429) { lastErr = new Error('Proxy rate-limited (429)'); continue; }
-      const text = await res.text();
-      if (!res.ok) { lastErr = new Error('Proxy error ' + res.status); continue; }
-      return JSON.parse(text);
-    } catch (e) {
-      lastErr = e;
-    }
-  }
-  throw lastErr || new Error('Failed to fetch Discogs');
+  if (!res.ok) throw new Error(data.message || ('Discogs error ' + res.status));
+  return data;
 }
 
 async function searchDiscogs(query, isBarcode = false){
