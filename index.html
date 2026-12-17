@@ -1843,7 +1843,8 @@ async function searchDiscogs(query, isBarcode = false){
 async function runExternalSearch(query, isBarcode = false){
   const reqId = ++searchRequestSeq;
   expandSearchBar();
-  setSearchMode('external');
+  searchMode = 'external';
+  document.querySelectorAll('.source-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === 'external'));
   const box = $('trayExternalResults');
   box.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--dim);">Searching Discogs…</div>`;
   try {
