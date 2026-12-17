@@ -1767,7 +1767,7 @@ function setSearchMode(mode){
     $('trayExternalResults').innerHTML = '';
     renderLibrary();
   } else {
-    $('trayHint').textContent = 'Search Discogs — click any result to edit & grade before saving';
+    $('trayHint').textContent = 'Type an album or artist and press Enter to search Discogs';
     if (q.length >= 2) runExternalSearch(q);
   }
 }
@@ -1776,8 +1776,13 @@ $('unifiedSearchInput').addEventListener('input', () => {
   clearTimeout(searchDebounce);
   const q = $('unifiedSearchInput').value.trim();
   $('clearSearchBtn').style.display = q ? 'inline-flex' : 'none';
-  if (searchMode === 'collection') searchDebounce = setTimeout(() => renderLibrary(), 120);
-  else searchDebounce = setTimeout(() => { if (q.length >= 2) runExternalSearch(q); else $('trayExternalResults').innerHTML = ''; }, 450);
+  if (searchMode === 'collection') {
+    searchDebounce = setTimeout(() => renderLibrary(), 120);
+  } else if (!q) {
+    $('trayExternalResults').innerHTML = '';
+  } else {
+    $('trayExternalResults').innerHTML = `<div style="padding:12px 14px; font-size:13px; color:var(--dim);">Press <strong>Enter</strong> to search Discogs for “${escHtml(q)}”</div>`;
+  }
 });
 
 $('unifiedSearchInput').addEventListener('keydown', e => {
@@ -1798,28 +1803,34 @@ $('clearSearchBtn').onclick = () => {
 };
 
 let searchRequestSeq = 0;
+let discogsDirectBlocked = false;
 
 async function discogsFetchJson(url){
-  // 1. Direct fetch first (fastest when allowed)
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || ('Discogs error ' + res.status));
-    return data;
-  } catch (directErr) {
-    if (!/failed to fetch|load failed|networkerror/i.test(String(directErr && directErr.message))) {
-      throw directErr;
+  // 1. Try direct only until we confirm the origin is CORS-blocked (prevents console spam)
+  if (!discogsDirectBlocked) {
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || ('Discogs error ' + res.status));
+      return data;
+    } catch (directErr) {
+      if (!/failed to fetch|load failed|networkerror/i.test(String(directErr && directErr.message))) {
+        throw directErr;
+      }
+      discogsDirectBlocked = true;
     }
   }
-  // 2. CORS proxy fallbacks for mobile PWAs / strict browsers / Discogs preflight drops
+  // 2. CORS proxy fallbacks (ordered to avoid corsproxy.io 429 limits)
   const proxies = [
-    u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
-    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)
+    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+    u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+    u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)
   ];
   let lastErr = null;
   for (const build of proxies) {
     try {
       const res = await fetch(build(url));
+      if (res.status === 429) { lastErr = new Error('Proxy rate-limited (429)'); continue; }
       const text = await res.text();
       if (!res.ok) { lastErr = new Error('Proxy error ' + res.status); continue; }
       return JSON.parse(text);
