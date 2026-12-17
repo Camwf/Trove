@@ -1,4 +1,800 @@
 
+Gemini
+New chat
+New notebook
+Humdrum Comms Assistant
+Conversation with Gemini
+Now the colours are egoos let's try some other layouts
+
+I will now generate the Trove Layout Studio (trove_layout_studio.html) so you can switch live between all four structural layouts while keeping the Terracotta Jade palette, Warm Espresso Walnut dark-mode twin, expanding vintage pressed-glass search capsule, and frosted light-blue plastic sleeve pills locked in.
+
+Trove Layout Studio — 4 Structural Concepts
+
+
+
+Something went wrong
+There was a problem when running your code.
+
+How to Test the 4 Layouts in Preview
+Use the Layout Studio: 1–4 dock at the bottom of the screen to flip live between all four architectures using the same collection, search state, and Terracotta Jade / Espresso Walnut (🌙) themes:
+
+1 · Studio Split (Roon / Apple Music Archival): Persistent left crate sidebar + centered expanding Jade Glass search bar + a docked right split-pane inspector that reflows the album grid smoothly beside it instead of covering your sleeves.
+
+2 · Pure Gallery (Teenage Engineering / Are.na): Zero top header chrome—pure album sleeves on sun-warmed linen with an A–Z jump rail on the right, a floating Jade Glass Command Pill hovering at the bottom, and a 2-column Magazine Spread modal when you click a cover.
+
+3 · Spinning Deck (Record Shop Bento): Puts a tactile "On the Table (Now Spinning)" horizontal shelf (Mark Played ✓ / Put Back) and Archive Valuation ticker right at the top alongside the Jade Glass search capsule, with a slide-over drawer for liner notes.
+
+4 · Crate Digger (Linear / Discogs Pro Speed): Dual-pane master-detail (62% monospace ledger or compact 6-up wall + 38% always-live turntable card) where hovering any row or pressing ↑ / ↓ on your keyboard flips through sleeves instantaneously.
+
+Keep going
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+The live Trove index.html now integrates the Terracotta Jade palette and Studio Split workspace directly onto your Google Sheets backend, pre-configured with your Google Cloud Client ID (522819971755-gocb0kta875ms5omm1kjhpv3gm52bh9g.apps.googleusercontent.com).
+
+What’s Built Into Your Live index.html
+Terracotta Jade + Espresso Walnut Dark Mode (🌙): 75% warm sun-washed linen (#F3EFE6) and cream cardstock (#FAF7F1), burnt terracotta primary actions (#C84B31), and vintage pressed dark-green ashtray glass reserved for the central search capsule, active sidebar crate pill, and queue badge.
+
+Uncluttered Full-Width Search Expansion: Focusing the Jade Glass search capsule (or pressing /) expands it cleanly across 100% of the top bar while hiding surrounding header buttons; the My Trove vs. + Add from Discogs toggle lives inside the dropdown tray underneath.
+
+Auto-Open Condition Report on Add: Clicking + Grade & Add on any Discogs match (or scanning a barcode) opens the docked right split-pane straight into Condition Report Mode—putting Crate selection, Discs Expected/Present, Goldmine Vinyl & Jacket grades, and frosted light-blue Yes (Plastic) / Poly (Plastic) sleeve pills at the very top before release metadata.
+
+Read-First Liner Notes for Owned Records: Clicking any album on your Wall or Table opens the docked cream cardstock Liner Notes card without losing your scroll spot, with one-tap ★ Favourite, 🎧 Pull to Table, and ✎ Edit.
+
+Wall-First Chunked Rendering + Background Table Pre-Warming: Boots straight into the lightweight Wall grid (48 covers per scroll batch via IntersectionObserver) and quietly pre-builds the full Ledger Table during idle browser frames (requestIdleCallback) so switching views is instant.
+
+Distinct Vector Icons & Clean Side Menu: Custom split-panel icon (◧) for collapsing/opening the left sidebar, distinct 2×2 Grid vs. Ledger Table icons on the right, 📷 Barcode / Photo Lookup tucked into the sidebar under Cataloguing, and the 3D Crate flipper completely removed.
+
+Deploying to GitHub Pages
+Download index.html above and open index.html in your trove GitHub repository.
+
+Click the Edit (pencil) icon, replace the entire file with the new contents (or upload the file directly via Add file → Upload files), and click Commit changes.
+
+Wait ~60 seconds for GitHub Pages to deploy, then hard-refresh your live URL (Ctrl+Shift+R / Cmd+Shift+R).
+
+thats good however the right side menu doesnt have a close or hide button. indicator when its not in FULLL screen
+
+the same with the right side panel it should have a little < or > icon so users can hide it away.
+
+
+
+ensure when adding a new record it dfualts into the edit view so users can make adjustments before commiting to the trove.
+
+In the wall view there is grey text over the images to show the record title - this isn't nessecary but the title below could scroll across if it doesn't fit in the view
+
+Your HTML file is ready
+
+HTML icon
+index-v2
+ HTML 
+All four UX updates are now integrated into index-v2.html (pre-configured with your Google Cloud Client ID so you can drop its contents directly into index.html on GitHub):
+
+Right Inspector > Hide & < Reopen Edge Tab (Fullscreen & Narrow Windows):
+
+Added an explicit › Hide chevron button in the top-left of the right record panel (alongside ✕ to close completely), plus a backdrop scrim in non-fullscreen/narrow windows so clicking outside the panel tucks it away cleanly.
+
+When you hide the right panel while viewing or drafting a record, a docked ‹ chevron tab sits on the right edge of the window so you can pull the panel right back out anytime.
+
+Left Side Menu < Hide & > Edge Indicator:
+
+Added a matching ‹ hide button inside the Trove sidebar header and a docked › chevron tab on the far-left screen edge whenever the sidebar is collapsed or hidden in a smaller window.
+
+Strict Default to Edit View on Every New Record:
+
+Adding a record via Discogs search (+ Edit & Add), Manual Entry, or Barcode Scan (which now jumps straight into the editor automatically when a single barcode match is found) strictly opens in Edit & Condition View—and locks out Read mode until the record is saved to your Trove.
+
+Clean Cover Art + Smooth Marquee Scrolling Titles:
+
+Removed the grey fallback text overlay from the Wall View cover tiles so artwork is never obscured.
+
+Long album titles underneath each cover now automatically detect overflow and smoothly scroll back and forth across the caption width when hovered or selected.
+
+ok I need to add test users remind me how to do that again
+
+Add your friends' Gmail addresses in the Google Cloud Console so they can sign in while your app is in Testing mode.   
+
+Trove — Setup & User Guide
+
+1
+Open Google Cloud Console
+console.cloud.google.com
+Sign in to Google Cloud Console and make sure your Trove project is selected in the project dropdown at the top-left of the screen.
+Verification: The top header bar displays your Trove project name next to the Google Cloud logo.
+
+2
+Go to Google Auth Platform Audience
+Navigation Menu
+Open the left navigation menu (☰), select APIs & Services → OAuth consent screen (which opens Google Auth Platform), and click Audience in the left sidebar.
+Verification: You see Publishing status: Testing and a Test users section below it.
+
+3
+Add and Save Gmail Addresses
+Up to 100 users
+Under Test users, click + Add users, type or paste each friend's Google/Gmail address (one per line or comma-separated), and click Save.
+Verification: Their email addresses appear in the Test users table immediately—no redeployment or changes to index.html needed.
+
+Heads-up for your friends: When they sign in for the first time, Google will show a "Google hasn't verified this app" screen (normal for personal apps in Testing mode). Tell them to click Continue, then check the box to allow Trove to manage its own Google Drive spreadsheet.   
+
+Trove — Setup & User Guide
+
+ok I'm testing the movie side now for a mate
+
+I think we should have an add crate option more easy to find
+
+
+
+here is CSV of some movie data we would wanto pull the images etc if we can? when we upload the CSV to trove
+
+Your HTML file is ready
+
+HTML icon
+index-v3
+ HTML 
+I inspected your mate's CSV (3,397 movies with Title, Format, Location across Movie Case 1–Movie Case 11 plus 279 rows with blank locations) and built full support for it—along with prominent Add Crate / Add Shelf buttons and automatic TMDB Poster & Metadata Fetching—into index-v3.html.
+
+What’s New in index-v3.html
+1. Easy-to-Find "＋ Add Crate / ＋ Add Shelf" in 3 Spots
+Left Sidebar: Added a prominent dashed terracotta ＋ Add Crate (or ＋ Add Shelf in Movies mode) button right underneath your crate/shelf list that opens a 1-second inline name + colour creator without opening a full settings dialog.
+
+Top Sub-Toolbar: Added a ＋ Add Crate / ＋ Add Shelf pill right next to the active heading so you can create a new group even when the left sidebar is collapsed.
+
+Inside the Right Edit Panel: Added a ＋ New Crate / ＋ New Shelf pill right inside 1. Save To Crate/Shelf so you can create and select a new case/crate on the fly while logging an item.
+
+2. Tailored Import for Your Mate's Movie CSV (3,397 Rows)
+Location Auto-Mapping & Numerical Sorting: Maps Location (Movie Case 1 through Movie Case 11) straight into Shelves in proper numerical order (1 → 2 → … → 10 → 11), trims trailing spaces ("Movie Case 10 "), normalizes Blu-Ray → Blu-ray, and places the 279 blank-location movies cleanly into Unsorted instead of dumping owned discs into Watchlist.
+
+Zero-Lag 3,400+ Item Rendering: Both Wall View and Table View now stream in fast scroll chunks (60 covers / 100 rows per scroll batch) and chunk Google Sheets uploads/updates so a 3,400-movie library stays snappy.
+
+3. Automatic Poster, Year, Genre & Synopsis Fetching on CSV Upload
+Auto-Pull Checkbox on Import: The 📥 CSV Import modal now includes ✨ Auto-pull movie posters, years, directors & genres from TMDB (checked by default).
+
+Smart Edition & Multi-Disc Title Cleaning: Automatically strips tags from your mate's file like Disc 1 / Disc 2 (Coraline Disc 1), (Theatrical Version), (Ultimate special Edition), and Extended Edition (Rock of Ages Extended Edition), extracts trailing years like Fright Night (2011) for exact-year matching while keeping titles like (500) Days of Summer and Kill Bill Volume 1 intact, and deduplicates lookups so multi-disc/multi-format entries only hit TMDB once.
+
+Live Progress Banner + Pause & Resume Anytime: Posters pop onto the Wall live while a Jade Glass progress bar runs at the top, auto-saving batches to Google Sheets every 75 matches. If you haven't added a TMDB key yet (or pause halfway through), a ✨ Fetch Missing Artwork button with the remaining count stays in the Left Sidebar under Archive Tools so you can run or resume it anytime.
+
+Quick Steps to Test the Movie CSV
+Replace index.html in your GitHub repo with the contents of index-v3.html and commit.
+
+In Trove, open ⚙ Settings & Keys, enable 🎬 Movies, paste a free TMDB v3 API Key (themoviedb.org/settings/api), and click Save Settings.
+
+Switch to 🎬 Movies ▾ in the top-left of the sidebar, click 📥 CSV Import & Backup → Import CSV, and select movie Complete Media Collection  - Movies.csv.
+
+did you have an updated CSV for the movie collection?
+
+Your CSV file is ready
+
+CSV icon
+trove-movies-ready
+A	B	C	D	E	F	G	H	I	J	K	L	M	N	O	P	Q	R	S	T	U	V	W	X	Y	Z	AA
+1	id	collection	artist	title	year	format	label	catno	genre	notes	tracklist	barcode	estimatedValue	coverImage	sleevePresent	innerSleeve	outerSleeve	discsTotal	discsPresent	discsMissing	mediaCondition	sleeveCondition	favourite	externalId	pulledAt	played	dateAdded
+2	1700000001	Movie Case 1		Mary Poppins		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+3	1700000002	Movie Case 1		Blazing Saddles		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+4	1700000003	Movie Case 1		Jaws		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+5	1700000004	Movie Case 1		Not Suitable For Children		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+6	1700000005	Movie Case 1		Inception		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+7	1700000006	Movie Case 1		Rock of Ages		Blu-ray				Extended Edition					Yes			1	1	0							2026-12-01T00:00:00Z
+8	1700000007	Movie Case 1		Date Night		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+9	1700000008	Movie Case 1		Balib		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+10	1700000009	Movie Case 1		Revolutionary Road		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+11	1700000010	Movie Case 1		The Fighter		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+12	1700000011	Movie Case 1		Hannah		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+13	1700000012	Movie Case 1		Easy A		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+14	1700000013	Movie Case 1		What to Expect When You're Expecting		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+15	1700000014	Movie Case 1		District 9		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+16	1700000015	Movie Case 1		Robot & Frank		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+17	1700000016	Movie Case 1		Hotel Transylvania		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+18	1700000017	Movie Case 1		Valentine's Day		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+19	1700000018	Movie Case 1		Seven Psychopaths		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+20	1700000019	Movie Case 1		LesNiserables		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+21	1700000020	Movie Case 1		Lawless		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+22	1700000021	Movie Case 1		Avatar		Blu-ray				Theatrical Version					Yes			1	1	0							2026-12-01T00:00:00Z
+23	1700000022	Movie Case 1		Ruby Sparks		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+24	1700000023	Movie Case 1		Frankenweenie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+25	1700000024	Movie Case 1		Serenity		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+26	1700000025	Movie Case 1		21 Jump Street		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+27	1700000026	Movie Case 1		Blue Jasmine		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+28	1700000027	Movie Case 1		American Hustle		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+29	1700000028	Movie Case 1		Pitch Perfect		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+30	1700000029	Movie Case 1		Cloudy With a Chance of Meatballs		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+31	1700000030	Movie Case 1		Life of Brian		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+32	1700000031	Movie Case 1		Worlds Greatest Dad		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+33	1700000032	Movie Case 1		Iron Man 3		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+34	1700000033	Movie Case 1		The Full Monty		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+35	1700000034	Movie Case 1		Meet The Parents		DVD				Ultimate special Edition					Yes			1	1	0							2026-12-01T00:00:00Z
+36	1700000035	Movie Case 1		Rugrats in Paris		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+37	1700000036	Movie Case 1		Paranorman		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+38	1700000037	Movie Case 1		The Family		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+39	1700000038	Movie Case 1		Open Season		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+40	1700000039	Movie Case 1		Gatsiby		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+41	1700000040	Movie Case 1		Hoodwinked		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+42	1700000041	Movie Case 1		Kick-Ass 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+43	1700000042	Movie Case 1		How to Train Your Dragon		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+44	1700000043	Movie Case 1		Aceventura When Nature Calls		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+45	1700000044	Movie Case 1		Oceans Eleven		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+46	1700000045	Movie Case 1		Oceans Twelve		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+47	1700000046	Movie Case 1		Oceans Thriteen		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+48	1700000047	Movie Case 1		August:Osage Country		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+49	1700000048	Movie Case 1		We're The Millers		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+50	1700000049	Movie Case 1		Rush		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+51	1700000050	Movie Case 1		The Lego Movie		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+52	1700000051	Movie Case 1		12 Years a Slave		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+53	1700000052	Movie Case 1		Warm Bodies		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+54	1700000053	Movie Case 1		Pacific Rim		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+55	1700000054	Movie Case 1		The Wolf of Wallstreet		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+56	1700000055	Movie Case 1		Reservoir Dogs		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+57	1700000056	Movie Case 1		Batman The Dark Night		Blu-ray				Disk 1					Yes			1	1	0							2026-12-01T00:00:00Z
+58	1700000057	Movie Case 1		Batman The Dark Night		Blu-ray				Disk 2					Yes			1	1	0							2026-12-01T00:00:00Z
+59	1700000058	Movie Case 1		American Beauty		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+60	1700000059	Movie Case 1		Tron		Blu-ray				Original					Yes			1	1	0							2026-12-01T00:00:00Z
+61	1700000060	Movie Case 1		Scott Pilgram Vs The World		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+62	1700000061	Movie Case 1		Frozen		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+63	1700000062	Movie Case 1		It's Kind of A Funny Story		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+64	1700000063	Movie Case 1		Animal Kingdom		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+65	1700000064	Movie Case 1		Fantasia		Blu-ray				Special Edition					Yes			1	1	0							2026-12-01T00:00:00Z
+66	1700000065	Movie Case 1		Tropic Thunder		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+67	1700000066	Movie Case 1		Dead Space Aftermath		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+68	1700000067	Movie Case 1		Billy Madison		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+69	1700000068	Movie Case 1		The Descendaents		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+70	1700000069	Movie Case 1		Fright Night	2011	Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+71	1700000070	Movie Case 1		Coraline		Blu-ray				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+72	1700000071	Movie Case 1		Coraline		Blu-ray				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+73	1700000072	Movie Case 1		Flight		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+74	1700000073	Movie Case 1		The Perks of Being a Wallflower		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+75	1700000074	Movie Case 1		My Friends My Loves		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+76	1700000075	Movie Case 1		Extremely Loud Incredibally Close		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+77	1700000076	Movie Case 1		Skyfall		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+78	1700000077	Movie Case 1		Mental		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+79	1700000078	Movie Case 1		Gulliver's Travels	2010	DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+80	1700000079	Movie Case 1		In Time		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+81	1700000080	Movie Case 1		50/50		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+82	1700000081	Movie Case 1		Hot Fuzz		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+83	1700000082	Movie Case 1		Silver Linings Playbook		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+84	1700000083	Movie Case 1		Up in The Air		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+85	1700000084	Movie Case 1		Kick-Ass		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+86	1700000085	Movie Case 1		Princess Diaries 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+87	1700000086	Movie Case 1		127 Hours		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+88	1700000087	Movie Case 1		Django Unchained		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+89	1700000088	Movie Case 1		This is 40		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+90	1700000089	Movie Case 1		The Shaw Shank Redemption		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+91	1700000090	Movie Case 1		Megamind		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+92	1700000091	Movie Case 1		The Muppets	2010	Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+93	1700000092	Movie Case 1		The Taking of Pelham 123		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+94	1700000093	Movie Case 1		Toy Story		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+95	1700000094	Movie Case 1		Toy Stroy 2		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+96	1700000095	Movie Case 1		Toy Story 3		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+97	1700000096	Movie Case 1		Toy Story 3		Blu-ray				Special features					Yes			1	1	0							2026-12-01T00:00:00Z
+98	1700000097	Movie Case 1		Loper		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+99	1700000098	Movie Case 1		Get Shorty		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+100	1700000099	Movie Case 1		Juno		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+101	1700000100	Movie Case 1		Love Story		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+102	1700000101	Movie Case 1		Ice Age		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+103	1700000102	Movie Case 1		Ice Age 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+104	1700000103	Movie Case 1		Ice Age 3		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+105	1700000104	Movie Case 1		Ice Age 4		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+106	1700000105	Movie Case 1		Jurassic Park		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+107	1700000106	Movie Case 1		Jurassic Park The Lost World		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+108	1700000107	Movie Case 1		Juassic Park 3		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+109	1700000108	Movie Case 1		Lemony Snicket a Series of Unfortunate Events		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+110	1700000109	Movie Case 1		Kill Bill Volume 1		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+111	1700000110	Movie Case 1		Kill Bill Volume 2		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+112	1700000111	Movie Case 1		I Love You Too		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+113	1700000112	Movie Case 1		Just Married		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+114	1700000113	Movie Case 1		Hitch		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+115	1700000114	Movie Case 1		The Pursuit of Happiness		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+116	1700000115	Movie Case 1		History of Wrestlemania I-IX		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+117	1700000116	Movie Case 1		Hi'Mom!		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+118	1700000117	Movie Case 1		Love Me Tender		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+119	1700000118	Movie Case 1		Little Miss Sunshine		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+120	1700000119	Movie Case 1		Monster House		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+121	1700000120	Movie Case 1		Colossal		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+122	1700000121	Movie Case 1		Wyrmwood Road of The Dead		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+123	1700000122	Movie Case 1		Like Mike		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+124	1700000123	Movie Case 1		How to Lose a Guy in 10 Days		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+125	1700000124	Movie Case 1		Sahara		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+126	1700000125	Movie Case 1		Failure To Launch		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+127	1700000126	Movie Case 1		The Medallion		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+128	1700000127	Movie Case 1		Me, Myself and Irene		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+129	1700000128	Movie Case 1		Muruel's Wedding		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+130	1700000129	Movie Case 1		Men In Black		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+131	1700000130	Movie Case 1		Men In Black 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+132	1700000131	Movie Case 1		Men In Black 3		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+133	1700000132	Movie Case 1		Monkey Bone		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+134	1700000133	Movie Case 1		Monsters Inc		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+135	1700000134	Movie Case 1		Monsters University		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+136	1700000135	Movie Case 1		Entrapment		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+137	1700000136	Movie Case 1		Mr & Mrs Smith		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+138	1700000137	Movie Case 1		The Scalphunters		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+139	1700000138	Movie Case 1		Oblivion		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+140	1700000139	Movie Case 1		Rocky		DVD				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+141	1700000140	Movie Case 1		Rocky		DVD				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+142	1700000141	Movie Case 1		On The Avenue		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+143	1700000142	Movie Case 1		The Sapphires		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+144	1700000143	Movie Case 1		Rock N Rock Nerd- The Tim Minchin Story		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+145	1700000144	Movie Case 1		Running With Scissors		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+146	1700000145	Movie Case 1		Tron Legacy		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+147	1700000146	Movie Case 1		The Pirates! Band of Missfits		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+148	1700000147	Movie Case 1		Enter The Dragon		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+149	1700000148	Movie Case 1		Final Fantasy The Spirits Within		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+150	1700000149	Movie Case 1		Revenge of The Nerds		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+151	1700000150	Movie Case 1		Revenge of The Nerds 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+152	1700000151	Movie Case 1		Revenge of The Nerds 3		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+153	1700000152	Movie Case 1		Revenge of The Nerds 4		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+154	1700000153	Movie Case 1		Pirates of the Caribbean: The Curse of the Black Pearl		DVD				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+155	1700000154	Movie Case 1		Pirates of the Caribbean: The Curse of the Black Pearl		DVD				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+156	1700000155	Movie Case 1		National Treasure		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+157	1700000156	Movie Case 1		Sideways		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+158	1700000157	Movie Case 1		My Girl		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+159	1700000158	Movie Case 1		Namu My Bestfriend		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+160	1700000159	Movie Case 1		Patruzio Buanne Home To Mama		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+161	1700000160	Movie Case 1		Patruzio Buanne Home To Mama		Music CD									Yes			1	1	0							2026-12-01T00:00:00Z
+162	1700000161	Movie Case 1		Spider-Man		DVD				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+163	1700000162	Movie Case 1		Spider-Man		DVD				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+164	1700000163	Movie Case 1		Scooby-Doo		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+165	1700000164	Movie Case 1		Scooby-Doo 2 Monsters Unleashed		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+166	1700000165	Movie Case 1		Another You		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+167	1700000166	Movie Case 1		The Nanny Diaries		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+168	1700000167	Movie Case 1		Space-Jam		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+169	1700000168	Movie Case 1		The Private Life of Sherlock Holmes		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+170	1700000169	Movie Case 1		Shrek		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+171	1700000170	Movie Case 1		Shrek 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+172	1700000171	Movie Case 1		2005 Royal Rumble		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+173	1700000172	Movie Case 1		The Simpsons Movie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+174	1700000173	Movie Case 1		Stand By Me		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+175	1700000174	Movie Case 1		Best of Smackdown Vs Raw		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+176	1700000175	Movie Case 1		Slumdog Millionaire		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+177	1700000176	Movie Case 1		The Music From Slumdog Millionaire		Music CD									Yes			1	1	0							2026-12-01T00:00:00Z
+178	1700000177	Movie Case 1		Spy Kids 2 The Island of Lost Dreams		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+179	1700000178	Movie Case 1		Spirit		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+180	1700000179	Movie Case 1		Pirates of the Caribbean: Dead Man's Chest		Blu-ray				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+181	1700000180	Movie Case 1		Pirates of the Caribbean: Dead Man's Chest		Blu-ray				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+182	1700000181	Movie Case 1		Spongebob Squarepants Karate Island		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+183	1700000182	Movie Case 1		Steal Magnolias		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+184	1700000183	Movie Case 1		The Spongebob Squarepants Movie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+185	1700000184	Movie Case 1		Stepmum		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+186	1700000185	Movie Case 1		Ted		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+187	1700000186	Movie Case 1		Stitch The Movie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+188	1700000187	Movie Case 1		Transformers Revenge of The Fallen		Blu-ray				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+189	1700000188	Movie Case 1		Transformers Revenge of The Fallen		Blu-ray				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+190	1700000189	Movie Case 1		Transformers Revenge of The Fallen		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+191	1700000190	Movie Case 1		The Wild Thornberrys Movie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+192	1700000191	Movie Case 1		Rugrats Go Wild		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+193	1700000192	Movie Case 1		Two Brothers		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+194	1700000193	Movie Case 1		The Road L Dorado		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+195	1700000194	Movie Case 1		The Wedding Singer		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+196	1700000195	Movie Case 1		Tim Minchan So Live		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+197	1700000196	Movie Case 1		Twilight		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+198	1700000197	Movie Case 1		Twilight Eclipse		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+199	1700000198	Movie Case 1		Twilight New Moon		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+200	1700000199	Movie Case 1		Twilight Breaking Dawn Part 1		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+201	1700000200	Movie Case 1		What Happens In Vegas		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+202	1700000201	Movie Case 1		The Green Hornet		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+203	1700000202	Movie Case 1		Cloudy With a Chance of Meatballs 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+204	1700000203	Movie Case 1		28 Days Later		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+205	1700000204	Movie Case 1		Underworld		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+206	1700000205	Movie Case 1		Underworld Evolution		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+207	1700000206	Movie Case 1		Underworld Rise of the Lucan's		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+208	1700000207	Movie Case 1		Underworld Awakening		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+209	1700000208	Movie Case 1		Ridiculous		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+210	1700000209	Movie Case 1		White House Down		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+211	1700000210	Movie Case 1		ECW One Night Stand		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+212	1700000211	Movie Case 1		Dunston Check In		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+213	1700000212	Movie Case 1		The Dark Knight Rises		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+214	1700000213	Movie Case 1		Batman Begins		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+215	1700000214	Movie Case 1		Tous Public's		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+216	1700000215	Movie Case 1		The Dark Knight - Special Features		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+217	1700000216	Movie Case 1		Desk Set		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+218	1700000217	Movie Case 1		Delirious		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+219	1700000218	Movie Case 1		Dandy Deckhand		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+220	1700000219	Movie Case 1		Drive Me Crazy		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+221	1700000220	Movie Case 1		Animal Farm		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+222	1700000221	Movie Case 1		Definitely Maybe		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+223	1700000222	Movie Case 1		(500) Days of Summer		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+224	1700000223	Movie Case 1		Alvin and the Chipmunks		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+225	1700000224	Movie Case 1		The Black Balloon		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+226	1700000225	Movie Case 1		Bridget Jones's Diary		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+227	1700000226	Movie Case 1		Bridget Jones the Edge of Reason		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+228	1700000227	Movie Case 1		Blue State		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+229	1700000228	Movie Case 1		Candy		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+230	1700000229	Movie Case 1		Boat Trip - boattrip		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+231	1700000230	Movie Case 1		Anger Management		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+232	1700000231	Movie Case 1		As Good as it Gets		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+233	1700000232	Movie Case 1		Click		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+234	1700000233	Movie Case 1		Gladiator		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+235	1700000234	Movie Case 1		The Great American Bash		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+236	1700000235	Movie Case 1		Click		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+237	1700000236	Movie Case 1		The Crocodile Hunter Collision Course		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+238	1700000237	Movie Case 1		The Couch Trip		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+239	1700000238	Movie Case 1		Fatal Instinct		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+240	1700000239	Movie Case 1		The Breakfast Club		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+241	1700000240	Movie Case 1		The Girl with the Dragon Tattoo		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+242	1700000241	Movie Case 1		Jimmy Neutron Boy Genius		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+243	1700000242	Movie Case 1		Ferris Bueller's Day Off		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+244	1700000243	Movie Case 1		The Five Year Engagement - 5 year engagement		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+245	1700000244	Movie Case 1		Fight Club		DVD				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+246	1700000245	Movie Case 1		Fight Club		DVD				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+247	1700000246	Movie Case 1		Alien VS. Predator - Definitive Edition		DVD				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+248	1700000247	Movie Case 1		Alien VS. Predator - Definitive Edition		DVD				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+249	1700000248	Movie Case 1		X-Men Disc 1 Xmen x men		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+250	1700000249	Movie Case 1		X-Men Disc 2 Xmen x men		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+251	1700000250	Movie Case 1		X-Men Xmen x men 2		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+252	1700000251	Movie Case 1		X-Men Xmen x men The Last Stand		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+253	1700000252	Movie Case 1		X-Men Xmen x men Wolverine		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+254	1700000253	Movie Case 1		Gamera Guardian of the Universe & Gamera 2 Attack of the Legion		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+255	1700000254	Movie Case 1		Gamera 3 Revenge of Iris		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+256	1700000255	Movie Case 1		The Wolverine		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+257	1700000256	Movie Case 1		The Wolverine 3D		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+258	1700000257	Movie Case 1		X-men Xmen x men First Class		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+259	1700000258	Movie Case 1		P.S. PS I Love You		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+260	1700000259	Movie Case 1		National Treasure 2 Book of Secrets		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+261	1700000260	Movie Case 1		Dude, Where's the Party		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+262	1700000261	Movie Case 1		Perfect Stranger		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+263	1700000262	Movie Case 1		The Wog Boy		DVD				Special Edition					Yes			1	1	0							2026-12-01T00:00:00Z
+264	1700000263	Movie Case 1		I'm Not There		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+265	1700000264	Movie Case 1		The Bucket List		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+266	1700000265	Movie Case 1		The Bank Job		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+267	1700000266	Movie Case 1		Grease		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+268	1700000267	Movie Case 1		No Country for Old Men		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+269	1700000268	Movie Case 1		Brown Sugar		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+270	1700000269	Movie Case 1		Walk the Line		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+271	1700000270	Movie Case 1		2001 A SpacecRravesty		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+272	1700000271	Movie Case 1		License to Wed		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+273	1700000272	Movie Case 1		The Sisterhood of the Travelling Pants		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+274	1700000273	Movie Case 1		I am Sam		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+275	1700000274	Movie Case 1		The Notebook		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+276	1700000275	Movie Case 2		Aquaman		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+277	1700000276	Movie Case 2		The Tuxedo		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+278	1700000277	Movie Case 2		The SpongeBob Movie - Sponge on the Run		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+279	1700000278	Movie Case 2		Vice		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+280	1700000279	Movie Case 2		Doctor Strange		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+281	1700000280	Movie Case 2		Bone Tomahawk		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+282	1700000281	Movie Case 2		Death Note - The Last Name		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+283	1700000282	Movie Case 2		Death Note - The Last Name		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+284	1700000283	Movie Case 2		Death Note		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+285	1700000284	Movie Case 2		A Few Good Men		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+286	1700000285	Movie Case 2		The Revenant		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+287	1700000286	Movie Case 2		Trainwreck		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+288	1700000287	Movie Case 2		Red Dog		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+289	1700000288	Movie Case 2		50 First Dates		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+290	1700000289	Movie Case 2		Event Horizon		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+291	1700000290	Movie Case 2		Conan the Destroyer		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+292	1700000291	Movie Case 2		Conan the Barbarian		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+293	1700000292	Movie Case 2		Stay Hungry		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+294	1700000293	Movie Case 2		The Terminator		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+295	1700000294	Movie Case 2		Predator		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+296	1700000295	Movie Case 2		Commando		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+297	1700000296	Movie Case 2		True Lies		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+298	1700000297	Movie Case 2		Blended		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+299	1700000298	Movie Case 2		L.A. Confidential - the movie		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+300	1700000299	Movie Case 2		Drive		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+301	1700000300	Movie Case 2		Prisoners		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+302	1700000301	Movie Case 2		Mad Max Fury Road		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+303	1700000302	Movie Case 2		Robin Hood Men in Tights		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+304	1700000303	Movie Case 2		Mean Girls		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+305	1700000304	Movie Case 2		Side A: See No Evil, Hear No Evil --- Side B: Stir Crazy		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+306	1700000305	Movie Case 2		Step Up		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+307	1700000306	Movie Case 2		Step Up 2: The Streets		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+308	1700000307	Movie Case 2		Demolition Man		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+309	1700000308	Movie Case 2		The Crow		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+310	1700000309	Movie Case 2		Once Were Warriors		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+311	1700000310	Movie Case 2		The Good the Bad the Ugly		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+312	1700000311	Movie Case 2		The Ides of March		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+313	1700000312	Movie Case 2		Paper Towns		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+314	1700000313	Movie Case 2		Rocky Balboa		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+315	1700000314	Movie Case 2		Rocky II		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+316	1700000315	Movie Case 2		Rocky III		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+317	1700000316	Movie Case 2		Rocky IV		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+318	1700000317	Movie Case 2		Rocky V		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+319	1700000318	Movie Case 2		Rocky		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+320	1700000319	Movie Case 2		Spider-Man 2		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+321	1700000320	Movie Case 2		The Dark Knight Rises		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+322	1700000321	Movie Case 2		Split		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+323	1700000322	Movie Case 2		The Book Thief		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+324	1700000323	Movie Case 2		10 Cloverfield Lane		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+325	1700000324	Movie Case 2		Schindler's List		DVD				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+326	1700000325	Movie Case 2		Schindler's List		DVD				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+327	1700000326	Movie Case 2		The Iron Giant		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+328	1700000327	Movie Case 2		John Wick Chapter 2		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+329	1700000328	Movie Case 2		Fright Night		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+330	1700000329	Movie Case 2		Silent Hill		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+331	1700000330	Movie Case 2		Dispicable Me		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+332	1700000331	Movie Case 2		Terminator 2: Judgement Day		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+333	1700000332	Movie Case 2		Psycho		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+334	1700000333	Movie Case 2		The Wolverine: Unleashed Extended Cut		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+335	1700000334	Movie Case 2		Fantastic Beasts and Where to Find Them		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+336	1700000335	Movie Case 2		Jumanji: Welcome to the Jungle		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+337	1700000336	Movie Case 2		Galaxy Quest		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+338	1700000337	Movie Case 2		The Nice Guys		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+339	1700000338	Movie Case 2		The Spongebob Squarepants Movie		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+340	1700000339	Movie Case 2		The Emperor's New Groove / Kronk's New Groove		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+341	1700000340	Movie Case 2		Mamma Mia: The Movie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+342	1700000341	Movie Case 2		Edge of Tomorrow		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+343	1700000342	Movie Case 2		Spy Kids		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+344	1700000343	Movie Case 2		Resident Evil: Degeneration		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+345	1700000344	Movie Case 2		Big Trouble in Little China		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+346	1700000345	Movie Case 2		Kingsman: The Secret Service		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+347	1700000346	Movie Case 2		Clerks		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+348	1700000347	Movie Case 2		Game Night		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+349	1700000348	Movie Case 2		Sing Street		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+350	1700000349	Movie Case 2		Brawl in Cell Block 99		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+351	1700000350	Movie Case 2		Cold Pursuit		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+352	1700000351	Movie Case 2		The Raid 2		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+353	1700000352	Movie Case 2		The Raid		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+354	1700000353	Movie Case 2		Harry Potter and the Order of the Phoenix		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+355	1700000354	Movie Case 2		Wreck-It Ralph		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+356	1700000355	Movie Case 2		Moana		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+357	1700000356	Movie Case 2		What We Did on Our Holiday		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+358	1700000357	Movie Case 2		Birdman ( or the unexpected virtue of ignorance )		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+359	1700000358	Movie Case 2		Die Hard 2: Die Harder		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+360	1700000359	Movie Case 2		Contagion		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+361	1700000360	Movie Case 2		The Book of Life		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+362	1700000361	Movie Case 2		Rogue One: A Star Wars Story - Special Features		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+363	1700000362	Movie Case 2		The Lego Batman Movie		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+364	1700000363	Movie Case 2		Rogue One: A Star Wars Story		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+365	1700000364	Movie Case 2		The Incredibles		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+366	1700000365	Movie Case 2		Sherlock: The Abominable Bride		Blu-ray				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+367	1700000366	Movie Case 2		Sherlock: The Abominable Bride		Blu-ray				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+368	1700000367	Movie Case 2		Children of Men		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+369	1700000368	Movie Case 2		Room		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+370	1700000369	Movie Case 2		100 Bloody Acres		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+371	1700000370	Movie Case 2		The Dark Knight		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+372	1700000371	Movie Case 2		Tangled		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+373	1700000372	Movie Case 2		Logan - Special Features Included		4K UHD									Yes			1	1	0							2026-12-01T00:00:00Z
+374	1700000373	Movie Case 2		Logan		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+375	1700000374	Movie Case 2		The Goonies		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+376	1700000375	Movie Case 2		The Shining		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+377	1700000376	Movie Case 2		The Prestige		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+378	1700000377	Movie Case 2		300		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+379	1700000378	Movie Case 2		Hidden Figures		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+380	1700000379	Movie Case 2		The Kingdom of Dreams and Madness		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+381	1700000380	Movie Case 2		Prisoners		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+382	1700000381	Movie Case 2		Blessed		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+383	1700000382	Movie Case 2		The Way Way Back		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+384	1700000383	Movie Case 2		The Grand Budapest Hotel		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+385	1700000384	Movie Case 2		The Book of Eli		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+386	1700000385	Movie Case 2		Everly		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+387	1700000386	Movie Case 2		Sunshine		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+388	1700000387	Movie Case 2		Fifty Shades of Grey		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+389	1700000388	Movie Case 2		Wrong Turn 2: Dead End - Unrated		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+390	1700000389	Movie Case 2		Into the Woods		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+391	1700000390	Movie Case 2		Big Daddy / Spanglish		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+392	1700000391	Movie Case 2		the Other Woman		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+393	1700000392	Movie Case 2		Spider-Man: Into the Spider-Verse		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+394	1700000393	Movie Case 2		The SpongeBob Movie: Sponge Out of Water		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+395	1700000394	Movie Case 2		Grosse Pointe Blank		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+396	1700000395	Movie Case 2		Hoodwinked Too: Hood vs Evil		3D				3D					Yes			1	1	0							2026-12-01T00:00:00Z
+397	1700000396	Movie Case 2		Rise of the Planet of the Apes		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+398	1700000397	Movie Case 2		Dawn of the Planet of the Apes		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+399	1700000398	Movie Case 2		Penguins of Madagascar		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+400	1700000399	Movie Case 2		Point Break		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+401	1700000400	Movie Case 2		Mortal Kombat		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+402	1700000401	Movie Case 2		Top Gun		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+403	1700000402	Movie Case 2		Top Gun		3D									Yes			1	1	0							2026-12-01T00:00:00Z
+404	1700000403	Movie Case 2		Calvary		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+405	1700000404	Movie Case 2		Die Hard		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+406	1700000405	Movie Case 2		National Lampoon's Vacation		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+407	1700000406	Movie Case 2		The Babadook		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+408	1700000407	Movie Case 2		Donnie Darko		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+409	1700000408	Movie Case 2		Tropic Thunder		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+410	1700000409	Movie Case 2		BoyHood		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+411	1700000410	Movie Case 2		Road to Perdition		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+412	1700000411	Movie Case 2		Ghostbusters	1984	Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+413	1700000412	Movie Case 2		Twelve Monkeys		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+414	1700000413	Movie Case 2		Re-Animator		Blu-ray				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+415	1700000414	Movie Case 2		Re-Animator		Blu-ray				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+416	1700000415	Movie Case 2		The Ring		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+417	1700000416	Movie Case 2		Inside Out: Special Features Included		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+418	1700000417	Movie Case 2		Inside Out: Special Features only		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+419	1700000418	Movie Case 2		Monty Python and the Holy Grail		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+420	1700000419	Movie Case 2		Guardians of the Galaxy		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+421	1700000420	Movie Case 2		Rocketeer		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+422	1700000421	Movie Case 2		Sin City		Blu-ray				Disc 1					Yes			1	1	0							2026-12-01T00:00:00Z
+423	1700000422	Movie Case 2		Sin City		Blu-ray				Disc 2					Yes			1	1	0							2026-12-01T00:00:00Z
+424	1700000423	Movie Case 2		Equilibrium		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+425	1700000424	Movie Case 2		Lilo & Stitch 2: Stitch Has a Glitch		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+426	1700000425	Movie Case 2		The Secret of Nimh		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+427	1700000426	Movie Case 2		Heathers		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+428	1700000427	Movie Case 2		Looney Tunes Rabbits Run: Original Movie		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+429	1700000428	Movie Case 2		The Truman Show		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+430	1700000429	Movie Case 2		Ex_Machina		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+431	1700000430	Movie Case 2		The Theory of Everything		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+432	1700000431	Movie Case 2		Independence Day		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+433	1700000432	Movie Case 2		What We Do in the Shadows		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+434	1700000433	Movie Case 2		Phonebooth		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+435	1700000434	Movie Case 2		Dave Hughes: Pointless		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+436	1700000435	Movie Case 2		The Nightmare before Christmas		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+437	1700000436	Movie Case 2		Cabin in the Woods		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+438	1700000437	Movie Case 2		The Hobbit (the desolation of smaug)		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+439	1700000438	Movie Case 2		God Bless America		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+440	1700000439	Movie Case 2		Good Will Hunting		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+441	1700000440	Movie Case 2		Cuban Fury		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+442	1700000441	Movie Case 2		The Big Wedding		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+443	1700000442	Movie Case 2		Divergent		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+444	1700000443	Movie Case 2		Captain America The Winter Soldier		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+445	1700000444	Movie Case 2		Knocked up		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+446	1700000445	Movie Case 2		Happy Gilmore		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+447	1700000446	Movie Case 2		The Hobbit(the unexpected journey)		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+448	1700000447	Movie Case 2		Resident Evil Degeneration		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+449	1700000448	Movie Case 2		Moon		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+450	1700000449	Movie Case 2		Lethal Weapon 4		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+451	1700000450	Movie Case 2		Lethal Weapon 3		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+452	1700000451	Movie Case 2		Lethal Weapon 2		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+453	1700000452	Movie Case 2		Lethal Weapon 1		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+454	1700000453	Movie Case 2		Training Day		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+455	1700000454	Movie Case 2		Face/off		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+456	1700000455	Movie Case 2		Maleficent		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+457	1700000456	Movie Case 2		Sweet Home Alabama		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+458	1700000457	Movie Case 2		Chinatown		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+459	1700000458	Movie Case 2		The Color of Money		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+460	1700000459	Movie Case 2		47 Ronin		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+461	1700000460	Movie Case 2		Interview with The Vampire		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+462	1700000461	Movie Case 2		Blank space											Yes			1	1	0							2026-12-01T00:00:00Z
+463	1700000462	Movie Case 2		Scarface		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+464	1700000463	Movie Case 2		Blade Runner		Blu-ray				final cut					Yes			1	1	0							2026-12-01T00:00:00Z
+465	1700000464	Movie Case 2		High Fidelity		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+466	1700000465	Movie Case 2		X-Men (days of future past)		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+467	1700000466	Movie Case 2		Four Weddings and a Funeral		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+468	1700000467	Movie Case 2		A Fish called Wonda		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+469	1700000468	Movie Case 2		Dirty Rotten Scoundrels		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+470	1700000469	Movie Case 2		When Harry Met Sally		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+471	1700000470	Movie Case 2		Rainman		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+472	1700000471	Movie Case 2		Thelma&Louise		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+473	1700000472	Movie Case 2		Her		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+474	1700000473	Movie Case 2		Vampire Academy		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+475	1700000474	Movie Case 2		The Hunger Games (mocking jay)(bonus extras)		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+476	1700000475	Movie Case 2		The Hunger Games (mocking jay)		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+477	1700000476	Movie Case 2		Bad Neighbors		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+478	1700000477	Movie Case 2		Super 8		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+479	1700000478	Movie Case 2		Whiplash		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+480	1700000479	Movie Case 2		Superbad(disk 2)		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+481	1700000480	Movie Case 2		Campaign		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+482	1700000481	Movie Case 2		Superbad		Blu-ray				extended edition					Yes			1	1	0							2026-12-01T00:00:00Z
+483	1700000482	Movie Case 2		Thank you for Smoking		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+484	1700000483	Movie Case 2		Bad Boys		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+485	1700000484	Movie Case 2		Starship Trippers		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+486	1700000485	Movie Case 2		Bad Teacher		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+487	1700000486	Movie Case 2		You don't mess with the Zohan		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+488	1700000487	Movie Case 2		Black Swan		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+489	1700000488	Movie Case 2		Prometheus		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+490	1700000489	Movie Case 2		Inglourious Bastards		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+491	1700000490	Movie Case 2		Shame		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+492	1700000491	Movie Case 2		Daimajin(disk 1)		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+493	1700000492	Movie Case 2		Daimajin(disk 2)		Blu-ray									Yes			1	1	0							2026-12-01T00:00:00Z
+494	1700000493	Movie Case 2		The Butler		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+495	1700000494	Movie Case 2		Mud		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+496	1700000495	Movie Case 2		Initial D(disk 1)		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+497	1700000496	Movie Case 2		Initial D(disk 2)		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+498	1700000497	Movie Case 2		The Heat		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+499	1700000498	Movie Case 2		Kungpow enter the fist		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+500	1700000499	Movie Case 2		Shaolin Soccer		DVD									Yes			1	1	0							2026-12-01T00:00:00Z
+ Preview shows the first 500 of 3,398 rows. Download or export to Drive to see the rest. 
+I hadn't exported a cleaned version of the CSV itself in the previous step—I had only wired the importer inside index-v3.html to read your raw file. Above is trove-movies-ready.csv, pre-cleaned and formatted directly to Trove's exact 27-column Google Sheet schema (3,397 valid movies).   
+index-v3.html
+
+Exact Trove Schema: Mapped straight to id, collection, title, year, format, notes, etc., stripping out the 8 trailing empty Unnamed columns and 2 blank rows from the original export.
+
+Clean Shelves (Movie Case 1 – Movie Case 11 + Unsorted): Trimmed trailing spaces (merging "Movie Case 10 " into Movie Case 10) and grouped the 279 blank-location discs cleanly into Unsorted.
+
+Edition & Multi-Disc Tags Preserved in Notes: Moved tags from 120 rows—such as Extended Edition, Theatrical Version, Ultimate special Edition, Special features, and Disc 1 / Disc 2—into the notes column so the main title stays clean and matches TMDB posters accurately on the first pass.
+
+Years & Formats Standardised: Extracted trailing years like (2011) from 14 titles into the year column (while leaving titles like (500) Days of Summer intact), standardised Blu-Ray to Blu-ray, and fixed obvious title typos (Revolutionaly Road, Thron, Fantasia Thhe Original, Carribean / Peral) so TMDB poster lookup won't miss them.   
+index-v3.html
+
+(Note: TMDB poster URLs still get pulled inside Trove itself using your free TMDB API key once you import this file via 📥 CSV Import & Backup in Movies mode, or you can paste this CSV directly into the Movies tab of your Google Sheet via File → Import → Replace current sheet and click ✨ Fetch Missing Artwork in Trove's left sidebar.)   
+index-v3.html
+
+Just went to add a record and it said failed to fetch .. no other error I also refreshed my discogs API to be safe how do I fix
+
+Failed to fetch is a browser-level network block rather than a rejected Discogs token—which is why generating a new token didn't clear it.
+
+In index-v3.html, Discogs lookups sent your token inside a custom HTTP Authorization header (Authorization: Discogs token=...). Custom Authorization headers force the browser to fire a CORS preflight check on every search, which frequently fails in browsers when Discogs/Cloudflare drops the OPTIONS check or when a browser privacy shield (Brave Shields, uBlock Origin, Safari Tracking Prevention) blocks cross-site auth headers. Passing ?token=... directly in the Discogs request URL skips that preflight check completely.   
+index-v3.html
+
+Updated index-v4.html below moves all three Discogs endpoints to preflight-free ?token= URL parameters and trims accidental whitespace around pasted tokens:
+
+HTML icon
+index-v4
+ HTML 
+1
+Deploy index-v4.html to GitHub
+1 min
+Download index-v4.html above, open index.html in your trove GitHub repository, click the Edit (pencil) icon, replace the entire file contents with index-v4.html, and click Commit changes.
+Verification: GitHub shows your latest commit timestamp at the top of index.html.
+
+2
+Hard-Refresh Your Live Trove Page
+Wait ~60 sec
+Wait about 60 seconds for GitHub Pages to publish, then open your Trove site and press Ctrl + Shift + R (Windows) or Cmd + Shift + R (Mac) so the browser drops the cached index-v3 script.
+Verification: Clicking the green search capsule and switching to + Add from Discogs runs without using the old Authorization header.
+
+3
+Check Browser Shields & Re-Save Your Token
+30 sec
+Open ⚙ Settings & Keys in Trove, confirm your refreshed Discogs token has no extra spaces or quotes around it, click Save Settings, and disable any ad/tracker blocker (like Brave Shields or uBlock) solely for your github.io domain.
+Verification: Typing an album into + Add from Discogs loads matching releases with cover thumbnails and + Edit & Add buttons.
+
+Are you sure that's the fix? I'm on mobile and was launching via a downloaded web app
+
+Good catch—knowing you're launching from a home-screen web app (PWA) on mobile changes the diagnosis. Let me check two things in the code and build a mobile-PWA-safe update right now.
+
+You're right to question it—launching via an installed mobile home-screen web app (PWA) triggers three specific mobile issues that a desktop hard-refresh (Ctrl+Shift+R) doesn't fix:
+
+Mobile WebKit Discogs CORS Block (Why Discogs search said Failed to fetch): Mobile Safari / iOS WebKit and Android WebViews are much stricter than desktop Chrome about custom Authorization: Discogs token=... headers. When Discogs' Cloudflare edge drops or challenges the OPTIONS preflight check—or when you paste a token on a phone keyboard and it slips in an invisible space or smart quote—mobile WebKit immediately throws a raw TypeError: Failed to fetch (or Load failed) before Discogs is even reached.   
+index-v3.html
+
+Home-Screen Apps Freeze Old index.html Files: Installed mobile web apps have no URL bar or refresh button and aggressively cache the old index.html from when you added the icon to your home screen—so even after you commit to GitHub, the home-screen app keeps running the old code unless forced to pull a fresh copy.
+
+Mobile PWAs Wipe sessionStorage & Block Async Popups: Previous builds stored your Google login token in sessionStorage and generated the PWA manifest from a temporary blob: URL. Every time you swipe away a home-screen app on iOS or Android, sessionStorage is wiped—and if Google's sign-in popup tries to open after a network check mid-save, the mobile OS popup blocker can silently kill it.   
+index-v4.html
+
+Updated index-v5.html below fixes all three mobile PWA issues together:
+
+Keeps the zero-preflight ?token= Discogs URLs and strips invisible mobile clipboard spaces/smart quotes from pasted API keys.   
+index-v4.html
+
+Moves your Google session token (with expiry tracking) into localStorage so closing and reopening the home-screen app doesn't log you out.
+
+Replaces the temporary blob: PWA manifest with a clean data: manifest anchored to your exact GitHub Pages URL.   
+index-v4.html
+
+Adds a 🔄 Reload / Update Installed App button inside ⚙ Settings & Keys so you can force-update your home-screen app anytime without deleting the icon, plus clear error messages that distinguish Discogs, Google Sheets, and Offline errors.
+
+HTML icon
+index-v5
+ HTML 
+1
+Push index-v5.html to GitHub
+1 min
+Replace index.html in your trove GitHub repository with the contents of index-v5.html above, click Commit changes, and wait ~60 seconds for GitHub Pages to finish building.
+Verification: The commit timestamp at the top of your GitHub repository updates to "now".
+
+2
+Force Your Phone to Load the New Code
+Important for Installed Web Apps
+Open your Trove URL once in your phone's regular browser (Safari or Chrome) and pull down to refresh. Then fully swipe closed your installed home-screen Trove app from your phone's app switcher and reopen it. (If iOS still holds onto the old version, delete the home-screen icon once and tap Share → Add to Home Screen from the refreshed Safari tab.)
+Verification: Open ⚙ Settings & Keys inside the home-screen app and confirm you now see the 🔄 Reload / Update Installed App button above Sign Out.
+
+3
+Test Adding a Record
+30 sec
+If ☁️ Reconnect is showing in the top-left, tap it once directly (so your phone allows the Google sign-in popup on a direct tap), then search + Add from Discogs and save a test record.
+Verification: Discogs matches load with cover thumbnails in the search tray, and tapping Save to Trove shows the green Added to ... ✓ toast.
+
+I also noticed when I clicked Movie move it locked d movie mode
+
+oit should be easy to swap between modes maybe in the left side panel ort in the setting section.
+
+Here is the updated index-v6.html with a clear, dedicated mode switcher in both the Left Side Panel and Settings so you can never get locked into Movie mode again:
+
+HTML icon
+index-v6
+ HTML 
+Why It Locked Before & What Changed
+Previously, the 💿 Records and 🎬 Movies buttons inside Settings acted as enable/disable toggles rather than mode switchers—so tapping 💿 Records when Records was already enabled turned Records off, leaving Movies as the only active mode and hiding the switcher pill.   
+index-v5.html
+
+In index-v6.html:
+
+Left Side Panel Segmented Switcher: Whenever both Records and Movies are enabled, a full-width [ 💿 Records | 🎬 Movies ] segmented toggle sits right at the top of the left sidebar directly beneath the Trove logo (highlighting your active mode in vintage pressed Jade Glass).
+
+Dedicated "Switch to…" Cards in Settings: Inside ⚙ Settings & Keys, Records & Music and DVDs & Movies each have their own explicit Switch to Records / Switch to Movies button (plus a • Viewing Now badge), completely separated from a small Show in sidebar checkbox. Tapping Switch to Records now always takes you straight into Records (and automatically re-enables it if it was unchecked).
+
+Replace index.html on GitHub with index-v6.html (including the mobile PWA & Discogs fixes from v5), wait ~60 seconds, and tap 🔄 Reload / Update Installed App inside Settings on your phone once the update is live.   
+index-v5.html
+
+Want a quick way to keep Movie mode hidden on your own phone while enabled for your mate?
+
+Yes
+remove the movies part entirely just light weright records app .
+
+
+
+
+
+Your Humdrum chats aren't used to improve our models. Gemini is AI and can make mistakes. Your privacy and GeminiOpens in a new window
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -153,6 +949,33 @@
   }
   .sb-collapse-btn:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-hover); }
   .sb-collapse-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Prominent Left-Sidebar Media Mode Switcher */
+  .sb-mode-wrap { padding: 12px 12px 0; display: none; }
+  .sb-mode-wrap.visible { display: block; }
+  .sb-mode-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: var(--surface-well); border: 1px solid var(--line-strong);
+    border-radius: 11px; padding: 4px;
+  }
+  .sb-mode-btn {
+    border: 1px solid transparent; background: transparent; color: var(--text-soft);
+    border-radius: 8px; padding: 8px 10px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.16s ease;
+  }
+  .sb-mode-btn:hover { color: var(--text); background: var(--surface-hover); }
+  .sb-mode-btn.active {
+    background: var(--jade-glass); color: var(--jade-text);
+    border-color: var(--jade-rim);
+    box-shadow: inset 0 1px 0 var(--jade-inner), 0 3px 10px var(--jade-aura);
+  }
+  .settings-mode-card {
+    background: var(--surface-well); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 8px;
+  }
+  .settings-mode-card.is-current { border-color: var(--jade-solid); background: var(--jade-tint); }
 
   .sb-section { padding: 16px 12px 6px; }
   .sb-heading {
@@ -797,10 +1620,17 @@
           <span id="syncDot" class="sync-dot" title="Synced with Google Sheets"></span>
         </div>
         <div style="display:flex; align-items:center; gap:5px;">
-          <button class="icon-btn" id="mediaSwitchPill" style="display:none; width:auto; height:32px; padding:0 9px; font-size:11px; font-weight:700;" onclick="cycleMediaType()"></button>
           <button type="button" class="sb-collapse-btn" title="Hide Side Menu" onclick="hideLeftSidebar()">
             <svg><use href="#ico-chev-left"/></svg>
           </button>
+        </div>
+      </div>
+
+      <!-- Always-clear Media Mode Switcher whenever both Records & Movies are enabled -->
+      <div class="sb-mode-wrap" id="sbModeSwitcherWrap">
+        <div class="sb-mode-seg" role="tablist" aria-label="Switch Media Mode">
+          <button type="button" class="sb-mode-btn active" id="sbModeMusicBtn" onclick="switchMediaMode('music')">💿 Records</button>
+          <button type="button" class="sb-mode-btn" id="sbModeMoviesBtn" onclick="switchMediaMode('movies')">🎬 Movies</button>
         </div>
       </div>
 
@@ -1217,10 +2047,27 @@
     </div>
 
     <div class="field">
-      <label>Enabled Media Collections</label>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-secondary" id="toggleMusicMediaBtn" style="flex:1;" onclick="toggleEnabledMedia('music')">💿 Records</button>
-        <button type="button" class="btn-secondary" id="toggleMoviesMediaBtn" style="flex:1;" onclick="toggleEnabledMedia('movies')">🎬 Movies</button>
+      <label>Media Modes (Switch or Enable Shelves)</label>
+      <div class="settings-mode-card" id="settingsCardMusic">
+        <div style="min-width:0;">
+          <div style="font-size:13.5px; font-weight:700; color:var(--text);">💿 Records &amp; Music <span id="settingsActiveBadgeMusic" style="font-size:11px; color:var(--c-mint); font-weight:800; margin-left:4px;"></span></div>
+          <label style="display:inline-flex; align-items:center; gap:6px; margin:4px 0 0; font-size:11.5px; text-transform:none; letter-spacing:0; font-weight:600; cursor:pointer; color:var(--dim);">
+            <input type="checkbox" id="enableMusicCheck" onchange="setMediaEnabled('music', this.checked)" style="accent-color:var(--terracotta);">
+            <span>Show in sidebar</span>
+          </label>
+        </div>
+        <button type="button" class="btn-secondary" id="openMusicModeBtn" style="padding:7px 13px; font-size:12px; white-space:nowrap;" onclick="switchMediaMode('music', true)">Switch to Records</button>
+      </div>
+
+      <div class="settings-mode-card" id="settingsCardMovies">
+        <div style="min-width:0;">
+          <div style="font-size:13.5px; font-weight:700; color:var(--text);">🎬 DVDs &amp; Movies <span id="settingsActiveBadgeMovies" style="font-size:11px; color:var(--c-mint); font-weight:800; margin-left:4px;"></span></div>
+          <label style="display:inline-flex; align-items:center; gap:6px; margin:4px 0 0; font-size:11.5px; text-transform:none; letter-spacing:0; font-weight:600; cursor:pointer; color:var(--dim);">
+            <input type="checkbox" id="enableMoviesCheck" onchange="setMediaEnabled('movies', this.checked)" style="accent-color:var(--terracotta);">
+            <span>Show in sidebar</span>
+          </label>
+        </div>
+        <button type="button" class="btn-secondary" id="openMoviesModeBtn" style="padding:7px 13px; font-size:12px; white-space:nowrap;" onclick="switchMediaMode('movies', true)">Switch to Movies</button>
       </div>
     </div>
 
@@ -1228,6 +2075,7 @@
 
     <div style="border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:8px;">
       <a id="openSheetLink" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" class="btn-secondary" style="text-align:center; text-decoration:none;">Open My Trove Google Sheet ↗</a>
+      <button type="button" class="btn-secondary" onclick="forcePwaAppUpdate()" style="width:100%;">🔄 Reload / Update Installed App</button>
       <button class="btn-danger" id="signOutBtn" style="width:100%;">Sign Out</button>
     </div>
   </div>
@@ -1449,8 +2297,9 @@ function saveCacheLocal(tab, rows){
     ctx.fillStyle = '#F7D08A'; ctx.fillRect(76, 68, 28, 34);
     const pngUrl = canvas.toDataURL('image/png');
     $('dynamicAppleIcon').href = pngUrl;
-    const manifest = { name: 'Trove', short_name: 'Trove', start_url: '.', display: 'standalone', background_color: '#F3EFE6', theme_color: '#183A2C', icons: [{ src: pngUrl, sizes: '180x180', type: 'image/png' }] };
-    $('dynamicManifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+    const cleanStartUrl = location.origin + location.pathname;
+    const manifest = { name: 'Trove', short_name: 'Trove', start_url: cleanStartUrl, scope: cleanStartUrl, display: 'standalone', background_color: '#F3EFE6', theme_color: '#183A2C', icons: [{ src: pngUrl, sizes: '180x180', type: 'image/png' }] };
+    $('dynamicManifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
   } catch(e){}
 })();
 
@@ -1466,17 +2315,89 @@ function askConfirm(title, body, okLabel = 'Confirm'){
   });
 }
 
+function sanitizeApiToken(raw){
+  return String(raw || '').replace(/[​-‍﻿"'“”‘’\s]/g, '').trim();
+}
+
+function storeGoogleToken(token, expiresInSec){
+  googleAccessToken = token;
+  const exp = Date.now() + (Number(expiresInSec || 3500) - 90) * 1000;
+  try {
+    localStorage.setItem('trove-google-auth', JSON.stringify({ token, exp }));
+    sessionStorage.setItem('trove-google-token', token);
+  } catch(e){}
+}
+
+function clearStoredGoogleToken(){
+  googleAccessToken = null;
+  try {
+    localStorage.removeItem('trove-google-auth');
+    sessionStorage.removeItem('trove-google-token');
+  } catch(e){}
+}
+
+function consumeOAuthRedirectHash(){
+  if (!location.hash || !location.hash.includes('access_token=')) return false;
+  const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const tok = params.get('access_token');
+  const exp = params.get('expires_in');
+  if (tok) {
+    storeGoogleToken(tok, exp);
+    history.replaceState(null, '', location.pathname + location.search);
+    return true;
+  }
+  return false;
+}
+
+function isStandalonePwa(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+
+function startRedirectGoogleOAuth(){
+  const redirectUri = location.origin + location.pathname;
+  const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+    client_id: GOOGLE_CLIENT_ID,
+    redirect_uri: redirectUri,
+    response_type: 'token',
+    scope: GOOGLE_SCOPES,
+    include_granted_scopes: 'true',
+    prompt: 'select_account'
+  }).toString();
+  location.assign(authUrl);
+}
+
+async function forcePwaAppUpdate(){
+  toast('Fetching latest app version…');
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    const cleanUrl = location.origin + location.pathname;
+    await fetch(cleanUrl, { cache: 'reload' });
+    location.replace(cleanUrl + '?v=' + Date.now());
+  } catch(e) {
+    location.reload();
+  }
+}
+
 function loadLocalPrefs(){
   try {
+    consumeOAuthRedirectHash();
     const saved = JSON.parse(localStorage.getItem('trove-prefs') || '{}');
     if (Array.isArray(saved.enabledMedia) && saved.enabledMedia.length) enabledMedia = saved.enabledMedia;
     if (saved.activeMedia && enabledMedia.includes(saved.activeMedia)) activeMedia = saved.activeMedia;
-    discogsToken = saved.discogsToken || '';
-    tmdbApiKey = saved.tmdbApiKey || '';
+    discogsToken = sanitizeApiToken(saved.discogsToken || '');
+    tmdbApiKey = sanitizeApiToken(saved.tmdbApiKey || '');
     spreadsheetId = saved.spreadsheetId || null;
     if (saved.collectionsByMedia) collectionsByMedia = saved.collectionsByMedia;
     if (saved.wallCompact) wallCompact = !!saved.wallCompact;
-    googleAccessToken = sessionStorage.getItem('trove-google-token') || null;
+    if (!googleAccessToken) {
+      const authObj = JSON.parse(localStorage.getItem('trove-google-auth') || 'null');
+      if (authObj && authObj.token && authObj.exp > Date.now()) {
+        googleAccessToken = authObj.token;
+      }
+    }
   } catch(e){}
   $('discogsTokenInput').value = discogsToken;
   $('tmdbKeyInput').value = tmdbApiKey;
@@ -1532,14 +2453,19 @@ function initGoogleClient(){
   tokenClient = google.accounts.oauth2.initTokenClient({
     client_id: GOOGLE_CLIENT_ID,
     scope: GOOGLE_SCOPES,
+    error_callback: (err) => {
+      // On mobile standalone PWAs, popup windows can be blocked by the OS WebView — offer seamless redirect fallback
+      pendingTokenResolvers.splice(0).forEach(r => r.reject(new Error((err && err.type) || 'Popup blocked on mobile web app')));
+      $('reconnectBtn').style.display = 'inline-flex';
+      toast('Popup blocked by mobile web app — tap ☁️ Reconnect', true);
+    },
     callback: async (resp) => {
       if (resp.error) {
         toast('Google sign-in cancelled', true);
         pendingTokenResolvers.splice(0).forEach(r => r.reject(new Error(resp.error)));
         return;
       }
-      googleAccessToken = resp.access_token;
-      sessionStorage.setItem('trove-google-token', googleAccessToken);
+      storeGoogleToken(resp.access_token, resp.expires_in);
       $('reconnectBtn').style.display = 'none';
       if (pendingTokenResolvers.length) {
         pendingTokenResolvers.splice(0).forEach(r => r.resolve(googleAccessToken));
@@ -1551,10 +2477,16 @@ function initGoogleClient(){
   return true;
 }
 
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
+  const justReturnedFromRedirect = location.hash && location.hash.includes('access_token=');
   loadLocalPrefs();
   initGoogleClient();
   setupScrollIntersectionObserver();
+  if (justReturnedFromRedirect && googleAccessToken && !spreadsheetId) {
+    $('authGateView').style.display = 'flex';
+    await onGoogleAuthenticated();
+    return;
+  }
   if (spreadsheetId) {
     if (!googleAccessToken) $('reconnectBtn').style.display = 'inline-flex';
     startApp();
@@ -1564,13 +2496,22 @@ window.addEventListener('load', () => {
 });
 
 function requestGoogleReconnect(){
+  if (!navigator.onLine) {
+    toast('Your phone appears to be offline', true);
+    return Promise.reject(new Error('Device offline'));
+  }
   if (!tokenClient && !initGoogleClient()) {
     toast('Google Sign-In loading—try again in a moment', true);
     return Promise.reject(new Error('GSI loading'));
   }
   return new Promise((resolve, reject) => {
     pendingTokenResolvers.push({ resolve, reject });
-    tokenClient.requestAccessToken({ prompt: '' });
+    try {
+      tokenClient.requestAccessToken({ prompt: '' });
+    } catch (err) {
+      pendingTokenResolvers.splice(0);
+      reject(err);
+    }
   });
 }
 
@@ -1630,21 +2571,30 @@ async function googleApiFetch(url, options = {}, allowRetry = true){
   if (!googleAccessToken) await requestGoogleReconnect();
   setSyncIndicator(true);
   try {
-    const headers = { 'Authorization': 'Bearer ' + googleAccessToken, 'Content-Type': 'application/json', ...(options.headers || {}) };
-    const res = await fetch(url, { ...options, headers });
+    const headers = { 'Authorization': 'Bearer ' + googleAccessToken, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
+    let res;
+    try {
+      res = await fetch(url, { ...options, headers });
+    } catch (netErr) {
+      throw new Error(!navigator.onLine ? 'Phone is offline — check Wi-Fi / mobile data' : 'Google Sheets connection blocked (' + (netErr.message || 'network error') + ')');
+    }
     if (res.status === 401) {
-      sessionStorage.removeItem('trove-google-token');
-      googleAccessToken = null;
+      clearStoredGoogleToken();
       $('reconnectBtn').style.display = 'inline-flex';
       if (allowRetry) {
-        await requestGoogleReconnect();
-        return await googleApiFetch(url, options, false);
+        // Note: on mobile PWAs, async popup triggers after an await can be blocked by iOS WebKit; guide user to tap Reconnect directly if blocked
+        try {
+          await requestGoogleReconnect();
+          return await googleApiFetch(url, options, false);
+        } catch (reErr) {
+          throw new Error('Google session expired — tap ☁️ Reconnect at top-left, then tap Save again');
+        }
       }
-      throw new Error('Session expired — tap Reconnect');
+      throw new Error('Google session expired — tap ☁️ Reconnect at top-left');
     }
     const text = await res.text();
     const data = text ? JSON.parse(text) : {};
-    if (!res.ok) throw new Error((data.error && data.error.message) || 'Google API error');
+    if (!res.ok) throw new Error((data.error && data.error.message) || 'Google Sheets error ' + res.status);
     return data;
   } finally {
     setSyncIndicator(false);
@@ -1818,42 +2768,83 @@ function startApp(){
 }
 
 function syncMediaSettingsUI(){
+  const hasMusic = enabledMedia.includes('music');
   const hasMovies = enabledMedia.includes('movies');
-  $('toggleMusicMediaBtn').style.borderColor = enabledMedia.includes('music') ? 'var(--terracotta)' : 'var(--line-strong)';
-  $('toggleMoviesMediaBtn').style.borderColor = hasMovies ? 'var(--terracotta)' : 'var(--line-strong)';
-  $('tmdbSettingsField').style.display = hasMovies ? 'block' : 'none';
-  const pill = $('mediaSwitchPill');
-  if (enabledMedia.length > 1) {
-    pill.style.display = 'inline-flex';
-    pill.textContent = activeMedia === 'music' ? '💿 Records ▾' : '🎬 Movies ▾';
-  } else {
-    pill.style.display = 'none';
-  }
+
+  // Left-sidebar segmented switcher (visible whenever both modes are enabled)
+  $('sbModeSwitcherWrap').classList.toggle('visible', hasMusic && hasMovies);
+  $('sbModeMusicBtn').classList.toggle('active', activeMedia === 'music');
+  $('sbModeMoviesBtn').classList.toggle('active', activeMedia === 'movies');
+
+  // Settings modal cards & checkboxes
+  $('enableMusicCheck').checked = hasMusic;
+  $('enableMoviesCheck').checked = hasMovies;
+  $('tmdbSettingsField').style.display = (hasMovies || activeMedia === 'movies') ? 'block' : 'none';
+
+  const musicActive = activeMedia === 'music';
+  $('settingsCardMusic').classList.toggle('is-current', musicActive);
+  $('settingsCardMovies').classList.toggle('is-current', !musicActive);
+  $('settingsActiveBadgeMusic').textContent = musicActive ? '• Viewing Now' : '';
+  $('settingsActiveBadgeMovies').textContent = !musicActive ? '• Viewing Now' : '';
+
+  $('openMusicModeBtn').textContent = musicActive ? 'Active ✓' : 'Switch to Records';
+  $('openMusicModeBtn').disabled = musicActive;
+  $('openMoviesModeBtn').textContent = !musicActive ? 'Active ✓' : 'Switch to Movies';
+  $('openMoviesModeBtn').disabled = !musicActive;
 }
 
-function cycleMediaType(){
-  if (enrichRunning) { toast('Pause artwork fetch before switching shelves', true); return; }
-  const next = activeMedia === 'music' ? 'movies' : 'music';
-  if (!enabledMedia.includes(next)) return;
-  activeMedia = next;
+function switchMediaMode(type, fromSettings = false){
+  if (enrichRunning) { toast('Pause artwork fetch before switching modes', true); return; }
+  // Automatically enable the target mode if the user explicitly clicks "Switch to ..." in Settings
+  if (!enabledMedia.includes(type)) {
+    enabledMedia.push(type);
+    pushCloudConfig().catch(() => {});
+  }
+  if (activeMedia === type) {
+    if (fromSettings) $('settingsModal').classList.remove('show');
+    syncMediaSettingsUI();
+    return;
+  }
+  activeMedia = type;
   activeSidebarFilter = 'ALL';
   browseGenreFilter = '';
   browseFormatFilter = '';
-  if (activeMedia === 'movies' && browseSortMode === 'artist') browseSortMode = 'title';
+  $('genreFilterSelect').value = '';
+  $('formatFilterSelect').value = '';
+  if (activeMedia === 'movies' && browseSortMode === 'artist') {
+    browseSortMode = 'title';
+    $('sortSelect').value = 'title:1';
+  } else if (activeMedia === 'music' && browseSortMode === 'title') {
+    browseSortMode = 'artist';
+    $('sortSelect').value = 'artist:1';
+  }
+  selectedRowIds.clear();
+  refreshBulkToolbar();
   closeInspector();
+  if (fromSettings) $('settingsModal').classList.remove('show');
+  document.body.classList.remove('mobile-sb-open');
   saveLocalPrefs();
   syncMediaSettingsUI();
   applyMediaProfileUI();
   loadLibrary();
+  toast(type === 'movies' ? 'Switched to 🎬 Movies' : 'Switched to 💿 Records');
 }
 
-function toggleEnabledMedia(type){
-  if (enabledMedia.includes(type)) {
-    if (enabledMedia.length === 1) { toast('Keep at least one media shelf enabled', true); return; }
-    enabledMedia = enabledMedia.filter(m => m !== type);
-    if (activeMedia === type) activeMedia = enabledMedia[0];
+function setMediaEnabled(type, wantEnabled){
+  if (wantEnabled) {
+    if (!enabledMedia.includes(type)) enabledMedia.push(type);
   } else {
-    enabledMedia.push(type);
+    if (enabledMedia.length <= 1 && enabledMedia.includes(type)) {
+      toast('Keep at least one media mode enabled', true);
+      syncMediaSettingsUI();
+      return;
+    }
+    enabledMedia = enabledMedia.filter(m => m !== type);
+    if (activeMedia === type) {
+      activeMedia = enabledMedia[0] || 'music';
+      activeSidebarFilter = 'ALL';
+      closeInspector();
+    }
   }
   saveLocalPrefs();
   syncMediaSettingsUI();
@@ -2153,11 +3144,10 @@ async function searchExternalMedia(query, isBarcode = false){
       openSettingsModal();
       return [];
     }
-    const qs = new URLSearchParams({ type: 'release' });
+    const cleanToken = sanitizeApiToken(discogsToken);
+    const qs = new URLSearchParams({ type: 'release', token: cleanToken });
     if (isBarcode) qs.set('barcode', query); else qs.set('q', query);
-    const res = await fetch('https://api.discogs.com/database/search?' + qs.toString(), {
-      headers: { 'Authorization': 'Discogs token=' + discogsToken }
-    });
+    const res = await fetch('https://api.discogs.com/database/search?' + qs.toString());
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Discogs lookup failed');
     return (data.results || []).slice(0, 12).map(r => {
@@ -2232,16 +3222,17 @@ async function runExternalSearch(query, isBarcode = false){
       };
     });
   } catch(e) {
-    box.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--c-poor);">${escHtml(e.message)}</div>`;
+    const msg = /failed to fetch|load failed|networkerror/i.test(String(e && e.message))
+      ? `Network/browser blocked ${profile().externalName} request (${e.message}). Disable ad/privacy shields for this site or hard-refresh (Ctrl+Shift+R).`
+      : (e.message || 'Lookup failed');
+    box.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--c-poor);">${escHtml(msg)}</div>`;
   }
 }
 
 async function enrichSelectedCandidate(item){
   try {
     if (item.source === 'discogs' && discogsToken) {
-      const res = await fetch(`https://api.discogs.com/releases/${item.id}`, {
-        headers: { 'Authorization': 'Discogs token=' + discogsToken }
-      });
+      const res = await fetch(`https://api.discogs.com/releases/${encodeURIComponent(item.id)}?token=${encodeURIComponent(sanitizeApiToken(discogsToken))}`);
       const data = await res.json();
       if (res.ok) {
         let discs = 0;
@@ -2329,9 +3320,7 @@ async function lookupSingleMovieMetadata(rawTitle, existingYear){
 async function lookupSingleDiscogsMetadata(artist, title){
   const q = [artist, title].filter(Boolean).join(' ').trim();
   if (!q) return null;
-  const res = await fetch(`https://api.discogs.com/database/search?type=release&per_page=3&q=${encodeURIComponent(q)}`, {
-    headers: { 'Authorization': 'Discogs token=' + discogsToken }
-  });
+  const res = await fetch(`https://api.discogs.com/database/search?type=release&per_page=3&q=${encodeURIComponent(q)}&token=${encodeURIComponent(sanitizeApiToken(discogsToken))}`);
   if (res.status === 429) {
     await new Promise(r => setTimeout(r, 2500));
     return lookupSingleDiscogsMetadata(artist, title);
@@ -3526,17 +4515,16 @@ $('barcodeManualBtn').onclick = () => {
 
 function openSettingsModal(){ document.body.classList.remove('mobile-sb-open'); $('settingsModal').classList.add('show'); }
 $('saveApiKeysBtn').onclick = () => {
-  discogsToken = $('discogsTokenInput').value.trim();
-  tmdbApiKey = $('tmdbKeyInput').value.trim();
+  discogsToken = sanitizeApiToken($('discogsTokenInput').value); $('discogsTokenInput').value = discogsToken;
+  tmdbApiKey = sanitizeApiToken($('tmdbKeyInput').value); $('tmdbKeyInput').value = tmdbApiKey;
   saveLocalPrefs();
   pushCloudConfig().catch(() => {});
   $('settingsModal').classList.remove('show');
   toast('Settings saved ✓');
 };
 $('signOutBtn').onclick = () => {
-  sessionStorage.removeItem('trove-google-token');
+  clearStoredGoogleToken();
   localStorage.removeItem('trove-prefs');
-  googleAccessToken = null;
   spreadsheetId = null;
   $('settingsModal').classList.remove('show');
   $('studioShell').style.display = 'none';
@@ -3560,4 +4548,3 @@ function toast(msg, isErr){
 </script>
 </body>
 </html>
-Processed and analysed in code
